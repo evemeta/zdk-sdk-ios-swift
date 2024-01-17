@@ -9,77 +9,72 @@ import Foundation
 import zdkpb
 import SwiftProtobuf
 import WebKit
+import Combine
+import GRPC
 
 enum WebSockerError: Error {
     case alreadyAttached
-}
-
-typealias UnregisterPacketHandler = () -> ()
-
-private class Handler {
-    let handlerFunc: (SwiftProtobuf.Message) -> ()
-    
-    init<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()){
-        self.handlerFunc = {(a) -> () in
-            handlerFunc(a as! T)
-        }
-    }
-}
-
-private class WebSocketPacketHandler {
-    var packetHandlers: [String:[Handler]] = [:]
-    private let packetTypes: [String:SwiftProtobuf.Message.Type] = {
-        let types: [SwiftProtobuf.Message.Type] = [
-            Room_Rooms_Public_Server_V1_EnterRoomPacket.self,
-            Room_Connections_Public_Server_V1_CreateConnectionPacket.self,
-            Sfu_Public_Server_V1_ConnectPacket.self,
-            Sfu_Public_Server_V1_IceCandidatePacket.self,
-        ]
-        
-        return types.enumerated().reduce(into: [String: SwiftProtobuf.Message.Type]()) { $0[$1.element.protoMessageName] = $1.element }
-    }()
-    
-    
-    func handleIncomingPacket(_ name: String, _ dataArray: NSArray){
-        if !self.packetTypes.keys.contains(name) {
-            print("Received unsupported packet: \(name).")
-            return
-        }
-        if !self.packetHandlers.keys.contains(name) {
-            print("There is no handler for this packet: \(name).")
-            return
-        }
-        do{
-            let packet = try self.packetTypes[name]!.init(serializedData: Data(dataArray as! Array<UInt8>))
-            for handler in self.packetHandlers[name]! {
-                handler.handlerFunc(packet)
-            }
-        }catch{
-            print("Unexpected error when deserializing packet: \(error).")
-        }
-    }
+    case failedToPrepareMessage
+    case noConnection
+    case notInitialized
+    case ackError(error: String)
 }
 
 func createWebSocket() -> WebSocket {
     return WKWebViewWebSocket()
 }
 
+protocol WebSocketData {
+    var status: ReadOnlyCurrentValueSubject<TransportStatus, Never> { get }
+    var clientId: ReadOnlyCurrentValueSubject<String?, Never> { get }
+}
+
 protocol WebSocket {
-//    func attach(_ webview: WKWebView) throws
+    var data: WebSocketData { get }
+    //    func attach(_ webview: WKWebView) throws
 }
 
 protocol _InternalWebSocket: WebSocket{
-    func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> UnregisterPacketHandler
+    func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable
+    func addOnWebViewAttachListener(_ onAttachFunc: @escaping (WKWebView) -> ())
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
+    var serviceConfiguration: ServiceConfiguration { get }
 }
 
-class WKWebViewWebSocket: _InternalWebSocket {
 
+
+
+class WKWebViewWebSocket: _InternalWebSocket {
+    
+    private var cancellableSet: Set<AnyCancellable> = []
     private let wsph: WebSocketPacketHandler
     private var wvmh: WebViewMessageHandler?
+    private var onWebViewAttach: [(WKWebView) -> ()] = []
+    private let onAcknowledgePacket = PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>()
+    let _serviceConfiguration: ServiceConfiguration
+    private let _data: WKWebViewWebSocketData = WKWebViewWebSocketData()
+    
+    var data: WebSocketData {
+        get {
+            _data
+        }
+    }
+    
+    var serviceConfiguration: ServiceConfiguration {
+        get {
+            _serviceConfiguration
+        }
+    }
+    
     
     init(){
         print("WKWebViewWebSocket:init")
         self.wsph = WebSocketPacketHandler()
+        self._data._status.sink { receiveValue in
+            print("ws status: \(receiveValue)")
+        }.store(in: &cancellableSet)
+        self._data._status.value = .idle
+        self._serviceConfiguration = ServiceConfiguration(hostAddress: "dev.zu.casa", token: self._data.token, group: PlatformSupport.makeEventLoopGroup(loopCount: 1))
     }
     
     func attach(_ webview: WKWebView) throws {
@@ -87,62 +82,73 @@ class WKWebViewWebSocket: _InternalWebSocket {
             throw WebSockerError.alreadyAttached
         }
         
-        self.wvmh = WebViewMessageHandler(webview: webview, messageHandlerFunc: self.wsph.handleIncomingPacket)
-    }
-    
-    func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> UnregisterPacketHandler {
-        print("addPacketHandler: \(T.protoMessageName)")
-        var handlers = self.wsph.packetHandlers[T.protoMessageName] ?? []
-        let handler = Handler(handlerFunc)
-        handlers.append(handler)
-        self.wsph.packetHandlers[T.protoMessageName] = handlers
-        
-        return {
-            self.wsph.packetHandlers[T.protoMessageName]!.removeAll(where: { $0 === handler })
+        self.wvmh = WebViewMessageHandler(webview: webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
+        for onAttach in self.onWebViewAttach {
+            onAttach(webview)
         }
     }
     
-}
-
-private class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
-    private let messageHandlerFunc: (String, NSArray) -> ()
-    private let js = """
-    const initInterval = setInterval(() => {
-        if(zdkLatestModules && zdkLatestModules.WebSocket){
-            clearInterval(initInterval);
-            zdkLatestModules.WebSocket.events._onMessage(message => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: message["name"], data: Array.from(message["data"])}));
-            console.log("injection complete");
-        }else{
-            console.log("waiting...");
-        }
-    }, 100);
-    """
-    
-    init(webview: WKWebView, messageHandlerFunc: @escaping (String, NSArray) -> ()) {
-        
-        self.messageHandlerFunc = messageHandlerFunc
-        let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: false)
-        webview.configuration.userContentController.addUserScript(script)
-        
-        super.init()
-        webview.configuration.userContentController.add(self, name: "nativeMessageHandler")
+    func addOnWebViewAttachListener(_ onAttachFunc: @escaping (WKWebView) -> ()){
+        onWebViewAttach += [onAttachFunc]
     }
     
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard let dict = message.body as? [String : AnyObject] else {
-            return
-        }
-
-        print(dict["name"]!)
-        guard let name = dict["name"]! as? String else {
-            return
+    func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable {
+        return self.wsph.addPacketHandler(handlerFunc)
+    }
+    
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T) async throws {
+        try await self.sendPacket(packet, waitForAcknowledgePacket: false)
+    }
+    
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool = true) async throws {
+        guard let wvmh = self.wvmh else {
+            throw WebSockerError.notInitialized
         }
         
-        guard let data = dict["data"]! as? NSArray else {
-            return
+        if self._data.status.value != .connected {
+            throw WebSockerError.noConnection
         }
         
-        self.messageHandlerFunc(name, data)
+        guard let message = try? self.prepareMessage(packet) else {
+            throw WebSockerError.failedToPrepareMessage
+        }
+        
+        let sendCall = """
+                try {
+                  zdkLatestModules.WebSocket.webSocket.next(new Uint8Array(data));
+                }
+                catch(err) {
+                  console.log("ws err");
+                  console.log(err);
+                }
+        """
+        try await wvmh.webview.callAsyncJavaScript(sendCall, arguments: ["data": [UInt8](message.serializedData())], in: nil, in: .page)
+        if waitForAcknowledgePacket {
+            let result = try await Publishers
+                .Merge(
+                    self.onAcknowledgePacket.filter { ack in
+                        ack.tag == message.tag
+                    }.map({v in v as Any}).first(), self._data._status.first(where: {newStatus in newStatus != .connected}).map({v in v as Any})
+                ).async()
+            
+            if let ack = result as? Websocket_Public_Server_V1_AcknowledgePacket {
+                if ack.error != "" {
+                    throw WebSockerError.ackError(error: ack.error)
+                }
+            }else{
+                throw WebSockerError.ackError(error: "State changed to disconnected while waiting for AcknowledgePacket")
+            }
+            
+        }
+    }
+    
+    private func prepareMessage<T : SwiftProtobuf.Message>(_ packet: T) throws -> Websocket_Public_Client_V1_Message {
+        var message = Websocket_Public_Client_V1_Message()
+        message.name = T.protoMessageName
+        message.data = try packet.serializedData()
+        message.tag = UUID().uuidString
+        
+        return message
     }
     
 }

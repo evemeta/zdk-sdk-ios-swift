@@ -7,11 +7,16 @@
 
 import SwiftUI
 
+let websocket: WebSocket = createWebSocket()
+let deviceM: Device = Device()
+let conference: Conference = Conference(websocket: websocket, device: deviceM)
+
+
 @main
 struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(websocket, deviceM, conference)
         }
     }
 }

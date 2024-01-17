@@ -7,18 +7,83 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5E0277642B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */; };
+		5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */; };
+		5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */; };
+		5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */; };
+		5E51CE972B3B171E00B9C86A /* WebSocketData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CE962B3B171E00B9C86A /* WebSocketData.swift */; };
+		5E51CE9B2B3B1BD900B9C86A /* StreamsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CE9A2B3B1BD900B9C86A /* StreamsService.swift */; };
+		5E51CE9D2B3B1C2A00B9C86A /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CE9C2B3B1C2A00B9C86A /* Service.swift */; };
+		5E51CE9F2B3B34C800B9C86A /* ServiceConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CE9E2B3B34C800B9C86A /* ServiceConfiguration.swift */; };
+		5E51CEA12B3B4FD000B9C86A /* StreamTrackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CEA02B3B4FD000B9C86A /* StreamTrackManager.swift */; };
+		5E51CEA42B3C68AD00B9C86A /* CombineExt in Frameworks */ = {isa = PBXBuildFile; productRef = 5E51CEA32B3C68AD00B9C86A /* CombineExt */; };
+		5E5594D02B27986700F8E486 /* SDP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5594CF2B27986700F8E486 /* SDP.swift */; };
+		5E6B5B2A2B29E9FF00C3909C /* CombineAsync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */; };
+		5E6B5B2F2B2A00A200C3909C /* DataCompression in Frameworks */ = {isa = PBXBuildFile; productRef = 5E6B5B2E2B2A00A200C3909C /* DataCompression */; };
+		5E6B5B312B2A033900C3909C /* RTCExt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B302B2A033900C3909C /* RTCExt.swift */; };
+		5E6B5B332B2A1A9900C3909C /* WebSocketPacketHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B322B2A1A9900C3909C /* WebSocketPacketHandler.swift */; };
+		5E6B5B352B2A1B6D00C3909C /* WebViewMessageHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B342B2A1B6D00C3909C /* WebViewMessageHandler.swift */; };
+		5E6B5B372B2A1C6200C3909C /* WebViewConferenceProxyBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B362B2A1C6200C3909C /* WebViewConferenceProxyBridge.swift */; };
+		5E6B5B392B2A2E9400C3909C /* CorePeerConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B382B2A2E9400C3909C /* CorePeerConnection.swift */; };
+		5E6B5B3B2B2A319300C3909C /* CorePeerConnectionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B3A2B2A319300C3909C /* CorePeerConnectionDelegate.swift */; };
+		5E6B5B412B2B776400C3909C /* PacketHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B402B2B776400C3909C /* PacketHandler.swift */; };
+		5E6B5B432B2B77E200C3909C /* CorePacketHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B422B2B77E200C3909C /* CorePacketHandler.swift */; };
+		5E6B5B452B2B7A4200C3909C /* CorePeerConnectionHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B442B2B7A4200C3909C /* CorePeerConnectionHandlers.swift */; };
+		5E6B5B472B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B462B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift */; };
+		5E6B5B492B2CB82200C3909C /* ConferenceData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B482B2CB82200C3909C /* ConferenceData.swift */; };
+		5E96D1552B3DCCA2004B0292 /* Receiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E96D1542B3DCCA2004B0292 /* Receiver.swift */; };
 		5EC2C5212B17847B003F360A /* webrtcexpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5202B17847B003F360A /* webrtcexpApp.swift */; };
 		5EC2C5232B17847B003F360A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5222B17847B003F360A /* ContentView.swift */; };
 		5EC2C5252B17847C003F360A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5EC2C5242B17847C003F360A /* Assets.xcassets */; };
 		5EC2C5282B17847C003F360A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5EC2C5272B17847C003F360A /* Preview Assets.xcassets */; };
+		5EC2C5302B17885E003F360A /* zdkpb in Frameworks */ = {isa = PBXBuildFile; productRef = 5EC2C52F2B17885E003F360A /* zdkpb */; };
+		5EC2C5332B18A83F003F360A /* Conference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5322B18A83F003F360A /* Conference.swift */; };
+		5EC2C5352B18BDA1003F360A /* WebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5342B18BDA1003F360A /* WebSocket.swift */; };
+		5EE7BA8B2B1A200C0028EB3B /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 5EE7BA8A2B1A200C0028EB3B /* WebRTC */; };
+		5EE7BA922B1A21200028EB3B /* Device.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE7BA912B1A21200028EB3B /* Device.swift */; };
+		5EFA4C1A2B1A4AE900C128AE /* AudioDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFA4C192B1A4AE900C128AE /* AudioDevice.swift */; };
+		5EFA4C1C2B1A4BE000C128AE /* VideoDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFA4C1B2B1A4BE000C128AE /* VideoDevice.swift */; };
+		5EFA4C1E2B1CC7E500C128AE /* VideoTrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFA4C1D2B1CC7E500C128AE /* VideoTrackView.swift */; };
+		5EFA4C212B1E66D400C128AE /* Sender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFA4C202B1E66D400C128AE /* Sender.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadOnlyCurrentValueSubject.swift; sourceTree = "<group>"; };
+		5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transceivers.swift; sourceTree = "<group>"; };
+		5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineEmptySink.swift; sourceTree = "<group>"; };
+		5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
+		5E51CE962B3B171E00B9C86A /* WebSocketData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketData.swift; sourceTree = "<group>"; };
+		5E51CE9A2B3B1BD900B9C86A /* StreamsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamsService.swift; sourceTree = "<group>"; };
+		5E51CE9C2B3B1C2A00B9C86A /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service.swift; sourceTree = "<group>"; };
+		5E51CE9E2B3B34C800B9C86A /* ServiceConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceConfiguration.swift; sourceTree = "<group>"; };
+		5E51CEA02B3B4FD000B9C86A /* StreamTrackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTrackManager.swift; sourceTree = "<group>"; };
+		5E5594CF2B27986700F8E486 /* SDP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDP.swift; sourceTree = "<group>"; };
+		5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineAsync.swift; sourceTree = "<group>"; };
+		5E6B5B302B2A033900C3909C /* RTCExt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTCExt.swift; sourceTree = "<group>"; };
+		5E6B5B322B2A1A9900C3909C /* WebSocketPacketHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketPacketHandler.swift; sourceTree = "<group>"; };
+		5E6B5B342B2A1B6D00C3909C /* WebViewMessageHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewMessageHandler.swift; sourceTree = "<group>"; };
+		5E6B5B362B2A1C6200C3909C /* WebViewConferenceProxyBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewConferenceProxyBridge.swift; sourceTree = "<group>"; };
+		5E6B5B382B2A2E9400C3909C /* CorePeerConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnection.swift; sourceTree = "<group>"; };
+		5E6B5B3A2B2A319300C3909C /* CorePeerConnectionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnectionDelegate.swift; sourceTree = "<group>"; };
+		5E6B5B402B2B776400C3909C /* PacketHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketHandler.swift; sourceTree = "<group>"; };
+		5E6B5B422B2B77E200C3909C /* CorePacketHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePacketHandler.swift; sourceTree = "<group>"; };
+		5E6B5B442B2B7A4200C3909C /* CorePeerConnectionHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnectionHandlers.swift; sourceTree = "<group>"; };
+		5E6B5B462B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnectionDataChannelDelegate.swift; sourceTree = "<group>"; };
+		5E6B5B482B2CB82200C3909C /* ConferenceData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConferenceData.swift; sourceTree = "<group>"; };
+		5E96D1542B3DCCA2004B0292 /* Receiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Receiver.swift; sourceTree = "<group>"; };
 		5EC2C51D2B17847B003F360A /* webrtcexp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = webrtcexp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5EC2C5202B17847B003F360A /* webrtcexpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = webrtcexpApp.swift; sourceTree = "<group>"; };
 		5EC2C5222B17847B003F360A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5EC2C5242B17847C003F360A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5EC2C5272B17847C003F360A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		5EC2C5312B17B0BD003F360A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5EC2C5322B18A83F003F360A /* Conference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conference.swift; sourceTree = "<group>"; };
+		5EC2C5342B18BDA1003F360A /* WebSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocket.swift; sourceTree = "<group>"; };
+		5EE7BA912B1A21200028EB3B /* Device.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Device.swift; sourceTree = "<group>"; };
+		5EFA4C192B1A4AE900C128AE /* AudioDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDevice.swift; sourceTree = "<group>"; };
+		5EFA4C1B2B1A4BE000C128AE /* VideoDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDevice.swift; sourceTree = "<group>"; };
+		5EFA4C1D2B1CC7E500C128AE /* VideoTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoTrackView.swift; sourceTree = "<group>"; };
+		5EFA4C202B1E66D400C128AE /* Sender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sender.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -26,17 +91,58 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E51CEA42B3C68AD00B9C86A /* CombineExt in Frameworks */,
+				5EC2C5302B17885E003F360A /* zdkpb in Frameworks */,
+				5EE7BA8B2B1A200C0028EB3B /* WebRTC in Frameworks */,
+				5E6B5B2F2B2A00A200C3909C /* DataCompression in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5E0277622B28B12300513436 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */,
+				5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */,
+				5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		5E51CE982B3B1BC100B9C86A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				5E51CE992B3B1BC700B9C86A /* Services */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		5E51CE992B3B1BC700B9C86A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				5E51CE9A2B3B1BD900B9C86A /* StreamsService.swift */,
+				5E51CE9C2B3B1C2A00B9C86A /* Service.swift */,
+				5E51CE9E2B3B34C800B9C86A /* ServiceConfiguration.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5E6B5B3F2B2B775100C3909C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5E6B5B402B2B776400C3909C /* PacketHandler.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		5EC2C5142B17847B003F360A = {
 			isa = PBXGroup;
 			children = (
 				5EC2C51F2B17847B003F360A /* webrtcexp */,
 				5EC2C51E2B17847B003F360A /* Products */,
+				C4AC23DC3879B9B7DEBBEB50 /* xcschemes */,
 			);
 			sourceTree = "<group>";
 		};
@@ -51,6 +157,8 @@
 		5EC2C51F2B17847B003F360A /* webrtcexp */ = {
 			isa = PBXGroup;
 			children = (
+				5EE7BA8C2B1A203B0028EB3B /* ZDK */,
+				5EC2C5312B17B0BD003F360A /* Info.plist */,
 				5EC2C5202B17847B003F360A /* webrtcexpApp.swift */,
 				5EC2C5222B17847B003F360A /* ContentView.swift */,
 				5EC2C5242B17847C003F360A /* Assets.xcassets */,
@@ -65,6 +173,95 @@
 				5EC2C5272B17847C003F360A /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		5EE7BA8C2B1A203B0028EB3B /* ZDK */ = {
+			isa = PBXGroup;
+			children = (
+				5E51CE982B3B1BC100B9C86A /* Core */,
+				5E6B5B3F2B2B775100C3909C /* Shared */,
+				5E0277622B28B12300513436 /* Helpers */,
+				5EE7BA902B1A21040028EB3B /* Device */,
+				5EE7BA8F2B1A208B0028EB3B /* Conference */,
+				5EE7BA8D2B1A20520028EB3B /* WebSocket */,
+				5EFA4C1D2B1CC7E500C128AE /* VideoTrackView.swift */,
+			);
+			path = ZDK;
+			sourceTree = "<group>";
+		};
+		5EE7BA8D2B1A20520028EB3B /* WebSocket */ = {
+			isa = PBXGroup;
+			children = (
+				5EC2C5342B18BDA1003F360A /* WebSocket.swift */,
+				5E6B5B322B2A1A9900C3909C /* WebSocketPacketHandler.swift */,
+				5E6B5B342B2A1B6D00C3909C /* WebViewMessageHandler.swift */,
+				5E51CE962B3B171E00B9C86A /* WebSocketData.swift */,
+			);
+			path = WebSocket;
+			sourceTree = "<group>";
+		};
+		5EE7BA8F2B1A208B0028EB3B /* Conference */ = {
+			isa = PBXGroup;
+			children = (
+				5EFA4C232B1E670300C128AE /* Shared */,
+				5EFA4C222B1E66F900C128AE /* Receiver */,
+				5EFA4C1F2B1E66A800C128AE /* Sender */,
+				5EC2C5322B18A83F003F360A /* Conference.swift */,
+				5E6B5B362B2A1C6200C3909C /* WebViewConferenceProxyBridge.swift */,
+				5E6B5B482B2CB82200C3909C /* ConferenceData.swift */,
+			);
+			path = Conference;
+			sourceTree = "<group>";
+		};
+		5EE7BA902B1A21040028EB3B /* Device */ = {
+			isa = PBXGroup;
+			children = (
+				5EE7BA912B1A21200028EB3B /* Device.swift */,
+				5EFA4C192B1A4AE900C128AE /* AudioDevice.swift */,
+				5EFA4C1B2B1A4BE000C128AE /* VideoDevice.swift */,
+			);
+			path = Device;
+			sourceTree = "<group>";
+		};
+		5EFA4C1F2B1E66A800C128AE /* Sender */ = {
+			isa = PBXGroup;
+			children = (
+				5EFA4C202B1E66D400C128AE /* Sender.swift */,
+				5E51CEA02B3B4FD000B9C86A /* StreamTrackManager.swift */,
+			);
+			path = Sender;
+			sourceTree = "<group>";
+		};
+		5EFA4C222B1E66F900C128AE /* Receiver */ = {
+			isa = PBXGroup;
+			children = (
+				5E96D1542B3DCCA2004B0292 /* Receiver.swift */,
+				5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */,
+				5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */,
+			);
+			path = Receiver;
+			sourceTree = "<group>";
+		};
+		5EFA4C232B1E670300C128AE /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5E5594CF2B27986700F8E486 /* SDP.swift */,
+				5E6B5B302B2A033900C3909C /* RTCExt.swift */,
+				5E6B5B382B2A2E9400C3909C /* CorePeerConnection.swift */,
+				5E6B5B3A2B2A319300C3909C /* CorePeerConnectionDelegate.swift */,
+				5E6B5B422B2B77E200C3909C /* CorePacketHandler.swift */,
+				5E6B5B442B2B7A4200C3909C /* CorePeerConnectionHandlers.swift */,
+				5E6B5B462B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C4AC23DC3879B9B7DEBBEB50 /* xcschemes */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = xcschemes;
+			path = webrtcexp.xcodeproj/project.xcworkspace/xcuserdata/patryk.xcuserdatad/xcschemes;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -83,6 +280,12 @@
 			dependencies = (
 			);
 			name = webrtcexp;
+			packageProductDependencies = (
+				5EC2C52F2B17885E003F360A /* zdkpb */,
+				5EE7BA8A2B1A200C0028EB3B /* WebRTC */,
+				5E6B5B2E2B2A00A200C3909C /* DataCompression */,
+				5E51CEA32B3C68AD00B9C86A /* CombineExt */,
+			);
 			productName = webrtcexp;
 			productReference = 5EC2C51D2B17847B003F360A /* webrtcexp.app */;
 			productType = "com.apple.product-type.application";
@@ -111,6 +314,12 @@
 				Base,
 			);
 			mainGroup = 5EC2C5142B17847B003F360A;
+			packageReferences = (
+				5EC2C52E2B17885E003F360A /* XCRemoteSwiftPackageReference "pb" */,
+				5EE7BA892B1A200C0028EB3B /* XCRemoteSwiftPackageReference "WebRTC" */,
+				5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */,
+				5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */,
+			);
 			productRefGroup = 5EC2C51E2B17847B003F360A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -137,8 +346,38 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5E6B5B2A2B29E9FF00C3909C /* CombineAsync.swift in Sources */,
+				5E51CE9D2B3B1C2A00B9C86A /* Service.swift in Sources */,
+				5E6B5B372B2A1C6200C3909C /* WebViewConferenceProxyBridge.swift in Sources */,
+				5E0277642B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift in Sources */,
+				5EFA4C1C2B1A4BE000C128AE /* VideoDevice.swift in Sources */,
+				5E6B5B312B2A033900C3909C /* RTCExt.swift in Sources */,
+				5E6B5B432B2B77E200C3909C /* CorePacketHandler.swift in Sources */,
+				5E51CE9B2B3B1BD900B9C86A /* StreamsService.swift in Sources */,
+				5E96D1552B3DCCA2004B0292 /* Receiver.swift in Sources */,
+				5E6B5B392B2A2E9400C3909C /* CorePeerConnection.swift in Sources */,
+				5E6B5B352B2A1B6D00C3909C /* WebViewMessageHandler.swift in Sources */,
+				5E6B5B332B2A1A9900C3909C /* WebSocketPacketHandler.swift in Sources */,
+				5E6B5B3B2B2A319300C3909C /* CorePeerConnectionDelegate.swift in Sources */,
+				5E6B5B452B2B7A4200C3909C /* CorePeerConnectionHandlers.swift in Sources */,
+				5EC2C5332B18A83F003F360A /* Conference.swift in Sources */,
+				5EC2C5352B18BDA1003F360A /* WebSocket.swift in Sources */,
+				5E51CEA12B3B4FD000B9C86A /* StreamTrackManager.swift in Sources */,
+				5EFA4C1A2B1A4AE900C128AE /* AudioDevice.swift in Sources */,
+				5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */,
+				5EFA4C212B1E66D400C128AE /* Sender.swift in Sources */,
 				5EC2C5232B17847B003F360A /* ContentView.swift in Sources */,
+				5E6B5B492B2CB82200C3909C /* ConferenceData.swift in Sources */,
+				5E51CE9F2B3B34C800B9C86A /* ServiceConfiguration.swift in Sources */,
+				5E6B5B412B2B776400C3909C /* PacketHandler.swift in Sources */,
 				5EC2C5212B17847B003F360A /* webrtcexpApp.swift in Sources */,
+				5EFA4C1E2B1CC7E500C128AE /* VideoTrackView.swift in Sources */,
+				5E6B5B472B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift in Sources */,
+				5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */,
+				5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */,
+				5E5594D02B27986700F8E486 /* SDP.swift in Sources */,
+				5EE7BA922B1A21200028EB3B /* Device.swift in Sources */,
+				5E51CE972B3B171E00B9C86A /* WebSocketData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -275,6 +514,10 @@
 				DEVELOPMENT_TEAM = C89VR3Q23X;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = webrtcexp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app requires camera access.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -304,6 +547,10 @@
 				DEVELOPMENT_TEAM = C89VR3Q23X;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = webrtcexp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app requires camera access.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app requires microphone access.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -344,6 +591,64 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/CombineCommunity/CombineExt.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.8.1;
+			};
+		};
+		5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mw99/DataCompression";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.8.0;
+			};
+		};
+		5EC2C52E2B17885E003F360A /* XCRemoteSwiftPackageReference "pb" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://gitlab.com/evemeta/zdk/pb";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.57;
+			};
+		};
+		5EE7BA892B1A200C0028EB3B /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC.git";
+			requirement = {
+				kind = exactVersion;
+				version = 119.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5E51CEA32B3C68AD00B9C86A /* CombineExt */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */;
+			productName = CombineExt;
+		};
+		5E6B5B2E2B2A00A200C3909C /* DataCompression */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */;
+			productName = DataCompression;
+		};
+		5EC2C52F2B17885E003F360A /* zdkpb */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EC2C52E2B17885E003F360A /* XCRemoteSwiftPackageReference "pb" */;
+			productName = zdkpb;
+		};
+		5EE7BA8A2B1A200C0028EB3B /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EE7BA892B1A200C0028EB3B /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 5EC2C5152B17847B003F360A /* Project object */;
 }

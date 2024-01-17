@@ -6,3 +6,96 @@
 //
 
 import Foundation
+import zdkpb
+import Combine
+import CombineExt
+
+extension SenderPeerConnection {
+    func setupTrackListeners(){
+        self.device._localVideoTrack
+            .sink { track in
+                print("cameraTransceiver will new be set to: \(String(describing: track))")
+                self.cameraTransceiver.sender.track = track
+            }
+            .store(in: &self.cancellableSet)
+        self.device._localAudioTrack
+            .sink { track in
+                print("microphoneTransceiver will new be set to: \(String(describing: track))")
+                self.microphoneTransceiver.sender.track = track
+            }
+            .store(in: &self.cancellableSet)
+    
+        let hasVideoStream = Publishers
+            .CombineLatest(self.device.deviceAuth[.video]!, self.device.localVideoTrack)
+            .map { (deviceStatus, track) in
+                return deviceStatus == .authorized ? (track == nil ? false : true) : nil
+            }
+            .eraseToAnyPublisher()
+        let hasAudioStream = Publishers
+            .CombineLatest(self.device.deviceAuth[.audio]!, self.device.localAudioTrack)
+            .map { (deviceStatus, track) in
+                return deviceStatus == .authorized ? (track == nil ? false : true) : nil
+            }
+            .eraseToAnyPublisher()
+        
+        self.connectionState
+            .first(where: { $0 == .connected })
+            .sink { state in
+                print("connected!")
+                StreamTrackManager
+                    .start(conferenceData: self.data, streamsService: self.streamsService, kind: .video, hasStream: hasVideoStream)
+                    .sink(receiveValue:  { status in
+                        print("stream status changed (video)")
+                    })
+                    .store(in: &self.cancellableSet)
+                StreamTrackManager
+                    .start(conferenceData: self.data, streamsService: self.streamsService, kind: .audio, hasStream: hasAudioStream)
+                    .sink(receiveValue:  { status in
+                        print("stream status changed (audio)")
+                    })
+                    .store(in: &self.cancellableSet)
+        }.store(in: &self.cancellableSet)
+    }
+}
+
+
+class StreamTrackManager {
+    static func start(conferenceData: ConferenceData, streamsService: StreamsService, kind: StreamKind, hasStream: AnyPublisher<Bool?, Never>) -> AnyPublisher<Room_Streams_Public_Server_V1_Status, Never> {
+        let updateStream: (String, Room_Streams_Public_Server_V1_Status) async throws -> () = {streamId, streamStatus in
+            print("updateStream")
+            try await streamsService.update(Room_Streams_Public_Server_V1_UpdateRequest.with {
+                $0.status = .with {
+                    $0.value = streamStatus
+                }
+                $0.id = streamId
+            })
+        }
+        
+        let createStream: (Room_Streams_Public_Server_V1_Status) async throws -> () = { streamStatus in
+            print("createStream")
+            try await streamsService.create(Room_Streams_Public_Server_V1_CreateRequest.with {
+                $0.status = streamStatus
+                $0.roomID = conferenceData.roomId!
+                $0.kind = kind
+            })
+        }
+        
+        return hasStream
+            .combineLatest(conferenceData.conferenceSyncStatuses)
+            .filter { $1.streams == .idle}
+            .map { $0.0 }
+            .compactMap { $0 }
+            .removeDuplicates()
+            .map { hasStream in
+                let newStatus: Room_Streams_Public_Server_V1_Status = hasStream ? .enabled : .disabled
+                let localStream = conferenceData.getClientStream(kind)
+                Task{
+                    try? await (localStream != nil ? updateStream(localStream!.id, newStatus) : createStream(newStatus))
+                }
+                print(" === STREAM VALUE CHANGED === ")
+                return newStatus
+            }
+            .eraseToAnyPublisher()
+    
+    }
+}

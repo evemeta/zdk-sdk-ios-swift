@@ -6,3 +6,10 @@
 //
 
 import Foundation
+import Combine
+
+public extension Publisher where Self.Failure == Never {
+    func emptySink() -> AnyCancellable {
+        sink(receiveValue: { _ in })
+    }
+}
