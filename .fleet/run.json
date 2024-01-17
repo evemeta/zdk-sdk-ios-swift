@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "type": "xcode-app",
+            "name": "Run on Patryk's iPhone", 
+            "buildTarget": {
+                "project": "webrtcexp",
+                "target": "webrtcexp",
+            },
+            "configuration": "Debug",
+            "destination": "iPhone",
+            "args": ["-allowProvisioningUpdates"],
+        }
+    ]
+}

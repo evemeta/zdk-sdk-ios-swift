@@ -54,7 +54,7 @@ class Device {
         }
     }
     
-    init(customAudioDevice: RTCAudioDevice?){
+    init(customAudioDevice: RTCAudioDevice? = nil){
         print("Device:init")
         let videoEncoderFactory = RTCDefaultVideoEncoderFactory()
         let videoDecoderFactory = RTCDefaultVideoDecoderFactory()

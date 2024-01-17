@@ -33,8 +33,8 @@ struct AudioConstraints {
 extension Device {
     
     private func createLocalAudioTrack(constraints: AudioConstraints = AudioConstraints()) -> RTCAudioTrack {
-        let audioSource = Device.factory.audioSource(with: constraints.toRTCMediaConstraints())
-        return Device.factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
+        let audioSource = factory.audioSource(with: constraints.toRTCMediaConstraints())
+        return factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
     }
     
     func muteMic(){

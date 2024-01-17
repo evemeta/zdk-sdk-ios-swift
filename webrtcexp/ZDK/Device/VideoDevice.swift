@@ -53,10 +53,10 @@ let defaultVideoConstraints = VideoConstraints(width: MinIdealMaxValue(ideal: 12
 extension Device {
     
     private func createLocalVideoTrack(_ constraints: VideoConstraints) -> (RTCCameraVideoCapturer, RTCVideoTrack) {
-        let videoSource = Device.factory.videoSource()
+        let videoSource = factory.videoSource()
         videoSource.adaptOutputFormat(toWidth: constraints.width.ideal, height: constraints.height.ideal, fps: constraints.frameRate.ideal)
         let capturer = RTCCameraVideoCapturer(delegate: videoSource)
-        let track = Device.factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
+        let track = factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
         return (capturer, track)
     }
     
