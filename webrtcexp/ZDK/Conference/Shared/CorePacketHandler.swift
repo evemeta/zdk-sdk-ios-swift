@@ -25,6 +25,7 @@ internal class CorePacketHandler: PacketHandler {
             Sfu_Public_Client_V1_PongPacket.self,
             Sfu_Public_Server_V1_LocalInputReadyPacket.self,
             Sfu_Public_Server_V1_NoDataPacket.self,
+            Sfu_Public_Server_V1_SubscriptionRTTPacket.self,
         ]
         
         return types.enumerated().reduce(into: [String: SwiftProtobuf.Message.Type]()) { $0[$1.element.protoMessageName] = $1.element }

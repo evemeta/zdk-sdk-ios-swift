@@ -11,6 +11,7 @@ import zdkpb
 import DataCompression
 import Combine
 import SwiftProtobuf
+import os
 
 internal let defaultIceServers = ["stun:stun.l.google.com:19302"]
 
@@ -19,6 +20,8 @@ func createDefaultPeerConnection(device: Device, iceServers: [String]) -> RTCPee
     config.iceServers = [RTCIceServer(urlStrings: iceServers)]
     config.sdpSemantics = .unifiedPlan
     config.continualGatheringPolicy = .gatherContinually
+    config.offerExtmapAllowMixed = true
+    config.tcpCandidatePolicy = .disabled
     let constraints = RTCMediaConstraints(mandatoryConstraints: nil,
                                           optionalConstraints: ["DtlsSrtpKeyAgreement":kRTCMediaConstraintsValueTrue])
     
@@ -29,10 +32,22 @@ func createDefaultPeerConnection(device: Device, iceServers: [String]) -> RTCPee
     return peerConnection
 }
 
+enum DataChannelError: Error {
+    case notOpen(dataChannelName: String, state: RTCDataChannelState)
+    case cannotSend(dataChannelName: String)
+}
+
 class CorePeerConnection: NSObject {
+    
+    internal var logger: Logger {
+        get {
+            fatalError("unimplemented logger")
+        }
+    }
+    
     var cancellableSet: Set<AnyCancellable> = []
     let serialQueue = DispatchQueue(label: "serial")
-    let concurrentQueue = DispatchQueue(label: "concurrent", attributes: [.concurrent])
+    let concurrentQueue = DispatchQueue(label: "concurrent", qos: .default, attributes: [.concurrent])
     let packetHandler = CorePacketHandler()
     
     let websocket: _InternalWebSocket
@@ -40,6 +55,7 @@ class CorePeerConnection: NSObject {
     let peerConnection: RTCPeerConnection
     let serverDataChannel: RTCDataChannel
     let pingDataChannel: RTCDataChannel
+    @Published var communicationReady: Bool = false
     let roomId: String
     
     
@@ -189,11 +205,12 @@ class CorePeerConnection: NSObject {
         self.serialQueue.async {
             Task{
                 do{
-                    print("onRemoteOffer")
+                    self.logger.debug("onRemoteOffer")
                     self.sfuPacketTypeActionNameMap = offer.packetTypes
                     self.sfuPacketTypeNameActionMap = Dictionary(uniqueKeysWithValues: offer.packetTypes.map({ ($0.value, $0.key)}))
-                    print(self.sfuPacketTypeActionNameMap)
+                    self.logger.debug("b: setRemoteDescription start")
                     try await self.peerConnection.setRemoteDescription(try RTCSessionDescription(data: offer.sdp.unzip()!))
+                    self.logger.debug("b: setRemoteDescription end")
                     self.hasRemoteOffer = true
                 }catch{
                     fatalError("failed to set remote description")
@@ -214,13 +231,17 @@ class CorePeerConnection: NSObject {
     
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, dataChannelName: String = "server") throws {
         let dataChannel = dataChannelName == "server" ? self.serverDataChannel : self.pingDataChannel
+        if dataChannel.readyState != .open {
+            throw DataChannelError.notOpen(dataChannelName: dataChannelName, state: dataChannel.readyState)
+        }
+        
         let packet = try Sfu_Public_Client_V1_Packet.with {
             $0.actionID = self.sfuPacketTypeNameActionMap[T.protoMessageName]!
             $0.data = try packet.serializedData()
         }
         
         if !dataChannel.sendData(RTCDataBuffer(data: try packet.serializedData(), isBinary: true)) {
-            log("failed to send data using datachannel(\(dataChannelName)) ")
+            throw DataChannelError.cannotSend(dataChannelName: dataChannelName)
         }
     }
     

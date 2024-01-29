@@ -31,7 +31,7 @@ class Device {
     internal let _localAudioMuted = CurrentValueSubject<Bool, Never>(false)
     internal let _localVideoTrack = CurrentValueSubject<RTCVideoTrack?, Never>(nil)
     internal let _localVideoMuted = CurrentValueSubject<Bool, Never>(false)
-    internal var localVideoCapturer: RTCCameraVideoCapturer?
+    internal var localVideoCapturer: RTCVideoCapturer?
     
     var localAudioTrack: ReadOnlyCurrentValueSubject<RTCAudioTrack?, Never> {
         get{

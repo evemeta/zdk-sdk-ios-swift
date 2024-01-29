@@ -23,23 +23,28 @@ struct SyncStatuses {
     let connections: SyncStatus
 }
 
-class ConferenceData {
+class ConferenceData: DataRepository {
+    internal var sender: SenderPeerConnection? = nil
+    internal var receiver: ReceiverPeerConnection? = nil
+    
     let senderConnectionState = CurrentValueSubject<RTCPeerConnectionState, Never>(.closed)
     let senderICEConnectionState = CurrentValueSubject<RTCIceConnectionState, Never>(.closed)
     let receiverConnectionState = CurrentValueSubject<RTCPeerConnectionState, Never>(.closed)
     let receiverICEConnectionState = CurrentValueSubject<RTCIceConnectionState, Never>(.closed)
     
-    let isConferenceSyncing = CurrentValueSubject<Bool, Never>(true)
-    let conferenceSyncStatuses = CurrentValueSubject<SyncStatuses, Never>(SyncStatuses(streams: .idle, connections: .idle))
+    @Published var  isConferenceSyncing = true
+    @Published var conferenceSyncStatuses = SyncStatuses(streams: .idle, connections: .idle)
     let streams = CurrentValueSubject<[Room_Streams_Public_Server_V1_Stream], Never>([])
     let connections = CurrentValueSubject<[Room_Connections_Public_Server_V1_Connection], Never>([])
     
     let clientId: ReadOnlyCurrentValueSubject<String?, Never>
-    @Published var roomId: String? = nil
+    @Published public internal(set) var roomId: String? = nil
     
     init(clientId: ReadOnlyCurrentValueSubject<String?, Never>) {
         self.clientId = clientId
     }
+    
+    
     
     func handleStreamsUpdate(_ arr: NSArray){
         do {
@@ -75,5 +80,13 @@ class ConferenceData {
         return streams.value.first { stream in
             stream.userID == clientId.value && stream.kind == kind
         }
+    }
+    
+    func getTrackFor(mediaType: RTCRtpMediaType, userId: String) -> RTCMediaStreamTrack? {
+        guard let userTranscivers = self.receiver?.usedTranscivers[mediaType]![userId] else {
+            return nil
+        }
+        
+        return userTranscivers.first?.receiver.track
     }
 }

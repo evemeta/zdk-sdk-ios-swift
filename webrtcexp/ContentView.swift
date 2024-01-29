@@ -10,7 +10,7 @@ import WebKit
 import WebRTC
 import zdkpb
 
-private let roomId = "44e962b2-ff24-430d-849f-bf2b703a454f"
+private let roomId = "728a84d7-08c5-4de1-9804-691ecf62e505"
 
 struct ContentView: View {
     private let websocket: WebSocket
@@ -44,9 +44,9 @@ struct ContentView: View {
                 Image(systemName: "globe")
                     .imageScale(.large)
                     .foregroundStyle(.tint)
-                Text("ws: \(wsStatus.rawValue)").onReceive(websocket.data.status){ x in self.wsStatus = x}
-                Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState){ x in self.senderStatus = x}
-                Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState){ x in self.receiverStatus = x}
+                Text("ws: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
+                Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
+                Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
             }
             VideoTrackView(track: $localVideoTrack, videoContentMode: .scaleAspectFit, mirror: true).onReceive(device.localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}.frame(maxHeight: 250)
             HStack{
@@ -100,6 +100,7 @@ struct WebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView  {
 
         self.webview.uiDelegate = context.coordinator
+        self.webview.loadHTMLString("", baseURL: nil)
         self.webview.load(self.request)
         do{
             try (self.websocket as! WKWebViewWebSocket).attach(self.webview)

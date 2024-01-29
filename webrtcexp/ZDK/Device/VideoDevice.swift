@@ -52,10 +52,14 @@ let defaultVideoConstraints = VideoConstraints(width: MinIdealMaxValue(ideal: 12
 
 extension Device {
     
-    private func createLocalVideoTrack(_ constraints: VideoConstraints) -> (RTCCameraVideoCapturer, RTCVideoTrack) {
+    private func createLocalVideoTrack(_ constraints: VideoConstraints) -> (RTCVideoCapturer, RTCVideoTrack) {
         let videoSource = factory.videoSource()
         videoSource.adaptOutputFormat(toWidth: constraints.width.ideal, height: constraints.height.ideal, fps: constraints.frameRate.ideal)
+        #if targetEnvironment(simulator)
+        let capturer = RTCFileVideoCapturer(delegate: videoSource)
+        #else
         let capturer = RTCCameraVideoCapturer(delegate: videoSource)
+        #endif
         let track = factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
         return (capturer, track)
     }
@@ -77,7 +81,17 @@ extension Device {
     func turnOffCam(){
         if let track = self._localVideoTrack.value {
             self._localVideoTrack.value = nil
-            self.localVideoCapturer!.stopCapture()
+            switch self.localVideoCapturer! {
+            case let cameraCapturer as RTCCameraVideoCapturer:
+                cameraCapturer.stopCapture()
+                break
+            case let fileCapturer as RTCFileVideoCapturer:
+                fileCapturer.stopCapture()
+                break
+            default:
+                fatalError("unimplemented turnOffCam for this capturer")
+            }
+
             self.localVideoCapturer = nil
             self.localMediaStream.removeVideoTrack(track)
         }
@@ -101,6 +115,9 @@ extension Device {
         
         try await self.checkAndRequestPermission(.video)
         
+        #if targetEnvironment(simulator)
+        print("using file as camera")
+        #else
         let frontCamera = (RTCCameraVideoCapturer.captureDevices().first { $0.position == .front })
         var formats = RTCCameraVideoCapturer.supportedFormats(for: frontCamera!)
         formats = formats.filter{ format in
@@ -120,12 +137,19 @@ extension Device {
         if selectedFormat == nil {
             throw ConstraintError.overConstrained("no format could be found")
         }
+        #endif
+        
         
         turnOffCam()
         let (capturer, videoTrack) = self.createLocalVideoTrack(constraints)
         self.localVideoCapturer = capturer
         self._localVideoTrack.value = videoTrack
         self.localMediaStream.addVideoTrack(videoTrack)
-        try await capturer.startCapture(with: frontCamera!, format: selectedFormat!, fps: Int(constraints.frameRate.max))
+        
+        #if targetEnvironment(simulator)
+        (capturer as! RTCFileVideoCapturer).startCapturing(fromFileNamed: "")
+        #else
+        try await (capturer as! RTCCameraVideoCapturer).startCapture(with: frontCamera!, format: selectedFormat!, fps: Int(constraints.frameRate.max))
+        #endif
     }
 }

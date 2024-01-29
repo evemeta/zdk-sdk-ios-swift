@@ -12,6 +12,7 @@ import zdkpb
 extension CorePeerConnection: RTCDataChannelDelegate {
     func dataChannelDidChangeState(_ dataChannel: RTCDataChannel) {
         log("\(dataChannel.label) '\(dataChannel.channelId)' dataChannel did change state: \(dataChannel.readyState)")
+        self.communicationReady = self.serverDataChannel.readyState == .open && self.pingDataChannel.readyState == .open
     }
     
     func dataChannel(_ dataChannel: RTCDataChannel, didReceiveMessageWith buffer: RTCDataBuffer) {
