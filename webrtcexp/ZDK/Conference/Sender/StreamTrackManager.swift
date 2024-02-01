@@ -41,7 +41,6 @@ extension SenderPeerConnection {
         self.connectionState
             .first(where: { $0 == .connected })
             .sink { state in
-                print("connected!")
                 StreamTrackManager
                     .start(conferenceData: self.data, streamsService: self.streamsService, kind: .video, hasStream: hasVideoStream)
                     .sink(receiveValue:  { status in
@@ -81,7 +80,7 @@ class StreamTrackManager {
         }
         
         return hasStream
-            .combineLatest(conferenceData.conferenceSyncStatuses)
+            .combineLatest(conferenceData.$conferenceSyncStatuses)
             .filter { $1.streams == .idle}
             .map { $0.0 }
             .compactMap { $0 }

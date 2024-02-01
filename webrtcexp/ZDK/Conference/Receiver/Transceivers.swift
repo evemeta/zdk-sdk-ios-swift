@@ -55,8 +55,9 @@ class Transceivers {
                 return nil
             }
             //TODO: If there are multiple video/audio tracks this will fail
-            
+        
             if usedTransciversByUser.count > 1 {
+                print(usedTransciversByUser)
                 fatalError("usedTransciversByUser.count > 1: not implemented")
             }
             

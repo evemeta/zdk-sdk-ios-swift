@@ -83,28 +83,28 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
                 return
             }
             
-            self.data.conferenceSyncStatuses.value = SyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
+            self.data.conferenceSyncStatuses = SyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
             break
         case "streams":
             guard let data = dict["data"]! as? NSArray else {
                 return
             }
             
-            self.data.handleStreamsUpdate(data)
+            self.data.handleUpdate(data, subject: self.data.streams)
             break
         case "connections":
             guard let data = dict["data"]! as? NSArray else {
                 return
             }
             
-            self.data.handleConnectionsUpdate(data)
+            self.data.handleUpdate(data, subject: self.data.connections)
             break
         case "isConferenceSyncing":
             guard let data = dict["data"]! as? Int else {
                 return
             }
             
-            self.data.isConferenceSyncing.value = data == 1 ? true : false
+            self.data.isConferenceSyncing = data == 1 ? true : false
             break
         default:
             print("unhandled data in conferenceProxyHandler")

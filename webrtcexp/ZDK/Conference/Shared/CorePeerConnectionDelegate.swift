@@ -16,11 +16,17 @@ extension CorePeerConnection: RTCPeerConnectionDelegate {
     }
     
     func peerConnection(_ peerConnection: RTCPeerConnection, didChange stateChanged: RTCSignalingState) {
-        
+        logger.debug("onRTCSignalingState: \(stateChanged)")
     }
     
     func peerConnection(_ peerConnection: RTCPeerConnection, didAdd stream: RTCMediaStream) {
-        log("onRTCMediaStream-Add: \(stream)")
+        //log("onRTCMediaStream-Add: \(stream)")
+        
+    }
+    
+    func peerConnection(_ peerConnection: RTCPeerConnection, didStartReceivingOn tr: RTCRtpTransceiver) {
+        //log("onRTCRtpTransceiver-didStartReceivingOn: \(tr.receiver.track!)")
+        
     }
     
     func peerConnection(_ peerConnection: RTCPeerConnection, didRemove stream: RTCMediaStream) {

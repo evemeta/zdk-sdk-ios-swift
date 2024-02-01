@@ -19,7 +19,7 @@ struct Camera {
     let deviceId: String
     let name: String
     internal let device: AVCaptureDevice
-    
+
     init(device: AVCaptureDevice) {
         self.deviceId = device.uniqueID
         self.name = device.localizedName
@@ -71,7 +71,7 @@ class Device {
         } else {
             throw DevicePermissionError.deviceUnavailable
         }
-        
+
     }
     
     internal func checkAndRequestPermission(_ type: AVMediaType) async throws {
@@ -91,7 +91,7 @@ class Device {
     }
     
     
-    
+
     private func updateAudioSession() {
         print(self.rtcAudioSession)
         print(self.rtcAudioSession.currentRoute)
@@ -102,9 +102,3 @@ class Device {
     }
     
 }
-
-
-// uzyc switcha tylko do swipe camerki tyl / przod
-// zapisac constrainty przy turnOnCam i uzyc ich nastepnym razem
-// zmapowac device'y do id
-// zmergowac sie ze zmianami Patryka

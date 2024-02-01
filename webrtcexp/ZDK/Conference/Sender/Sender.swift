@@ -10,11 +10,18 @@ import WebRTC
 import zdkpb
 import DataCompression
 import Combine
+import os
 
 private let defaultVideoCodecs = [Codec.VP9, Codec.VP8, Codec.AV1]
 private let defaultAudioCodecs = [Codec.OPUS]
 
 internal class SenderPeerConnection: CorePeerConnection {
+    override internal var logger: Logger {
+        get {
+            SenderPeerConnection._logger
+        }
+    }
+    internal static let _logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: SenderPeerConnection.self))
     
     internal let device: Device
     internal let cameraTransceiver: RTCRtpTransceiver
