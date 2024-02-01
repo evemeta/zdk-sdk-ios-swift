@@ -59,31 +59,37 @@ extension Device {
         let track = factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
         return (capturer, track)
     }
-    
+
+
     func muteCamera(){
-        if let track = self._localVideoTrack.value {
+        if let track = self.localVideoTrack {
             track.isEnabled = false
-            self._localVideoMuted.value = true
+            self.localVideoMuted = true
         }
     }
     
     func unmuteCamera(){
-        if let track = self._localVideoTrack.value {
+        if let track = self.localVideoTrack {
             track.isEnabled = true
-            self._localVideoMuted.value = false
+            self.localVideoMuted = false
         }
     }
     
     func turnOffCam(){
-        if let track = self._localVideoTrack.value {
-            self._localVideoTrack.value = nil
+        if let track = self.localVideoTrack {
+            self.localVideoTrack = nil
             self.localVideoCapturer!.stopCapture()
             self.localVideoCapturer = nil
             self.localMediaStream.removeVideoTrack(track)
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints, completionHandler handler: @escaping (Error?) -> Void){
+    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints, cameraId: String, completionHandler handler: @escaping (Error?) -> Void){
+        
+        if self.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) {
+            self.selectedCamera = self.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device
+        }
+        
         Task{
             do {
                 try await self.turnOnCam(constraints: constraints)
@@ -94,25 +100,27 @@ extension Device {
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints) async throws {
-        try constraints.width.validate()
-        try constraints.height.validate()
-        try constraints.frameRate.validate()
+    func turnOnCam(constraints: VideoConstraints? = nil) async throws {
+        
+        let currentConstraints = constraints ?? self.constraints ?? defaultVideoConstraints
+        
+        try currentConstraints.width.validate()
+        try currentConstraints.height.validate()
+        try currentConstraints.frameRate.validate()
         
         try await self.checkAndRequestPermission(.video)
         
-        let frontCamera = (RTCCameraVideoCapturer.captureDevices().first { $0.position == .front })
-        var formats = RTCCameraVideoCapturer.supportedFormats(for: frontCamera!)
+        var formats = RTCCameraVideoCapturer.supportedFormats(for: self.selectedCamera!)
         formats = formats.filter{ format in
-            return constraints.frameRate.min >= Int32(format.videoSupportedFrameRateRanges.last!.minFrameRate) && Int32(format.videoSupportedFrameRateRanges.last!.maxFrameRate) <= constraints.frameRate.max && CMFormatDescriptionGetMediaSubType(format.formatDescription) == 875704422
+            return currentConstraints.frameRate.min >= Int32(format.videoSupportedFrameRateRanges.last!.minFrameRate) && Int32(format.videoSupportedFrameRateRanges.last!.maxFrameRate) <= currentConstraints.frameRate.max && CMFormatDescriptionGetMediaSubType(format.formatDescription) == 875704422
         }
         .filter { format in
-            return format.formatDescription.dimensions.width >= constraints.width.min && format.formatDescription.dimensions.height >= constraints.height.min
+            return format.formatDescription.dimensions.width >= currentConstraints.width.min && format.formatDescription.dimensions.height >= currentConstraints.height.min
         }
         
-        if !constraints.width.isAllTheSame && !constraints.height.isAllTheSame {
+        if !currentConstraints.width.isAllTheSame && !currentConstraints.height.isAllTheSame {
             formats = formats.filter { format in
-                return format.formatDescription.dimensions.width <= constraints.width.max && format.formatDescription.dimensions.height <= constraints.height.max
+                return format.formatDescription.dimensions.width <= currentConstraints.width.max && format.formatDescription.dimensions.height <= currentConstraints.height.max
             }
         }
         
@@ -121,11 +129,32 @@ extension Device {
             throw ConstraintError.overConstrained("no format could be found")
         }
         
+        self.constraints = currentConstraints
+        
         turnOffCam()
-        let (capturer, videoTrack) = self.createLocalVideoTrack(constraints)
+        let (capturer, videoTrack) = self.createLocalVideoTrack(currentConstraints)
         self.localVideoCapturer = capturer
-        self._localVideoTrack.value = videoTrack
+        self.localVideoTrack = videoTrack
         self.localMediaStream.addVideoTrack(videoTrack)
-        try await capturer.startCapture(with: frontCamera!, format: selectedFormat!, fps: Int(constraints.frameRate.max))
+        try await capturer.startCapture(with: self.selectedCamera!, format: selectedFormat!, fps: Int(currentConstraints.frameRate.max))
     }
+    
+    func switchCam(completionHandler handler: @escaping ((Error?) -> Void)) {
+        
+        if self.selectedCamera!.position == .front {
+            self.selectedCamera = self.availableCameras.first(where: { $0.device.position == .back })?.device
+        } else {
+            self.selectedCamera = self.availableCameras.first(where: { $0.device.position == .front })?.device
+        }
+        
+        Task {
+              do {
+                  try await self.turnOnCam()
+                  handler(nil)
+              } catch {
+                  handler(error)
+              }
+          }
+    }
+        
 }

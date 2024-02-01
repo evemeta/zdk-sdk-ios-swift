@@ -61,6 +61,15 @@ struct ContentView: View {
                 } : Button("cam off"){
                     device.turnOffCam()
                 }
+                localVideoTrack != nil && Button("switch cam"){
+                    Task {
+                        do {
+                            try await device.switchCam()
+                        } catch {
+                            print("failed to switch cam: \(error)")
+                        }
+                    }
+                }
                 !self.isVideoMuted ? Button("mute cam"){
                     device.muteCamera()
                 } :  Button("unmute cam"){
