@@ -47,7 +47,7 @@ class Device {
     @Published var availableCameras: [Camera] = []
 
     @Published var selectedCamera: AVCaptureDevice? = nil
-    internal var localVideoCapturer: RTCCameraVideoCapturer?
+    internal var localVideoCapturer: RTCVideoCapturer?
     internal var constraints: VideoConstraints? = nil
     
     init(customAudioDevice: RTCAudioDevice? = nil) throws {

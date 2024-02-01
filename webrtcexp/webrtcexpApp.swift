@@ -7,9 +7,18 @@
 
 import SwiftUI
 
+func createDevice() -> Device {
+    do {
+        return try Device()
+    } catch {
+        fatalError("failed to init device module")
+    }
+}
+
 let websocket: WebSocket = createWebSocket()
-let deviceM: Device = Device()
-let conference: Conference = Conference(websocket: websocket, device: deviceM)
+let deviceM: Device = createDevice()
+let room: Room = Room(websocket: websocket)
+let conference: Conference = Conference(websocket: websocket, device: deviceM, room: room)
 
 
 @main

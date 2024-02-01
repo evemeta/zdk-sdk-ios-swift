@@ -48,7 +48,7 @@ struct ContentView: View {
                 Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
                 Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
             }
-            VideoTrackView(track: $localVideoTrack, videoContentMode: .scaleAspectFit, mirror: true).onReceive(device.localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}.frame(maxHeight: 250)
+            VideoTrackView(track: $localVideoTrack, videoContentMode: .scaleAspectFit, mirror: true).onReceive(device.$localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}.frame(maxHeight: 250)
             HStack{
                 localVideoTrack == nil ? Button("cam on"){
                     Task{
@@ -61,12 +61,15 @@ struct ContentView: View {
                 } : Button("cam off"){
                     device.turnOffCam()
                 }
-                localVideoTrack != nil && Button("switch cam"){
-                    Task {
-                        do {
-                            try await device.switchCam()
-                        } catch {
-                            print("failed to switch cam: \(error)")
+                if localVideoTrack != nil {
+                    Button("Switch Cam") {
+                        Task {
+                            do {
+                                try await device.switchCam()
+                            } catch {
+                                print("Failed to switch cam: \(error)")
+                                // Optionally, add more user-friendly error handling here
+                            }
                         }
                     }
                 }
@@ -78,7 +81,7 @@ struct ContentView: View {
             }
             wv.frame(maxHeight: 300)
             
-        }.onReceive(device.localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
+        }.onReceive(device.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
         .padding()
     }
 }
