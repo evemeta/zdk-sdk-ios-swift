@@ -27,7 +27,7 @@ struct ContentView: View {
     @State var localVideoTrack: RTCVideoTrack? = nil
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
-    
+
     init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
         self.websocket = websocket
         self.device = device
@@ -42,7 +42,7 @@ struct ContentView: View {
 //            print("Failed to attach websocket to webview: \(error).")
 //        }
     }
-    
+
     var conferenceStatuses: some View {
         HStack{
             Image(systemName: "globe")
@@ -52,7 +52,7 @@ struct ContentView: View {
             Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
         }
     }
-    
+
     var camButtons: some View {
         HStack{
             localVideoTrack == nil ? Button("cam on"){
@@ -66,6 +66,18 @@ struct ContentView: View {
             } : Button("cam off"){
                 device.turnOffCam()
             }
+            if localVideoTrack != nil {
+                Button("Switch Cam") {
+                    Task {
+                        do {
+                            try await device.switchCam()
+                        } catch {
+                            print("Failed to switch cam: \(error)")
+                            // Optionally, add more user-friendly error handling here
+                        }
+                    }
+                }
+            }
             !self.isVideoMuted ? Button("mute cam"){
                 device.muteCamera()
             } :  Button("unmute cam"){
@@ -73,7 +85,7 @@ struct ContentView: View {
             }
         }
     }
-    
+
     var membersWithMediaView: some View {
         List(membersWithMedia) { member in
             HStack{
@@ -125,9 +137,9 @@ struct ContentView: View {
             membersWithMediaView
             ProgressView()
         }.onReceive(device.localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
-        
+
     }
-    
+
     func activateDemo() async throws {
         let token = try await getToken()
         try await self.user.actions.open(token: token)
@@ -135,8 +147,8 @@ struct ContentView: View {
         try await self.room.actions.joinRoom(roomId: self.roomId)
         print("joined room!")
     }
-    
-    
+
+
 }
 
 //#Preview {

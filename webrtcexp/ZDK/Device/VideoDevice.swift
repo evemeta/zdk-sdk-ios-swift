@@ -75,24 +75,25 @@ extension Device {
         let track = factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
         return (capturer, track)
     }
-    
+
+
     func muteCamera(){
-        if let track = self._localVideoTrack.value {
+        if let track = self.localVideoTrack {
             track.isEnabled = false
-            self._localVideoMuted.value = true
+            self.localVideoMuted = true
         }
     }
     
     func unmuteCamera(){
-        if let track = self._localVideoTrack.value {
+        if let track = self.localVideoTrack {
             track.isEnabled = true
-            self._localVideoMuted.value = false
+            self.localVideoMuted = false
         }
     }
     
     func turnOffCam(){
-        if let track = self._localVideoTrack.value {
-            self._localVideoTrack.value = nil
+        if let track = self.localVideoTrack {
+            self.localVideoTrack = nil
             switch self.localVideoCapturer! {
             case let cameraCapturer as RTCCameraVideoCapturer:
                 cameraCapturer.stopCapture()
@@ -104,16 +105,16 @@ extension Device {
                 fatalError("unimplemented turnOffCam for this capturer")
             }
 
-            self.currentVideoConstrains = nil
             self.localVideoCapturer = nil
             self.localMediaStream.removeVideoTrack(track)
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints, completionHandler handler: @escaping (Error?) -> Void){
+    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints, cameraId: String? = nil, completionHandler handler: @escaping (Error?) -> Void){
+
         Task{
             do {
-                try await self.turnOnCam(constraints: constraints)
+                try await self.turnOnCam(constraints: constraints, cameraId: cameraId)
                 handler(nil)
             }catch{
                 handler(error)
@@ -121,33 +122,32 @@ extension Device {
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints) async throws {
-        try constraints.width.validate()
-        try constraints.height.validate()
-        try constraints.frameRate.validate()
-        
-        if constraints == self.currentVideoConstrains && self._localVideoTrack.value != nil {
-            print("turnOnCam did nothing, nothing changed, keeping everything as it was")
-            return
-        }
+    func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil) async throws {
+
+        let currentCamera = self.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device : self.selectedCamera
+
+        let currentConstraints = constraints ?? self.constraints ?? defaultVideoConstraints
+
+        try currentConstraints.width.validate()
+        try currentConstraints.height.validate()
+        try currentConstraints.frameRate.validate()
         
         try await self.checkAndRequestPermission(.video)
         
         #if targetEnvironment(simulator)
         print("using file as camera")
         #else
-        let frontCamera = (RTCCameraVideoCapturer.captureDevices().first { $0.position == .front })
-        var formats = RTCCameraVideoCapturer.supportedFormats(for: frontCamera!)
+        var formats = RTCCameraVideoCapturer.supportedFormats(for: currentCamera!)
         formats = formats.filter{ format in
-            return constraints.frameRate.min >= Int32(format.videoSupportedFrameRateRanges.last!.minFrameRate) && Int32(format.videoSupportedFrameRateRanges.last!.maxFrameRate) <= constraints.frameRate.max && CMFormatDescriptionGetMediaSubType(format.formatDescription) == 875704422
+            return currentConstraints.frameRate.min >= Int32(format.videoSupportedFrameRateRanges.last!.minFrameRate) && Int32(format.videoSupportedFrameRateRanges.last!.maxFrameRate) <= currentConstraints.frameRate.max && CMFormatDescriptionGetMediaSubType(format.formatDescription) == 875704422
         }
         .filter { format in
-            return format.formatDescription.dimensions.width >= constraints.width.min && format.formatDescription.dimensions.height >= constraints.height.min
+            return format.formatDescription.dimensions.width >= currentConstraints.width.min && format.formatDescription.dimensions.height >= currentConstraints.height.min
         }
         
-        if !constraints.width.isAllTheSame && !constraints.height.isAllTheSame {
+        if !currentConstraints.width.isAllTheSame && !currentConstraints.height.isAllTheSame {
             formats = formats.filter { format in
-                return format.formatDescription.dimensions.width <= constraints.width.max && format.formatDescription.dimensions.height <= constraints.height.max
+                return format.formatDescription.dimensions.width <= currentConstraints.width.max && format.formatDescription.dimensions.height <= currentConstraints.height.max
             }
         }
         
@@ -156,19 +156,43 @@ extension Device {
             throw ConstraintError.overConstrained("no format could be found")
         }
         #endif
-        
+
+
+        self.constraints = currentConstraints
         
         turnOffCam()
-        self.currentVideoConstrains = constraints
-        let (capturer, videoTrack) = self.createLocalVideoTrack(constraints)
+        let (capturer, videoTrack) = self.createLocalVideoTrack(currentConstraints)
         self.localVideoCapturer = capturer
-        self._localVideoTrack.value = videoTrack
+        self.localVideoTrack = videoTrack
         self.localMediaStream.addVideoTrack(videoTrack)
-        
+
         #if targetEnvironment(simulator)
         (capturer as! RTCFileVideoCapturer).startCapturing(fromFileNamed: "")
         #else
-        try await (capturer as! RTCCameraVideoCapturer).startCapture(with: frontCamera!, format: selectedFormat!, fps: Int(constraints.frameRate.max))
+        try await (capturer as! RTCCameraVideoCapturer).startCapture(with: self.selectedCamera!, format: selectedFormat!, fps: Int(currentConstraints.frameRate.max))
         #endif
     }
+
+    func switchCam(completionHandler handler: @escaping (Error?) -> Void) {
+        Task {
+              do {
+                  try await self.switchCam()
+                  handler(nil)
+              } catch {
+                  handler(error)
+              }
+          }
+    }
+
+    func switchCam() async throws {
+        if self.selectedCamera!.position == .front {
+            self.selectedCamera = self.availableCameras.first(where: { $0.device.position == .back })?.device
+        } else {
+            self.selectedCamera = self.availableCameras.first(where: { $0.device.position == .front })?.device
+        }
+
+        try await self.turnOnCam()
+
+    }
+
 }

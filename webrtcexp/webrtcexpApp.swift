@@ -9,7 +9,7 @@ import SwiftUI
 
 func createDevice() -> Device {
     do {
-        return Device()
+        return try Device()
     }catch{
         fatalError("failed to init device module")
     }
@@ -27,7 +27,7 @@ let conference: Conference = Conference(core: core, websocket: websocket, device
 struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(websocket, deviceM, conference, user, room)
+            ContentView(websocket, deviceM, conference)
         }
     }
 }

@@ -107,7 +107,7 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
             self.data.isConferenceSyncing = data == 1 ? true : false
             break
         default:
-            print("unhandeled data in conferenceProxyHandler")
+            print("unhandled data in conferenceProxyHandler")
             print(dict)
             break
         }

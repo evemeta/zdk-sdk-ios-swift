@@ -38,22 +38,22 @@ extension Device {
     }
     
     func muteMic(){
-        if let audioTrack = self._localAudioTrack.value {
+        if let audioTrack = self.localAudioTrack {
             audioTrack.isEnabled = false
-            _localAudioMuted.value = true
+            localAudioMuted = true
         }
     }
     
     func unmuteMic(){
-        if let audioTrack = self._localAudioTrack.value {
+        if let audioTrack = self.localAudioTrack {
             audioTrack.isEnabled = true
-            _localAudioMuted.value = false
+            localAudioMuted = false
         }
     }
     
     func turnOffMic(){
-        if let audioTrack = self._localAudioTrack.value {
-            self._localAudioTrack.value = nil
+        if let audioTrack = self.localAudioTrack {
+            self.localAudioTrack = nil
             self.localMediaStream.removeAudioTrack(audioTrack)
         }
     }
@@ -63,7 +63,7 @@ extension Device {
         
         self.turnOffMic()
         let audioTrack = self.createLocalAudioTrack(constraints: constraints)
-        self._localAudioTrack.value = audioTrack
+        self.localAudioTrack = audioTrack
         self.localMediaStream.addAudioTrack(audioTrack)
     }
     

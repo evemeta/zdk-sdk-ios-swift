@@ -12,6 +12,19 @@ import Combine
 enum DevicePermissionError: Error {
     case userDenied
     case previouslyDenied
+    case deviceUnavailable
+}
+
+struct Camera {
+    let deviceId: String
+    let name: String
+    internal let device: AVCaptureDevice
+
+    init(device: AVCaptureDevice) {
+        self.deviceId = device.uniqueID
+        self.name = device.localizedName
+        self.device = device
+    }
 }
 
 private let x = RTCInitializeSSL()
@@ -27,40 +40,38 @@ class Device {
     ]
     
     internal let localMediaStream: RTCMediaStream
-    internal let _localAudioTrack = CurrentValueSubject<RTCAudioTrack?, Never>(nil)
-    internal let _localAudioMuted = CurrentValueSubject<Bool, Never>(false)
-    internal let _localVideoTrack = CurrentValueSubject<RTCVideoTrack?, Never>(nil)
-    internal let _localVideoMuted = CurrentValueSubject<Bool, Never>(false)
+    @Published var localAudioTrack: RTCAudioTrack? = nil
+    @Published var localAudioMuted: Bool = false
+    @Published var localVideoTrack: RTCVideoTrack? = nil
+    @Published var localVideoMuted: Bool = false
+    @Published var availableCameras: [Camera] = []
+
+    @Published var selectedCamera: AVCaptureDevice? = nil
     internal var localVideoCapturer: RTCVideoCapturer?
-    var currentVideoConstrains: VideoConstraints?
-    
-    var localAudioTrack: ReadOnlyCurrentValueSubject<RTCAudioTrack?, Never> {
-        get{
-            ReadOnlyCurrentValueSubject<RTCAudioTrack?, Never>(self._localAudioTrack)
-        }
-    }    
-    var localVideoTrack: ReadOnlyCurrentValueSubject<RTCVideoTrack?, Never> {
-        get{
-            ReadOnlyCurrentValueSubject<RTCVideoTrack?, Never>(self._localVideoTrack)
-        }
-    }
-    var localVideoMuted: ReadOnlyCurrentValueSubject<Bool, Never> {
-        get{
-            ReadOnlyCurrentValueSubject<Bool, Never>(self._localVideoMuted)
-        }
-    }
-    var localAudioMuted: ReadOnlyCurrentValueSubject<Bool, Never> {
-        get{
-            ReadOnlyCurrentValueSubject<Bool, Never>(self._localAudioMuted)
-        }
-    }
-    
-    init(customAudioDevice: RTCAudioDevice? = nil){
+    internal var constraints: VideoConstraints? = nil
+
+    init(customAudioDevice: RTCAudioDevice? = nil) throws {
         print("Device:init")
         let videoEncoderFactory = RTCDefaultVideoEncoderFactory()
         let videoDecoderFactory = RTCDefaultVideoDecoderFactory()
         self.factory = RTCPeerConnectionFactory(encoderFactory: videoEncoderFactory, decoderFactory: videoDecoderFactory, audioDevice: customAudioDevice)
         self.localMediaStream = self.factory.mediaStream(withStreamId: "zdk_mediastream_01")
+        self.availableCameras = AVCaptureDevice.DiscoverySession(
+            deviceTypes: [
+                .builtInWideAngleCamera,
+                .builtInTelephotoCamera,
+                .external
+            ],
+            mediaType: .video,
+            position: .unspecified).devices.map { Camera(device: $0) }
+        if let frontCamera = self.availableCameras.first(where: { $0.device.position == .front })?.device {
+            self.selectedCamera = frontCamera
+        } else if let camera = self.availableCameras.first?.device {
+            self.selectedCamera = camera
+        } else {
+            throw DevicePermissionError.deviceUnavailable
+        }
+
     }
     
     internal func checkAndRequestPermission(_ type: AVMediaType) async throws {
@@ -80,6 +91,7 @@ class Device {
     }
     
     
+
     private func updateAudioSession() {
         print(self.rtcAudioSession)
         print(self.rtcAudioSession.currentRoute)
