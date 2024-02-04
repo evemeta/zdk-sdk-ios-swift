@@ -129,6 +129,13 @@ class CorePeerConnection: NSObject {
         self.statsTimer = initStatsTimer()
     }
     
+    deinit {
+        self.logger.debug("deinit")
+        for cancel in cancellableSet {
+            cancel.cancel()
+        }
+    }
+    
     private func initStatsTimer() -> Timer {
         return Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { timer in
             Task{

@@ -42,10 +42,22 @@ struct MinIdealMaxValue {
     }
 }
 
+extension MinIdealMaxValue: Equatable {
+    public static func ==(ls: MinIdealMaxValue, rs: MinIdealMaxValue) -> Bool {
+        return ls.min == rs.min && ls.max == rs.max && ls.ideal == rs.ideal
+    }
+}
+
 struct VideoConstraints {
     let width:     MinIdealMaxValue
     let height:    MinIdealMaxValue
     let frameRate: MinIdealMaxValue
+}
+
+extension VideoConstraints: Equatable {
+    public static func ==(ls: VideoConstraints, rs: VideoConstraints) -> Bool {
+        return ls.width == rs.width && ls.height == rs.height && ls.frameRate == rs.frameRate
+    }
 }
 
 let defaultVideoConstraints = VideoConstraints(width: MinIdealMaxValue(ideal: 1280), height: MinIdealMaxValue(ideal: 720), frameRate: MinIdealMaxValue(ideal: 30))
@@ -92,6 +104,7 @@ extension Device {
                 fatalError("unimplemented turnOffCam for this capturer")
             }
 
+            self.currentVideoConstrains = nil
             self.localVideoCapturer = nil
             self.localMediaStream.removeVideoTrack(track)
         }
@@ -112,6 +125,11 @@ extension Device {
         try constraints.width.validate()
         try constraints.height.validate()
         try constraints.frameRate.validate()
+        
+        if constraints == self.currentVideoConstrains && self._localVideoTrack.value != nil {
+            print("turnOnCam did nothing, nothing changed, keeping everything as it was")
+            return
+        }
         
         try await self.checkAndRequestPermission(.video)
         
@@ -141,6 +159,7 @@ extension Device {
         
         
         turnOffCam()
+        self.currentVideoConstrains = constraints
         let (capturer, videoTrack) = self.createLocalVideoTrack(constraints)
         self.localVideoCapturer = capturer
         self._localVideoTrack.value = videoTrack

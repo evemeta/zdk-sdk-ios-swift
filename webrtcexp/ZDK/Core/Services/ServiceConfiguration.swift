@@ -8,8 +8,8 @@
 import Foundation
 import NIO
 
-struct ServiceConfiguration {
+public struct ServiceConfiguration {
     let hostAddress: String
-    let token: ReadOnlyCurrentValueSubject<String?, Never>
+    let coreData: CoreData
     let group: EventLoopGroup
 }

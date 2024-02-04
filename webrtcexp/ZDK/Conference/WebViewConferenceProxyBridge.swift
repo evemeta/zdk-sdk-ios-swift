@@ -83,7 +83,7 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
                 return
             }
             
-            self.data.conferenceSyncStatuses = SyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
+            self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
             break
         case "streams":
             guard let data = dict["data"]! as? NSArray else {

@@ -53,6 +53,7 @@ struct VideoTrackView: UIViewRepresentable {
             return
         }
         
+        print("track removed from renderer (dismantleUIView)")
         track.remove(renderer)
     }
     

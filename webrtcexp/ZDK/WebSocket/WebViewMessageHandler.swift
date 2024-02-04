@@ -35,26 +35,6 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
             console.log("waiting...");
         }
     }, 100);
-    
-    const initIntervalUser = setInterval(() => {
-        if(zdkLatestModules && zdkLatestModules.User){
-            clearInterval(initIntervalUser);
-            zdkLatestModules.User.data._token.onChange((value) => {
-                window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "token", data: value});
-            });
-    
-            window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "token", data: zdkLatestModules.User.data._token.val()});
-    
-            zdkLatestModules.User.data.clientId.onChange((value) => {
-                window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "clientId", data: value});
-            });
-    
-            window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "clientId", data: zdkLatestModules.User.data.clientId.val()});
-            console.log("injection complete");
-        }else{
-            console.log("waiting...");
-        }
-    }, 100);
     """
     
     init(webview: WKWebView, data: WKWebViewWebSocketData, onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>, messageHandlerFunc: @escaping (String, NSArray) -> ()) {
@@ -79,6 +59,10 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
         }
         
         switch name {
+        case "log":
+            let logMessage = dict["data"]! as! String;
+            print("wv: \(logMessage)")
+            return
         case "status":
             let newStatus = TransportStatus(rawValue: dict["data"]! as! String)!
             if newStatus != data._status.value {
@@ -88,28 +72,6 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
         case "host":
             data._host.value = dict["data"]! as! String
             print("host: \(data._host.value)")
-            return
-        case "token":
-            guard let dictData = dict["data"] else {
-                return
-            }
-            
-            guard let token = dictData as? String else {
-                return
-            }
-            data._token.value = token
-            print("new token: \(token)")
-            return
-        case "clientId":
-            guard let dictData = dict["data"] else {
-                return
-            }
-            
-            guard let value = dictData as? String else {
-                return
-            }
-            data._clientId.value = value
-            print("new clientId: \(value)")
             return
         case "ack":
             guard let data = dict["data"]! as? NSArray else {

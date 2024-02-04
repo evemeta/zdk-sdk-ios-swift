@@ -10,48 +10,54 @@ import Combine
 import zdkpb
 import WebRTC
 
-enum MediaStatus {
-    case Unavailable
-    case Loading
-    case Ready
-    case Disabled
-    case Hidden
+public enum MediaStatus: String {
+    case Unavailable = "unavailable"
+    case Loading = "loading"
+    case Ready = "ready"
+    case Disabled = "disabled"
+    case Hidden = "hidden"
 }
 
-protocol MemberMedia {
+public protocol MemberMedia {
     var status: MediaStatus { get }
 }
 
-struct MemberAudioMedia: MemberMedia {
-    var status: MediaStatus
+public struct MemberAudioMedia: MemberMedia {
+    public var status: MediaStatus
     let track: RTCAudioTrack?
 }
 
 extension MemberAudioMedia: Equatable {
-    static func ==(ls: MemberAudioMedia, rs: MemberAudioMedia) -> Bool {
+    public static func ==(ls: MemberAudioMedia, rs: MemberAudioMedia) -> Bool {
         return ls.status == rs.status && ls.track == rs.track
     }
 }
 
-struct MemberVideoMedia: MemberMedia {
-    var status: MediaStatus
+public struct MemberVideoMedia: MemberMedia {
+    public var status: MediaStatus
     let track: RTCVideoTrack?
 }
 
 extension MemberVideoMedia: Equatable {
-    static func ==(ls: MemberVideoMedia, rs: MemberVideoMedia) -> Bool {
+    public static func ==(ls: MemberVideoMedia, rs: MemberVideoMedia) -> Bool {
         return ls.status == rs.status && ls.track == rs.track
     }
 }
 
-struct MemberWithMedia {
-    let member: Room_Members_Public_Server_V1_Member
-    let video: MemberVideoMedia
-    let audio: MemberAudioMedia
+public struct MemberWithMedia: Identifiable {
+    public var id: String {
+        get {
+            self.member.id
+        }
+    }
+    
+    public let member: Room_Members_Public_Server_V1_Member
+    public let video: MemberVideoMedia
+    public let audio: MemberAudioMedia
 }
 
 extension MemberWithMedia: Equatable {
-    static func ==(ls: MemberWithMedia, rs: MemberWithMedia) -> Bool {
+    public static func ==(ls: MemberWithMedia, rs: MemberWithMedia) -> Bool {
         return ls.member == rs.member && ls.video == rs.video && ls.audio == rs.audio
     }
 }

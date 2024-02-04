@@ -63,7 +63,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         peerConnection.addTransceiver(of: .video, init: transceiverInit)
         self.device = device
         self.room = room
-        super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomId!, data: data)
+        super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomData.roomId!, data: data)
         [
             self.packetHandler.addPacketHandler(self.handleStreamsPacket),
             self.packetHandler.addPacketHandler(self.handleSubscriptionRTTPacket),
@@ -72,6 +72,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         Task{
             try await self.connect()
             self.startSubscriptionManager()
+            self.startTrackManager()
 //            self.setupTrackListeners()
         }
         //peerConnection.statistics()
@@ -124,18 +125,29 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         }
         
         
-        let streamsPacketFuture = Future<Sfu_Public_Server_V1_StreamsPacket, Never> { promise in
-            self.onStreamsPacket.first().sink{ promise(.success($0)) }.store(in: &self.cancellableSet)
-        }
-        
-        logger.debug("streams packet sent ->>>")
-        try self.sendPacket(packet)
-        let streamsPacket = try await streamsPacketFuture
+        async let streamsPacketAsync = self.onStreamsPacket
             .setFailureType(to: ReceiverError.self)
             .timeout(.seconds(30), scheduler: self.concurrentQueue, customError: { return ReceiverError.RenegotiateTimeout})
             .first()
             .async()
         
+//        let streamsPacketFuture = Future<Sfu_Public_Server_V1_StreamsPacket, Never> { promise in
+//            self.onStreamsPacket.first().sink{
+//                promise(.success($0))
+//                print("streamsPacketFuture success!!!!")
+//            }.store(in: &self.cancellableSet)
+//        }
+        
+        logger.debug("streams packet sent ->>>")
+        try self.sendPacket(packet)
+//        let streamsPacket = try await streamsPacketFuture
+//            .receive(on: self.concurrentQueue)
+//            .print("renegotiate")
+//            .setFailureType(to: ReceiverError.self)
+//            .timeout(.seconds(30), scheduler: self.concurrentQueue, customError: { return ReceiverError.RenegotiateTimeout})
+//            .async()
+        
+        let streamsPacket = try await streamsPacketAsync
         let remoteDescription = try RTCSessionDescription(data: streamsPacket.sdpAnswer.unzip()!)
         logger.debug("streams packet received <<<-")
         logger.debug("b: setRemoteDescription start")
