@@ -27,7 +27,7 @@ let conference: Conference = Conference(core: core, websocket: websocket, device
 struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(websocket, deviceM, conference)
+            ContentView(websocket, deviceM, conference, user, room)
         }
     }
 }
