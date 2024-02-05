@@ -60,7 +60,8 @@ internal class SenderPeerConnection: CorePeerConnection {
         transceiverInit.direction = .sendOnly
         self.cameraTransceiver = peerConnection.addTransceiver(of: .video, init: transceiverInit)!
         self.microphoneTransceiver = peerConnection.addTransceiver(of: .audio, init: transceiverInit)!
-        super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomId!, data: data)
+        
+        super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomData.roomId!, data: data)
         [
             self.packetHandler.addPacketHandler(self.handleNoDataPacket),
             self.packetHandler.addPacketHandler(self.handleInputReadyPacket),

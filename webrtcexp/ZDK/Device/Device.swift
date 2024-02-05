@@ -32,11 +32,11 @@ private let x = RTCInitializeSSL()
 class Device {
     let data: DeviceData
     private let rtcAudioSession =  RTCAudioSession.sharedInstance()
-            
+
     init(customAudioDevice: RTCAudioDevice? = nil) throws {
         print("Device:init")
         self.data = DeviceData(customAudioDevice)
-      
+
         self.data.availableCameras = AVCaptureDevice.DiscoverySession(
             deviceTypes: [
                 .builtInWideAngleCamera,

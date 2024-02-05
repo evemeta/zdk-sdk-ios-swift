@@ -42,10 +42,22 @@ struct MinIdealMaxValue {
     }
 }
 
+extension MinIdealMaxValue: Equatable {
+    public static func ==(ls: MinIdealMaxValue, rs: MinIdealMaxValue) -> Bool {
+        return ls.min == rs.min && ls.max == rs.max && ls.ideal == rs.ideal
+    }
+}
+
 struct VideoConstraints {
     let width:     MinIdealMaxValue
     let height:    MinIdealMaxValue
     let frameRate: MinIdealMaxValue
+}
+
+extension VideoConstraints: Equatable {
+    public static func ==(ls: VideoConstraints, rs: VideoConstraints) -> Bool {
+        return ls.width == rs.width && ls.height == rs.height && ls.frameRate == rs.frameRate
+    }
 }
 
 let defaultVideoConstraints = VideoConstraints(width: MinIdealMaxValue(ideal: 1280), height: MinIdealMaxValue(ideal: 720), frameRate: MinIdealMaxValue(ideal: 30))
@@ -113,7 +125,7 @@ extension Device {
     func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil) async throws {
         
         let currentCamera = self.data.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.data.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device : self.data.selectedCamera
-        
+
         let currentConstraints = constraints ?? self.data.constraints ?? defaultVideoConstraints
 
         try currentConstraints.width.validate()
@@ -171,7 +183,7 @@ extension Device {
               }
           }
     }
-    
+
     func switchCam() async throws {
         if self.data.selectedCamera!.position == .front {
             self.data.selectedCamera = self.data.availableCameras.first(where: { $0.device.position == .back })?.device
@@ -180,7 +192,7 @@ extension Device {
         }
 
         try await self.turnOnCam()
-          
+
     }
 
 }

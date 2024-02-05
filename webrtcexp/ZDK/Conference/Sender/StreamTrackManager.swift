@@ -74,16 +74,18 @@ class StreamTrackManager {
             print("createStream")
             try await streamsService.create(Room_Streams_Public_Server_V1_CreateRequest.with {
                 $0.status = streamStatus
-                $0.roomID = conferenceData.roomId!
+                $0.roomID = conferenceData.roomData.roomId!
                 $0.kind = kind
             })
         }
         
+        let serialQueue = conferenceData.sender!.serialQueue
         return hasStream
             .combineLatest(conferenceData.$conferenceSyncStatuses)
             .filter { $1.streams == .idle}
-            .map { $0.0 }
-            .compactMap { $0 }
+            .receive(on: serialQueue)
+            .debounce(for: .milliseconds(100), scheduler: serialQueue)
+            .compactMap { $0.0 }
             .removeDuplicates()
             .map { hasStream in
                 let newStatus: Room_Streams_Public_Server_V1_Status = hasStream ? .enabled : .disabled

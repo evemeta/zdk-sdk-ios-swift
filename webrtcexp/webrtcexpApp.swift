@@ -10,22 +10,38 @@ import SwiftUI
 func createDevice() -> Device {
     do {
         return try Device()
-    } catch {
+    }catch{
         fatalError("failed to init device module")
     }
 }
 
-let websocket: WebSocket = createWebSocket()
+let core: Core = createCore(host: "dev.zu.casa")
+let websocket: WebSocket = createWebSocket(core: core)
+let user: User = createUser(core: core, websocket: websocket)
+let room: Room = createRoom(core: core, websocket: websocket)
 let deviceM: Device = createDevice()
-let room: Room = Room(websocket: websocket)
-let conference: Conference = Conference(websocket: websocket, device: deviceM, room: room)
+let conference: Conference = Conference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
 
 
 @main
 struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(websocket, deviceM, conference)
+            ContentView(websocket, deviceM, conference, user, room)
         }
     }
+}
+
+struct TokenResult: Codable {
+    let token: String
+}
+
+func getToken() async throws -> String {
+    guard let tokenUrl = URL(string: "https://demo.dev.zu.casa/api/token") else {
+        fatalError("invalid url")
+    }
+
+    let (data, _) = try await URLSession.shared.data(from: tokenUrl)
+    let tokenResult = try JSONDecoder().decode(TokenResult.self, from: data)
+    return tokenResult.token
 }

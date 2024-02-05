@@ -10,145 +10,209 @@ import WebKit
 import WebRTC
 import zdkpb
 
-private let roomId = "728a84d7-08c5-4de1-9804-691ecf62e505"
-
 struct ContentView: View {
     private let websocket: WebSocket
     private let device: Device
     private let conference: Conference
-    private var wv: WebView
+    private let user: User
+    private let room: Room
+//    private var wv: WebView
 
+    @State private var roomId: String = "83560ffc-1b4e-46ac-94c2-5bee13736a28"
+    @State var userStatus: UserStatus = .inactive
+    @State var roomStatus: RoomStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
     @State var senderStatus: RTCPeerConnectionState = .disconnected
     @State var receiverStatus: RTCPeerConnectionState = .disconnected
     @State var localVideoTrack: RTCVideoTrack? = nil
     @State var isVideoMuted: Bool = false
-    
-    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference) {
+    @State var membersWithMedia: [MemberWithMedia] = []
+
+    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
         self.websocket = websocket
         self.device = device
         self.conference = conference
-        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
-//        print("#0 \(Thread.current.isMainThread)")
-//        DispatchQueue.global().async {
-//            print("#1 \(Thread.current.isMainThread)")
-//            Task {
-//                print("#2 \(Thread.current.isMainThread)")
-//            }
+        self.user = user
+        self.room = room
+//        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
+//        self.wv.webview.load(URLRequest(url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!))
+//        do{
+//            try (self.websocket as! WKWebViewWebSocket).attach(self.wv.webview)
+//        }catch{
+//            print("Failed to attach websocket to webview: \(error).")
 //        }
+    }
+
+    var conferenceStatuses: some View {
+        HStack{
+            Image(systemName: "globe")
+                .imageScale(.large)
+                .foregroundStyle(.tint)
+            Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
+            Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
+        }
+    }
+
+    var camButtons: some View {
+        HStack{
+            localVideoTrack == nil ? Button("cam on"){
+                Task<Void, Never>{
+                    do {
+                        try await device.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
+                    }catch{
+                        print("failed to turn on the cam: \(error)")
+                    }
+                }
+            } : Button("cam off"){
+                device.turnOffCam()
+            }
+            if localVideoTrack != nil {
+                Button("switch Cam") {
+                    Task {
+                        do {
+                            try await device.switchCam()
+                        } catch {
+                            print("Failed to switch cam: \(error)")
+                            // Optionally, add more user-friendly error handling here
+                        }
+                    }
+                }
+            }
+            !self.isVideoMuted ? Button("mute cam"){
+                device.muteCamera()
+            } :  Button("unmute cam"){
+                device.unmuteCamera()
+            }
+        }
+    }
+
+    var membersWithMediaView: some View {
+        List(membersWithMedia) { member in
+            HStack{
+                VideoTrackView(track: .constant(member.video.track), videoContentMode: .scaleAspectFit, mirror: false)
+                VStack(alignment: .leading){
+                    Text("User ID: \(member.member.userID)")
+                    Text("Video Status: \(member.video.status.rawValue)")
+                    Text("Audio Status: \(member.audio.status.rawValue)")
+                }
+            }
+        }.onReceive(conference.data.$membersWithMedia.receive(on: DispatchQueue.main)){ x in self.membersWithMedia = x}
     }
 
     var body: some View {
         VStack {
-            HStack{
-                Image(systemName: "globe")
-                    .imageScale(.large)
-                    .foregroundStyle(.tint)
-                Text("ws: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
-                Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
-                Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
-            }
-            VideoTrackView(track: $localVideoTrack, videoContentMode: .scaleAspectFit, mirror: true).onReceive(device.data.$localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}.frame(maxHeight: 250)
-            HStack{
-                localVideoTrack == nil ? Button("cam on"){
-                    Task{
-                        do {
-                            try await device.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
-                        }catch{
-                            print("failed to turn on the cam: \(error)")
-                        }
-                    }
-                } : Button("cam off"){
-                    device.turnOffCam()
-                }
-                if localVideoTrack != nil {
-                    Button("Switch Cam") {
-                        Task {
-                            do {
-                                try await device.switchCam()
-                            } catch {
-                                print("Failed to switch cam: \(error)")
-                                // Optionally, add more user-friendly error handling here
-                            }
-                        }
+            Button("activate demo") {
+                Task<Void, Never>{
+                    do {
+                        try await activateDemo()
+                    } catch {
+                        print("failed to activate demo: \(error)")
                     }
                 }
-                !self.isVideoMuted ? Button("mute cam"){
-                    device.muteCamera()
-                } :  Button("unmute cam"){
-                    device.unmuteCamera()
+            }
+            Text("---- User ----")
+            Text("MODULE STATUS: \(userStatus.rawValue)").onReceive(user.data.$status.receive(on: DispatchQueue.main)){ x in self.userStatus = x}
+            Text("---- WebSocket ----")
+            Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
+            Text("---- Room ----")
+            Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
+            TextField("Enter roomId", text: $roomId)
+                .disableAutocorrection(true)
+                .border(.secondary)
+                .padding()
+            Button("join") {
+                Task<Void, Never> {
+                    do {
+                        try await self.room.actions.joinRoom(roomId: self.roomId)
+                    } catch {
+                        print("failed to join to room: \(error)")
+                    }
                 }
             }
-            wv.frame(maxHeight: 300)
-            
-        }.onReceive(device.data.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
-        .padding()
+            Text("---- Device ----")
+            camButtons
+            //wv.frame(maxHeight: 300)
+            Text("---- Conference ----")
+            conferenceStatuses
+            membersWithMediaView
+            ProgressView()
+        }.onReceive(device.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
+
     }
+
+    func activateDemo() async throws {
+        let token = try await getToken()
+        try await self.user.actions.open(token: token)
+        try await self.websocket.actions.open()
+        try await self.room.actions.joinRoom(roomId: self.roomId)
+        print("joined room!")
+    }
+
+
 }
 
 //#Preview {
 //    ContentView()
 //}
 
-
-
-struct WebView: UIViewRepresentable {
-    private let websocket: WebSocket
-    private let request: URLRequest
-    private let webview: WKWebView
-
-
-    init(_ websocket: WebSocket, url: URL) {
-        self.websocket = websocket
-        let webConfiguration = WKWebViewConfiguration()
-        webConfiguration.allowsInlineMediaPlayback = true
-        webConfiguration.mediaTypesRequiringUserActionForPlayback = []
-        self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
-        self.webview.isInspectable = true
-        self.webview.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
-        self.request = URLRequest(url: url)
-    }
-
-    func makeUIView(context: Context) -> WKWebView  {
-
-        self.webview.uiDelegate = context.coordinator
-        self.webview.loadHTMLString("", baseURL: nil)
-        self.webview.load(self.request)
-        do{
-            try (self.websocket as! WKWebViewWebSocket).attach(self.webview)
-        }catch{
-            print("Failed to attach websocket to webview: \(error).")
-        }
-        return self.webview
-    }
-
-    func updateUIView(_ uiView: WKWebView, context: Context) {
-
-//        uiView.load(self.request)
-    }
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(self)
-    }
-
-
-
-    class Coordinator: NSObject, WKUIDelegate {
-           var parent: WebView
-
-           init(_ parent: WebView) {
-               self.parent = parent
-           }
-
-            func webView(_ webView: WKWebView,
-                requestMediaCapturePermissionFor
-                origin: WKSecurityOrigin,initiatedByFrame
-                frame: WKFrameInfo,type: WKMediaCaptureType,
-                decisionHandler: @escaping (WKPermissionDecision) -> Void){
-                 decisionHandler(.grant)
-             }
-    }
-
-
-
-}
+//
+//
+//struct WebView: UIViewRepresentable {
+//    private let websocket: WebSocket
+//    private let request: URLRequest
+//    let webview: WKWebView
+//
+//
+//    init(_ websocket: WebSocket, url: URL) {
+//        self.websocket = websocket
+//        let webConfiguration = WKWebViewConfiguration()
+//        webConfiguration.allowsInlineMediaPlayback = true
+//        webConfiguration.mediaTypesRequiringUserActionForPlayback = []
+//        self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
+//        self.webview.isInspectable = true
+//        self.webview.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
+//        self.request = URLRequest(url: url)
+//    }
+//
+//    func makeUIView(context: Context) -> WKWebView  {
+//
+//        self.webview.uiDelegate = context.coordinator
+//        self.webview.load(self.request)
+//        do{
+//            try (self.websocket as! WKWebViewWebSocket).attach(self.webview)
+//        }catch{
+//            print("Failed to attach websocket to webview: \(error).")
+//        }
+//        return self.webview
+//    }
+//
+//    func updateUIView(_ uiView: WKWebView, context: Context) {
+//
+////        uiView.load(self.request)
+//    }
+//
+//    func makeCoordinator() -> Coordinator {
+//        Coordinator(self)
+//    }
+//
+//
+//
+//    class Coordinator: NSObject, WKUIDelegate {
+//           var parent: WebView
+//
+//           init(_ parent: WebView) {
+//               self.parent = parent
+//           }
+//
+//            func webView(_ webView: WKWebView,
+//                requestMediaCapturePermissionFor
+//                origin: WKSecurityOrigin,initiatedByFrame
+//                frame: WKFrameInfo,type: WKMediaCaptureType,
+//                decisionHandler: @escaping (WKPermissionDecision) -> Void){
+//                 decisionHandler(.grant)
+//             }
+//    }
+//
+//
+//
+//}

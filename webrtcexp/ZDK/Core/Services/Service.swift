@@ -46,8 +46,8 @@ class Service<T : GRPCClient> {
             return createClient(channel, options)
         }
         
-        self.client = create(config.token.value)
-        self.config.token.map({ newToken in create(newToken)}).assign(to: \.client, on: self).store(in: &self.cancellableSet)
+        self.client = create(config.coreData.token)
+        self.config.coreData.$token.map({ newToken in create(newToken)}).assign(to: \.client, on: self).store(in: &self.cancellableSet)
     }
     
     public func performAsyncUnaryCall<Request: Message & Sendable, Response: Message & Sendable>(

@@ -10,7 +10,28 @@ import zdkpb
 import Combine
 import SwiftProtobuf
 
-class RoomData: DataRepository {
-    let members = CurrentValueSubject<[Room_Members_Public_Server_V1_Member], Never>([])
+public enum RoomStatus: String {
+    case idle = "idle"
+    case loading = "loading"
+    case ready = "ready"
+    case reloading = "reloading"
+}
+
+public struct RoomSyncStatuses {
+    let room: SyncStatus
+    let members: SyncStatus
+    let restrictions: SyncStatus
+}
+
+public class RoomData: DataRepository {
+    let wsData: WebSocketData
     
+    public let members = CurrentValueSubject<[Room_Members_Public_Server_V1_Member], Never>([])
+    @Published public internal(set) var roomId: String?
+    @Published public internal(set) var status: RoomStatus = .idle
+//    @Published public internal(set) var syncStatuses: RoomSyncStatuses = RoomSyncStatuses(room: .idle, members: .idle, restrictions: .idle)
+    
+    init(wsData: WebSocketData) {
+        self.wsData = wsData
+    }
 }

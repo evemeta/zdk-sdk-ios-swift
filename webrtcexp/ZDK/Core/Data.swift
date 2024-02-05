@@ -11,9 +11,9 @@ import Combine
 import SwiftProtobuf
 
 
-class DataRepository {
+public class DataRepository {
     
-    func handleUpdate<T : SwiftProtobuf.Message>(_ arr: NSArray, subject: CurrentValueSubject<[T], Never>) where T: Equatable {
+    internal func handleUpdate<T : SwiftProtobuf.Message>(_ arr: NSArray, subject: CurrentValueSubject<[T], Never>) where T: Equatable {
         do {
             let values = try (arr as! Array<Array<UInt8>>).map {data in
                 return try T.init(serializedData: Data(data))

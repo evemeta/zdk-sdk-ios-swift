@@ -1,0 +1,37 @@
+//
+//  UserActions.swift
+//  webrtcexp
+//
+//  Created by Patryk Rogalski on 02/02/2024.
+//
+
+import Foundation
+import zdkpb
+
+public class UserActions {
+    let parent: _User
+    
+    init(parent: _User) {
+        self.parent = parent
+    }
+    
+    public func open(token: String) async throws -> User_Users_Public_Server_V1_User {
+        let call = """
+            try {
+                const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
+                const result = await zdkLatestModules.User.actions.open(token);
+                return {"result": Array.from(result[MESSAGE_TYPE].toBinary(result)), "error": null};
+            }catch(err){
+                return {"result": null, "error": err.toString()};
+            }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["token": token], contentWorld: .page)
+        let jsResult = JSResult<NSArray>(r: result)
+        
+        if jsResult.error != nil {
+            fatalError("failed to open user: \(jsResult.error)")
+        }
+    
+        return try User_Users_Public_Server_V1_User(serializedData: Data(jsResult.result as! Array<UInt8>))
+    }
+}

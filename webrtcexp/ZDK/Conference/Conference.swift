@@ -20,6 +20,7 @@ class Conference{
     private let websocket: _InternalWebSocket
     private let device: Device
     private let room: Room
+    private let user: User
     private var webviewBridge: WebViewConferenceProxyBridgeHandler?
     
     private let streamsService: StreamsService
@@ -28,34 +29,28 @@ class Conference{
     private var cancellableSet: Set<AnyCancellable> = []
     
     
-    init(websocket: WebSocket, device: Device, room: Room) {
-        Conference.logger.debug("Conference:init")
+    init(core: Core, websocket: WebSocket, device: Device, user: User, room: Room) {
+        Conference.logger.debug("init")
         self.websocket = (websocket as! _InternalWebSocket)
         self.device = device
+        self.user = user
         self.room = room
-        self.streamsService = StreamsService(config: self.websocket.serviceConfiguration)
-        self.data = ConferenceData(clientId: self.websocket.data.clientId)
+        self.streamsService = StreamsService(config: core.serviceConfiguration)
+        self.data = ConferenceData(userData: self.user.data, roomData: self.room.data)
         [
             self.websocket.addPacketHandler(self.handleRoomJoinPacket),
             self.websocket.addPacketHandler(self.handleSfuConnectPacket),
             self.websocket.addPacketHandler(self.handleSfuIceCandidatePacket),
         ].forEach { $0.store(in: &cancellableSet) }
         
-        self.websocket.addOnWebViewAttachListener(self.onWebViewAttach)
-//        self.data.streams.sink { receiveValue in
-//                print("streams values: \(receiveValue)")
-//        }.store(in: &cancellableSet)
+        self.webviewBridge = WebViewConferenceProxyBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
     }
     
     deinit {
-        Conference.logger.debug("Conference:deinit")
+        Conference.logger.debug("deinit")
         for cancel in cancellableSet {
             cancel.cancel()
         }
-    }
-    
-    private func onWebViewAttach(_ webview: WKWebView){
-        self.webviewBridge = WebViewConferenceProxyBridgeHandler(webview: webview, data: self.data)
     }
     
     private func handleSfuIceCandidatePacket(_ packet: Sfu_Public_Server_V1_IceCandidatePacket) {
@@ -69,7 +64,6 @@ class Conference{
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
-        self.data.roomId = packet.member.roomID
         Conference.logger.debug("handleRoomJoinPacket: \(packet.debugDescription)")
         if self.data.receiver == nil {
             concurrentQueue.async {
@@ -78,9 +72,9 @@ class Conference{
             
         }
         
-//        if sender == nil {
+//        if self.data.sender == nil {
 //            concurrentQueue.async {
-//                self.sender = SenderPeerConnection(websocket: self.websocket, device: self.device, streamsService: self.streamsService, data: self.data)
+//                self.data.sender = SenderPeerConnection(websocket: self.websocket, device: self.device, streamsService: self.streamsService, data: self.data)
 //            }
 //        }
         

@@ -24,7 +24,8 @@ extension ReceiverPeerConnection {
                 self.log("TrackManager finished with failure \(error)")
                 break
             }
-        } receiveValue: { subs in
+        } receiveValue: { membersWithMedia in
+            self.data.membersWithMedia = membersWithMedia
             self.logger.debug("TrackManager receiveValue!!!!!!!!!!")
         }.store(in: &self.cancellableSet)
     }
@@ -39,13 +40,13 @@ class TrackManager {
         
         return Publishers.CombineLatest4(receiverConnection.data.streams, receiverConnection.data.connections, receiverConnection.$activeSfuSubs, localTracksPublisher)
             .receive(on: receiverConnection.serialQueue)
-            .debounce(for: .milliseconds(50), scheduler: receiverConnection.serialQueue)
+            .debounce(for: .milliseconds(100), scheduler: receiverConnection.serialQueue)
             .map({ streams, connections, subscriptions, localTracks in
-                let clientId = receiverConnection.data.clientId.value
+                let clientId = receiverConnection.data.userData.clientId
                 let clientVideoTrack = receiverConnection.device.data.localVideoTrack
                 let clientAudioTrack = receiverConnection.device.data.localAudioTrack
-                
-                let members = receiverConnection.room.data.members.value
+
+                let members = receiverConnection.data.roomData.members.value
                 let clientAudio = receiverConnection.data.getClientStream(.audio)
                 let clientVideo = receiverConnection.data.getClientStream(.video)
                 

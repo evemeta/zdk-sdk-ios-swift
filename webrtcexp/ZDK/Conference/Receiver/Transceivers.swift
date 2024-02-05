@@ -31,6 +31,9 @@ class Transceivers {
                 
                 return freeTransciver
             } else {
+                if !usedTransciversByUser.isEmpty {
+                    fatalError("usedTransciversByUser.count > 1: not implemented (sub)")
+                }
                 let transceiverInit = RTCRtpTransceiverInit()
                 transceiverInit.direction = .recvOnly
                 let freeTransciver = receiverConnection.peerConnection.addTransceiver(of: kind, init: transceiverInit)!
@@ -58,7 +61,7 @@ class Transceivers {
         
             if usedTransciversByUser.count > 1 {
                 print(usedTransciversByUser)
-                fatalError("usedTransciversByUser.count > 1: not implemented")
+                fatalError("usedTransciversByUser.count > 1: not implemented (unsub)")
             }
             
             let usedTransciver = usedTransciversByUser.removeFirst()

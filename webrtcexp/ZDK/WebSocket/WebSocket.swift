@@ -12,47 +12,44 @@ import WebKit
 import Combine
 import GRPC
 
-enum WebSockerError: Error {
+public enum WebSockerError: Error {
     case alreadyAttached
+    case alreadyOpened
     case failedToPrepareMessage
     case noConnection
+    case connectionFailed
     case notInitialized
     case ackError(error: String)
 }
 
-func createWebSocket() -> WebSocket {
-    return WKWebViewWebSocket()
+func createWebSocket(core: Core) -> WebSocket {
+    return WKWebViewWebSocket(core: core)
 }
 
-protocol WebSocketData {
+public protocol WebSocketData {
     var status: ReadOnlyCurrentValueSubject<TransportStatus, Never> { get }
-    var clientId: ReadOnlyCurrentValueSubject<String?, Never> { get }
 }
 
-protocol WebSocket {
+public protocol WebSocket {
     var data: WebSocketData { get }
+    var actions: WebSocketActions { get }
     //    func attach(_ webview: WKWebView) throws
 }
 
 protocol _InternalWebSocket: WebSocket{
     func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable
-    func addOnWebViewAttachListener(_ onAttachFunc: @escaping (WKWebView) -> ())
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
-    var serviceConfiguration: ServiceConfiguration { get }
 }
-
-
 
 
 class WKWebViewWebSocket: _InternalWebSocket {
     
     private var cancellableSet: Set<AnyCancellable> = []
-    private let wsph: WebSocketPacketHandler
-    private var wvmh: WebViewMessageHandler?
-    private var onWebViewAttach: [(WKWebView) -> ()] = []
-    private let onAcknowledgePacket = PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>()
-    let _serviceConfiguration: ServiceConfiguration
-    private let _data: WKWebViewWebSocketData = WKWebViewWebSocketData()
+    let wsph: WebSocketPacketHandler
+    public internal(set) lazy var actions: WebSocketActions = { _WebSocketActions(parent: self) }()
+    var wvmh: WebViewMessageHandler?
+    let onAcknowledgePacket = PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>()
+    let _data: WKWebViewWebSocketData = WKWebViewWebSocketData()
     
     var data: WebSocketData {
         get {
@@ -60,36 +57,15 @@ class WKWebViewWebSocket: _InternalWebSocket {
         }
     }
     
-    var serviceConfiguration: ServiceConfiguration {
-        get {
-            _serviceConfiguration
-        }
-    }
-    
-    
-    init(){
+    init(core: Core){
         print("WKWebViewWebSocket:init")
         self.wsph = WebSocketPacketHandler()
         self._data._status.sink { receiveValue in
             print("ws status: \(receiveValue)")
         }.store(in: &cancellableSet)
         self._data._status.value = .idle
-        self._serviceConfiguration = ServiceConfiguration(hostAddress: "dev.zu.casa", token: self._data.token, group: PlatformSupport.makeEventLoopGroup(loopCount: 1))
-    }
-    
-    func attach(_ webview: WKWebView) throws {
-        if self.wvmh != nil {
-            throw WebSockerError.alreadyAttached
-        }
         
-        self.wvmh = WebViewMessageHandler(webview: webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
-        for onAttach in self.onWebViewAttach {
-            onAttach(webview)
-        }
-    }
-    
-    func addOnWebViewAttachListener(_ onAttachFunc: @escaping (WKWebView) -> ()){
-        onWebViewAttach += [onAttachFunc]
+        self.wvmh = WebViewMessageHandler(webview: (core as! WebViewCore).webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
     }
     
     func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable {
@@ -141,6 +117,8 @@ class WKWebViewWebSocket: _InternalWebSocket {
             
         }
     }
+    
+    
     
     private func prepareMessage<T : SwiftProtobuf.Message>(_ packet: T) throws -> Websocket_Public_Client_V1_Message {
         var message = Websocket_Public_Client_V1_Message()
