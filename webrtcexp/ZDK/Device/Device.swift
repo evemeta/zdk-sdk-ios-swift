@@ -71,8 +71,6 @@ class Device {
         }
     }
     
-    
-
     private func updateAudioSession() {
         print(self.rtcAudioSession)
         print(self.rtcAudioSession.currentRoute)

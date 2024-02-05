@@ -16,15 +16,13 @@ class DeviceData {
     @Published var localVideoMuted: Bool = false
     @Published var availableCameras: [Camera] = []
     @Published var selectedCamera: AVCaptureDevice? = nil
-
-    internal var constraints: VideoConstraints? = nil
-    internal let factory: RTCPeerConnectionFactory
-
-    let deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
+    @Published var deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
         .video: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined),
         .audio: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined)
     ]
-    
+
+    internal var constraints: VideoConstraints? = nil
+    internal let factory: RTCPeerConnectionFactory
     internal let localMediaStream: RTCMediaStream
     internal var localVideoCapturer: RTCVideoCapturer?
     
