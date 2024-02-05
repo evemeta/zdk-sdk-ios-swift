@@ -136,7 +136,7 @@ struct ContentView: View {
             conferenceStatuses
             membersWithMediaView
             ProgressView()
-        }.onReceive(device.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
+        }.onReceive(device.data.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
 
     }
 
