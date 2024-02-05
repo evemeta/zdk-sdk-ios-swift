@@ -19,8 +19,6 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
             const roomHandler = window.webkit.messageHandlers.roomHandler;
     
             roomHandler.postMessage({name: "members", data: (zdkLatestModules.Room.data.members.val() ?? []).map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
-    //            roomHandler.postMessage({name: "roomSyncStatuses", data: zdkLatestModules.Room.data.syncStatuses.val()});
-            roomHandler.postMessage({name: "status", data: zdkLatestModules.Room.data.status.val()});
             
             zdkLatestModules.Room.data.members.onChange((value) => {
                 console.log("members");
@@ -28,13 +26,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: value.map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
             });
             
-    //            zdkLatestModules.Room.data.syncStatuses.onChange((value) => {
-    //                console.log("roomSyncStatuses");
-    //                console.log(value);
-    //                window.webkit.messageHandlers.roomHandler.postMessage({name: "roomSyncStatuses", data: value});
-    //            });
-    //    
-            zdkLatestModules.Room.data.status.onChange((value) => {
+            zdkLatestModules.Room.data.status.onAutoChange((value) => {
                 window.webkit.messageHandlers.roomHandler.postMessage({name: "status", data: value});
             });
     

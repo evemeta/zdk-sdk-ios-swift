@@ -24,12 +24,11 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
             zdkLatestModules.WebSocket.events._onAcknowledgePacket$.subscribe({
                 next: (v) => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: 'ack', data: Array.from(v[MESSAGE_TYPE].toBinary(v))}),
             });
-            zdkLatestModules.WebSocket.data.status.onChange((value) => {
+            zdkLatestModules.WebSocket.data.status.onAutoChange((value) => {
                 window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "status", data: value});
             });
     
             window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "host", data: zdkLatestModules.User.config.host});
-            window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "status", data: zdkLatestModules.WebSocket.data.status.val()});
             console.log("injection complete");
         }else{
             console.log("waiting...");

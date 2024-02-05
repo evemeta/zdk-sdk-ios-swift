@@ -18,22 +18,18 @@ internal class WebViewUserBridgeHandler: NSObject, WKScriptMessageHandler {
             const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
             const handler = window.webkit.messageHandlers.userHandler;
     
-            zdkLatestModules.User.data._token.onChange((value) => {
+            zdkLatestModules.User.data._token.onAutoChange((value) => {
                 handler.postMessage({name: "token", data: value});
             });
     
-            zdkLatestModules.User.data.status.onChange((value) => {
+            zdkLatestModules.User.data.status.onAutoChange((value) => {
                 handler.postMessage({name: "status", data: value});
             });
-    
-            handler.postMessage({name: "token", data: zdkLatestModules.User.data._token.val()});
-    
-            zdkLatestModules.User.data.clientId.onChange((value) => {
+        
+            zdkLatestModules.User.data.clientId.onAutoChange((value) => {
                 handler.postMessage({name: "clientId", data: value});
             });
     
-            handler.postMessage({name: "clientId", data: zdkLatestModules.User.data.clientId.val()});
-            handler.postMessage({name: "status", data: zdkLatestModules.User.data.status.val()});
             console.log("injection complete user");
         }else{
             console.log("waiting... user");

@@ -17,18 +17,15 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
             const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
             const conferenceProxyHandler = window.webkit.messageHandlers.conferenceProxyHandler;
     
-            conferenceProxyHandler.postMessage({name: "serviceConnectionStatus", data: zdkLatestModules.ConferenceProxy.data.serviceConnectionStatus.val()});
-            conferenceProxyHandler.postMessage({name: "isConferenceSyncing", data: zdkLatestModules.ConferenceProxy.data.isConferenceSyncing.val()});
             conferenceProxyHandler.postMessage({name: "streams", data: (zdkLatestModules.ConferenceProxy.data.streams.val() ?? []).map((stream) => Array.from(stream[MESSAGE_TYPE].toBinary(stream)))});
             conferenceProxyHandler.postMessage({name: "connections", data: (zdkLatestModules.ConferenceProxy.data.connections.val() ?? []).map((connection) => Array.from(connection[MESSAGE_TYPE].toBinary(connection)))});
-            conferenceProxyHandler.postMessage({name: "conferenceSyncStatuses", data: zdkLatestModules.ConferenceProxy.data.conferenceSyncStatuses.val()});
     
-            zdkLatestModules.ConferenceProxy.data.serviceConnectionStatus.onChange((value) => {
+            zdkLatestModules.ConferenceProxy.data.serviceConnectionStatus.onAutoChange((value) => {
                 console.log("serviceConnectionStatus");
                 console.log(value);
                 window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "serviceConnectionStatus", data: value});
             });
-            zdkLatestModules.ConferenceProxy.data.isConferenceSyncing.onChange((value) => {
+            zdkLatestModules.ConferenceProxy.data.isConferenceSyncing.onAutoChange((value) => {
                 console.log("isConferenceSyncing");
                 console.log(value);
                 window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "isConferenceSyncing", data: value});
@@ -43,7 +40,7 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
                 console.log(value);
                 window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "connections", data: value.map((connection) => Array.from(connection[MESSAGE_TYPE].toBinary(connection)))});
             });
-            zdkLatestModules.ConferenceProxy.data.conferenceSyncStatuses.onChange((value) => {
+            zdkLatestModules.ConferenceProxy.data.conferenceSyncStatuses.onAutoChange((value) => {
                 console.log("conferenceSyncStatuses");
                 console.log(value);
                 window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "conferenceSyncStatuses", data: value});
