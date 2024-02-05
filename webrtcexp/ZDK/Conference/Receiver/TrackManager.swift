@@ -32,7 +32,7 @@ extension ReceiverPeerConnection {
 
 class TrackManager {
     static func start(receiverConnection: ReceiverPeerConnection) -> AnyPublisher<[MemberWithMedia], Never> {
-        let localTracksPublisher = Publishers.CombineLatest(receiverConnection.device.$localAudioTrack, receiverConnection.device.$localVideoTrack)
+        let localTracksPublisher = Publishers.CombineLatest(receiverConnection.device.data.$localAudioTrack, receiverConnection.device.data.$localVideoTrack)
             .map {
                 return $0
             }
@@ -42,8 +42,8 @@ class TrackManager {
             .debounce(for: .milliseconds(50), scheduler: receiverConnection.serialQueue)
             .map({ streams, connections, subscriptions, localTracks in
                 let clientId = receiverConnection.data.clientId.value
-                let clientVideoTrack = receiverConnection.device.localVideoTrack
-                let clientAudioTrack = receiverConnection.device.localAudioTrack
+                let clientVideoTrack = receiverConnection.device.data.localVideoTrack
+                let clientAudioTrack = receiverConnection.device.data.localAudioTrack
                 
                 let members = receiverConnection.room.data.members.value
                 let clientAudio = receiverConnection.data.getClientStream(.audio)

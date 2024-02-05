@@ -33,28 +33,28 @@ struct AudioConstraints {
 extension Device {
     
     private func createLocalAudioTrack(constraints: AudioConstraints = AudioConstraints()) -> RTCAudioTrack {
-        let audioSource = factory.audioSource(with: constraints.toRTCMediaConstraints())
-        return factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
+        let audioSource = self.data.factory.audioSource(with: constraints.toRTCMediaConstraints())
+        return self.data.factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
     }
     
     func muteMic(){
-        if let audioTrack = self.localAudioTrack {
+        if let audioTrack = self.data.localAudioTrack {
             audioTrack.isEnabled = false
-            localAudioMuted = true
+            self.data.localAudioMuted = true
         }
     }
     
     func unmuteMic(){
-        if let audioTrack = self.localAudioTrack {
+        if let audioTrack = self.data.localAudioTrack {
             audioTrack.isEnabled = true
-            localAudioMuted = false
+            self.data.localAudioMuted = false
         }
     }
     
     func turnOffMic(){
-        if let audioTrack = self.localAudioTrack {
-            self.localAudioTrack = nil
-            self.localMediaStream.removeAudioTrack(audioTrack)
+        if let audioTrack = self.data.localAudioTrack {
+            self.data.localAudioTrack = nil
+            self.data.localMediaStream.removeAudioTrack(audioTrack)
         }
     }
     
@@ -63,8 +63,8 @@ extension Device {
         
         self.turnOffMic()
         let audioTrack = self.createLocalAudioTrack(constraints: constraints)
-        self.localAudioTrack = audioTrack
-        self.localMediaStream.addAudioTrack(audioTrack)
+        self.data.localAudioTrack = audioTrack
+        self.data.localMediaStream.addAudioTrack(audioTrack)
     }
     
 }

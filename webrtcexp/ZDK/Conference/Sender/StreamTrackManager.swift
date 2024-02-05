@@ -12,13 +12,13 @@ import CombineExt
 
 extension SenderPeerConnection {
     func setupTrackListeners(){
-        self.device.$localVideoTrack
+        self.device.data.$localVideoTrack
             .sink { track in
                 print("cameraTransceiver will new be set to: \(String(describing: track))")
                 self.cameraTransceiver.sender.track = track
             }
             .store(in: &self.cancellableSet)
-        self.device.$localAudioTrack
+        self.device.data.$localAudioTrack
             .sink { track in
                 print("microphoneTransceiver will new be set to: \(String(describing: track))")
                 self.microphoneTransceiver.sender.track = track
@@ -26,13 +26,13 @@ extension SenderPeerConnection {
             .store(in: &self.cancellableSet)
     
         let hasVideoStream = Publishers
-            .CombineLatest(self.device.deviceAuth[.video]!, self.device.$localVideoTrack)
+            .CombineLatest(self.device.data.deviceAuth[.video]!, self.device.data.$localVideoTrack)
             .map { (deviceStatus, track) in
                 return deviceStatus == .authorized ? (track == nil ? false : true) : nil
             }
             .eraseToAnyPublisher()
         let hasAudioStream = Publishers
-            .CombineLatest(self.device.deviceAuth[.audio]!, self.device.$localAudioTrack)
+            .CombineLatest(self.device.data.deviceAuth[.audio]!, self.device.data.$localAudioTrack)
             .map { (deviceStatus, track) in
                 return deviceStatus == .authorized ? (track == nil ? false : true) : nil
             }

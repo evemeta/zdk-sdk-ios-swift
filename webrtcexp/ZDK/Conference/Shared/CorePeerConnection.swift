@@ -25,7 +25,7 @@ func createDefaultPeerConnection(device: Device, iceServers: [String]) -> RTCPee
     let constraints = RTCMediaConstraints(mandatoryConstraints: nil,
                                           optionalConstraints: ["DtlsSrtpKeyAgreement":kRTCMediaConstraintsValueTrue])
     
-    guard let peerConnection = device.factory.peerConnection(with: config, constraints: constraints, delegate: nil) else {
+    guard let peerConnection = device.data.factory.peerConnection(with: config, constraints: constraints, delegate: nil) else {
         fatalError("Could not create new PeerConnection")
     }
     

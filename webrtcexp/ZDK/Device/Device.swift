@@ -30,33 +30,14 @@ struct Camera {
 private let x = RTCInitializeSSL()
 
 class Device {
-    internal let factory: RTCPeerConnectionFactory
-    
+    let data: DeviceData
     private let rtcAudioSession =  RTCAudioSession.sharedInstance()
-    
-    let deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
-        .video: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined),
-        .audio: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined)
-    ]
-    
-    internal let localMediaStream: RTCMediaStream
-    @Published var localAudioTrack: RTCAudioTrack? = nil
-    @Published var localAudioMuted: Bool = false
-    @Published var localVideoTrack: RTCVideoTrack? = nil
-    @Published var localVideoMuted: Bool = false
-    @Published var availableCameras: [Camera] = []
-
-    @Published var selectedCamera: AVCaptureDevice? = nil
-    internal var localVideoCapturer: RTCVideoCapturer?
-    internal var constraints: VideoConstraints? = nil
-    
+            
     init(customAudioDevice: RTCAudioDevice? = nil) throws {
         print("Device:init")
-        let videoEncoderFactory = RTCDefaultVideoEncoderFactory()
-        let videoDecoderFactory = RTCDefaultVideoDecoderFactory()
-        self.factory = RTCPeerConnectionFactory(encoderFactory: videoEncoderFactory, decoderFactory: videoDecoderFactory, audioDevice: customAudioDevice)
-        self.localMediaStream = self.factory.mediaStream(withStreamId: "zdk_mediastream_01")
-        self.availableCameras = AVCaptureDevice.DiscoverySession(
+        self.data = DeviceData(customAudioDevice)
+      
+        self.data.availableCameras = AVCaptureDevice.DiscoverySession(
             deviceTypes: [
                 .builtInWideAngleCamera,
                 .builtInTelephotoCamera,
@@ -64,10 +45,10 @@ class Device {
             ],
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
-        if let frontCamera = self.availableCameras.first(where: { $0.device.position == .front })?.device {
-            self.selectedCamera = frontCamera
-        } else if let camera = self.availableCameras.first?.device {
-            self.selectedCamera = camera
+        if let frontCamera = self.data.availableCameras.first(where: { $0.device.position == .front })?.device {
+            self.data.selectedCamera = frontCamera
+        } else if let camera = self.data.availableCameras.first?.device {
+            self.data.selectedCamera = camera
         } else {
             throw DevicePermissionError.deviceUnavailable
         }
@@ -76,7 +57,7 @@ class Device {
     
     internal func checkAndRequestPermission(_ type: AVMediaType) async throws {
         let status = AVCaptureDevice.authorizationStatus(for: type)
-        self.deviceAuth[type]!.value = status
+        self.data.deviceAuth[type]!.value = status
         switch status {
         case .authorized:
             break
