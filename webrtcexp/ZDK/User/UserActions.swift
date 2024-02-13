@@ -34,4 +34,21 @@ public class UserActions {
     
         return try User_Users_Public_Server_V1_User(serializedData: Data(jsResult.result as! Array<UInt8>))
     }
+    
+    public func close() async throws {
+        let call = """
+        try {
+            zdkLatestModules.User.actions.close();
+        } catch(err) {
+            return {"result": null, "error": err.toString()};
+        }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: [:], contentWorld: .page)
+        let jsResult = JSResult<NSArray>(r: result)
+        
+        if jsResult.error != nil {
+            fatalError("failed to open user: \(jsResult.error)")
+        }
+    
+    }
 }

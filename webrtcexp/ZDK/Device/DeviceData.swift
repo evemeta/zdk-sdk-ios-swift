@@ -9,7 +9,7 @@ import Foundation
 import WebRTC
 import Combine
 
-class DeviceData {
+public class DeviceData {
     @Published var localAudioTrack: RTCAudioTrack? = nil
     @Published var localAudioMuted: Bool = false
     @Published var localVideoTrack: RTCVideoTrack? = nil

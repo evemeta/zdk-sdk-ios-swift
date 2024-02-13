@@ -18,7 +18,7 @@ struct ContentView: View {
     private let room: Room
 //    private var wv: WebView
 
-    @State private var roomId: String = "83560ffc-1b4e-46ac-94c2-5bee13736a28"
+    @State private var roomId: String = "73490332-b66f-414c-a770-0b4caed897ab"
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
@@ -27,6 +27,7 @@ struct ContentView: View {
     @State var localVideoTrack: RTCVideoTrack? = nil
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
+    @State var blockedMembersIds: [String] = []
 
     init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
         self.websocket = websocket
@@ -34,14 +35,14 @@ struct ContentView: View {
         self.conference = conference
         self.user = user
         self.room = room
-//        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
-//        self.wv.webview.load(URLRequest(url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!))
-//        do{
-//            try (self.websocket as! WKWebViewWebSocket).attach(self.wv.webview)
-//        }catch{
-//            print("Failed to attach websocket to webview: \(error).")
-//        }
-    }
+        //        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
+        //        self.wv.webview.load(URLRequest(url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!))
+        //        do{
+        //            try (self.websocket as! WKWebViewWebSocket).attach(self.wv.webview)
+        //        }catch{
+        //            print("Failed to attach websocket to webview: \(error).")
+        //        }
+                    }
 
     var conferenceStatuses: some View {
         HStack{
@@ -52,25 +53,46 @@ struct ContentView: View {
             Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
         }
     }
+    
+    var blockedMembers: some View {
+        HStack{
+            Text("Blocked members ids")
+            List {
+                ForEach(blockedMembersIds, id: \.self) { memberId in
+                    HStack{
+                        Button("unblock \(memberId)") {
+                            Task<Void, Never>{
+                                do {
+                                    try await room.actions.unblockMember(userId: memberId)
+                                } catch {
+                                    print("failed to unblock member: \(error)")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }.onReceive(room.data.blockedMembersIds.receive(on: DispatchQueue.main)){ x in self.blockedMembersIds = x}
+    }
 
     var camButtons: some View {
         HStack{
             localVideoTrack == nil ? Button("cam on"){
                 Task<Void, Never>{
                     do {
-                        try await device.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
+                        try await device.actions.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
                     }catch{
                         print("failed to turn on the cam: \(error)")
                     }
                 }
             } : Button("cam off"){
-                device.turnOffCam()
+                device.actions.turnOffCam()
             }
             if localVideoTrack != nil {
                 Button("switch Cam") {
                     Task {
                         do {
-                            try await device.switchCam()
+                            try await device.actions.switchCam()
                         } catch {
                             print("Failed to switch cam: \(error)")
                             // Optionally, add more user-friendly error handling here
@@ -79,9 +101,9 @@ struct ContentView: View {
                 }
             }
             !self.isVideoMuted ? Button("mute cam"){
-                device.muteCamera()
+                device.actions.muteCam()
             } :  Button("unmute cam"){
-                device.unmuteCamera()
+                device.actions.unmuteCam()
             }
         }
     }
@@ -95,8 +117,33 @@ struct ContentView: View {
                     Text("Video Status: \(member.video.status.rawValue)")
                     Text("Audio Status: \(member.audio.status.rawValue)")
                 }
+                
             }
-        }.onReceive(conference.data.$membersWithMedia.receive(on: DispatchQueue.main)){ x in self.membersWithMedia = x}
+            if user.data.clientId != member.member.userID {
+                VStack(alignment: .leading) {
+                    Button("kick member") {
+                        Task<Void, Never>{
+                            do {
+                                try await room.actions.kickMember(userId: member.member.userID, reason: "")
+                            } catch {
+                                print("failed to kick member: \(error)")
+                            }
+                        }
+                    }
+                    Button("block member") {
+                        Task<Void, Never>{
+                            do {
+                                try await room.actions.blockMember(userId: member.member.userID, duration: 10, reason: "")
+                            } catch {
+                                print("failed to block member: \(error)")
+                            }
+                        }
+                    }
+                    
+                }.buttonStyle(PlainButtonStyle())
+            }
+        }.listRowBackground(Color.clear)
+         .onReceive(conference.data.$membersWithMedia.receive(on: DispatchQueue.main)){ x in self.membersWithMedia = x}
     }
 
     var body: some View {
@@ -135,7 +182,7 @@ struct ContentView: View {
             Text("---- Conference ----")
             conferenceStatuses
             membersWithMediaView
-            ProgressView()
+            blockedMembers
         }.onReceive(device.data.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
 
     }

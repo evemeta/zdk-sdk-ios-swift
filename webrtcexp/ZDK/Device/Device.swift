@@ -29,15 +29,39 @@ struct Camera {
 
 private let x = RTCInitializeSSL()
 
-class Device {
-    let data: DeviceData
-    private let rtcAudioSession =  RTCAudioSession.sharedInstance()
+public typealias CombinedDeviceActions = DeviceActions & AudioDeviceActions & VideoDeviceActions
 
+public protocol Device {
+    var data: DeviceData { get }
+    var actions: CombinedDeviceActions { get }
+}
+
+public func createDevice() throws -> Device  {
+    do {
+        return try _Device()
+    }
+     catch {
+        fatalError("failed to init device module")
+    }
+}
+
+
+class _Device: Device {
+    let _data: DeviceData
+    private let rtcAudioSession =  RTCAudioSession.sharedInstance()
+    public internal(set) lazy var actions: CombinedDeviceActions = { _DeviceActions(parent: self) }()
+    
+    var data: DeviceData {
+        get {
+            return self._data
+        }
+    }
+    
     init(customAudioDevice: RTCAudioDevice? = nil) throws {
         print("Device:init")
-        self.data = DeviceData(customAudioDevice)
+        self._data = DeviceData(customAudioDevice)
 
-        self.data.availableCameras = AVCaptureDevice.DiscoverySession(
+        self._data.availableCameras = AVCaptureDevice.DiscoverySession(
             deviceTypes: [
                 .builtInWideAngleCamera,
                 .builtInTelephotoCamera,
@@ -45,30 +69,14 @@ class Device {
             ],
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
-        if let frontCamera = self.data.availableCameras.first(where: { $0.device.position == .front })?.device {
-            self.data.selectedCamera = frontCamera
-        } else if let camera = self.data.availableCameras.first?.device {
-            self.data.selectedCamera = camera
+        if let frontCamera = self._data.availableCameras.first(where: { $0.device.position == .front })?.device {
+            self._data.selectedCamera = frontCamera
+        } else if let camera = self._data.availableCameras.first?.device {
+            self._data.selectedCamera = camera
         } else {
             throw DevicePermissionError.deviceUnavailable
         }
 
-    }
-    
-    internal func checkAndRequestPermission(_ type: AVMediaType) async throws {
-        let status = AVCaptureDevice.authorizationStatus(for: type)
-        self.data.deviceAuth[type]!.value = status
-        switch status {
-        case .authorized:
-            break
-        case .notDetermined:
-            let granted = await AVCaptureDevice.requestAccess(for: type)
-            if !granted {
-                throw DevicePermissionError.userDenied
-            }
-        default:
-            throw DevicePermissionError.previouslyDenied
-        }
     }
     
     private func updateAudioSession() {

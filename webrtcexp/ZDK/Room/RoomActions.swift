@@ -10,9 +10,14 @@ import Foundation
 public protocol RoomActions {
     func joinRoom(roomId: String) async throws
     func leaveRoom() async throws
+    func sendCustomRoomPacket(name: String, data: [String: String]) async throws
+    func kickMember(userId: String, reason: String?) async throws
+    func blockMember(userId: String, duration: Int64, reason: String?) async throws
+    func unblockMember(userId: String) async throws
 }
 
 class _RoomActions: RoomActions {
+    
     let parent: _Room
     
     init(parent: _Room) {
@@ -40,6 +45,7 @@ class _RoomActions: RoomActions {
         """
         let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["roomId": roomId], contentWorld: .page)
         let jsResult = JSResult<String>(r: result)
+        print(jsResult)
         if jsResult.error != nil {
             throw RoomError.failedToJoin(reason: jsResult.error!)
         }
@@ -67,6 +73,138 @@ class _RoomActions: RoomActions {
         let jsResult = JSResult<String>(r: result)
         if jsResult.error != nil {
             throw RoomError.failedToLeave(reason: jsResult.error!)
+        }
+    }
+    
+    func sendCustomRoomPacket(name: String, data: [String: String]) async throws {
+        if self.parent.data.wsData.status.value != .connected {
+            throw WebSockerError.noConnection
+        }
+        
+        if self.parent.data.roomId == nil {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.data.status != .ready {
+            throw RoomError.notInRoom
+        }
+        
+        let call = """
+            try {
+                const result = await zdkLatestModules.Room.actions.sendCustomRoomPacket(name, data);
+                return {"result": "ok", "error": null};
+            }catch(err){
+                return {"result": null, "error": err.toString()};
+            }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["name": name, "data": data], contentWorld: .page)
+        let jsResult = JSResult<String>(r: result)
+        if jsResult.error != nil {
+            throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+    
+    func kickMember(userId: String, reason: String? = "") async throws {
+        
+        if self.parent.data.wsData.status.value != .connected {
+            throw WebSockerError.noConnection
+        }
+        
+        if self.parent.data.roomId == nil {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.data.status != .ready {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.user.data.clientId == userId {
+            throw RoomError.cannotDoActionOnYourself
+        }
+        
+        let call = """
+            try {
+                const result = await zdkLatestModules.Room.actions.kickMember(userId, reason);
+                return {"result": "ok", "error": null};
+            }catch(err){
+                return {"result": null, "error": err.toString()};
+            }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["userId": userId, "reason": reason ?? ""], contentWorld: .page)
+        let jsResult = JSResult<String>(r: result)
+        print("KICK MEMBER", jsResult)
+        
+        if jsResult.error != nil {
+            throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+    
+    func blockMember(userId: String, duration: Int64, reason: String? = "") async throws {
+        
+        if self.parent.data.wsData.status.value != .connected {
+            throw WebSockerError.noConnection
+        }
+        
+        if self.parent.data.roomId == nil {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.data.status != .ready {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.user.data.clientId == userId {
+            throw RoomError.cannotDoActionOnYourself
+        }
+                
+        let call = """
+            try {
+                const result = await zdkLatestModules.Room.actions.blockMember(userId, duration, reason);
+                return {"result": "ok", "error": null};
+            }catch(err){
+                return {"result": null, "error": err.toString()};
+            }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["userId": userId, "duration": duration, "reason": reason ?? ""], contentWorld: .page)
+        let jsResult = JSResult<String>(r: result)
+        if jsResult.error != nil {
+            throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+    
+    func unblockMember(userId: String) async throws {
+        if self.parent.data.wsData.status.value != .connected {
+            throw WebSockerError.noConnection
+        }
+        
+        if self.parent.data.roomId == nil {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.data.status != .ready {
+            throw RoomError.notInRoom
+        }
+        
+        if self.parent.user.data.clientId == userId {
+            throw RoomError.cannotDoActionOnYourself
+        }
+        
+        if !self.parent.data.blockedMembersIds.value.contains(where: { $0 == userId }) {
+            throw RoomError.doesNotExist(reason: "Cannot unblock member which is not blocked")
+        }
+                
+        let call = """
+            try {
+                const result = await zdkLatestModules.Room.actions.unblockMember(userId);
+                return {"result": "ok", "error": null};
+            }catch(err){
+                return {"result": null, "error": err.toString()};
+            }
+        """
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["userId": userId], contentWorld: .page)
+        let jsResult = JSResult<String>(r: result)
+        if jsResult.error != nil {
+            throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
         }
     }
 }

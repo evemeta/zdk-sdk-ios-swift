@@ -25,10 +25,19 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 console.log(value);
                 window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: value.map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
             });
+    
+            roomHandler.postMessage({name: "blockedMembersIds", data: (zdkLatestModules.Room.data.blockedMembersIds.val() ?? []).map((value) => value)});
             
+            zdkLatestModules.Room.data.blockedMembersIds.onChange((value) => {
+                console.log("restrictions");
+                console.log(value);
+                window.webkit.messageHandlers.roomHandler.postMessage({name: "blockedMembersIds", data: value.map((value) => value)});
+            });
+    
             zdkLatestModules.Room.data.status.onAutoChange((value) => {
                 window.webkit.messageHandlers.roomHandler.postMessage({name: "status", data: value});
             });
+    
     
             console.log("injection complete room");
         }else{
@@ -67,6 +76,17 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
             
             self.data.handleUpdate(data, subject: self.data.members)
             break
+        case "blockedMembersIds":
+            print("BLOCKED MEMBERS");
+
+            
+            guard let data = dict["data"]! as? NSArray else {
+                return
+            }
+            
+            print("BLOCKED MEMBERS \(data)");
+            self.data.handleUpdate(data, subject: self.data.blockedMembersIds)
+            break
 //        case "roomSyncStatuses":
 //            guard let data = dict["data"]! as? [String : String] else {
 //                return
@@ -76,6 +96,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
 //            break
         case "status":
             let newStatus = RoomStatus(rawValue: dict["data"]! as! String)!
+            print("ROOM STATUS: \(newStatus)")
             if newStatus != data.status {
                 data.status = newStatus
             }

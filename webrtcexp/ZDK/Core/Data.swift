@@ -28,4 +28,14 @@ public class DataRepository {
         }
     }
     
+    internal func handleUpdate(_ arr: NSArray, subject: CurrentValueSubject<[String], Never>) {
+        guard let stringArray = arr as? [String] else {
+            print("Error: Array does not contain strings")
+            return
+        }
+
+        if subject.value != stringArray {
+            subject.send(stringArray)
+        }
+    }
 }

@@ -48,7 +48,7 @@ extension MinIdealMaxValue: Equatable {
     }
 }
 
-struct VideoConstraints {
+public struct VideoConstraints {
     let width:     MinIdealMaxValue
     let height:    MinIdealMaxValue
     let frameRate: MinIdealMaxValue
@@ -62,39 +62,50 @@ extension VideoConstraints: Equatable {
 
 let defaultVideoConstraints = VideoConstraints(width: MinIdealMaxValue(ideal: 1280), height: MinIdealMaxValue(ideal: 720), frameRate: MinIdealMaxValue(ideal: 30))
 
-extension Device {
+public protocol VideoDeviceActions {
+    func muteCam()
+    func unmuteCam()
+    func turnOffCam()
+    func turnOnCam(constraints: VideoConstraints?, cameraId: String?) async throws
+    func turnOnCam(constraints: VideoConstraints?) async throws
+    func turnOnCam(constraints: VideoConstraints?, cameraId: String?, completionHandler handler: @escaping (Error?) -> Void)
+    func switchCam() async throws
+    func switchCam(completionHandler handler: @escaping (Error?) -> Void)
+}
+
+extension _DeviceActions: VideoDeviceActions {
     
     private func createLocalVideoTrack(_ constraints: VideoConstraints) -> (RTCVideoCapturer, RTCVideoTrack) {
-        let videoSource = self.data.factory.videoSource()
+        let videoSource = self.parent.data.factory.videoSource()
         videoSource.adaptOutputFormat(toWidth: constraints.width.ideal, height: constraints.height.ideal, fps: constraints.frameRate.ideal)
         #if targetEnvironment(simulator)
         let capturer = RTCFileVideoCapturer(delegate: videoSource)
         #else
         let capturer = RTCCameraVideoCapturer(delegate: videoSource)
         #endif
-        let track = self.data.factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
+        let track = self.parent.data.factory.videoTrack(with: videoSource, trackId: "zdk_video_track_01")
         return (capturer, track)
     }
 
 
-    func muteCamera(){
-        if let track = self.data.localVideoTrack {
+    public func muteCam(){
+        if let track = self.parent.data.localVideoTrack {
             track.isEnabled = false
-            self.data.localVideoMuted = true
+            self.parent.data.localVideoMuted = true
         }
     }
     
-    func unmuteCamera(){
-        if let track = self.data.localVideoTrack {
+    public func unmuteCam(){
+        if let track = self.parent.data.localVideoTrack {
             track.isEnabled = true
-            self.data.localVideoMuted = false
+            self.parent.data.localVideoMuted = false
         }
     }
     
-    func turnOffCam(){
-        if let track = self.data.localVideoTrack {
-            self.data.localVideoTrack = nil
-            switch self.data.localVideoCapturer! {
+    public func turnOffCam(){
+        if let track = self.parent.data.localVideoTrack {
+            self.parent.data.localVideoTrack = nil
+            switch self.parent.data.localVideoCapturer! {
             case let cameraCapturer as RTCCameraVideoCapturer:
                 cameraCapturer.stopCapture()
                 break
@@ -105,12 +116,12 @@ extension Device {
                 fatalError("unimplemented turnOffCam for this capturer")
             }
 
-            self.data.localVideoCapturer = nil
-            self.data.localMediaStream.removeVideoTrack(track)
+            self.parent.data.localVideoCapturer = nil
+            self.parent.data.localMediaStream.removeVideoTrack(track)
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints = defaultVideoConstraints, cameraId: String? = nil, completionHandler handler: @escaping (Error?) -> Void){
+    public func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil, completionHandler handler: @escaping (Error?) -> Void){
 
         Task{
             do {
@@ -122,11 +133,21 @@ extension Device {
         }
     }
     
-    func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil) async throws {
+    public func turnOnCam(constraints: VideoConstraints? = nil) async throws {
+        try await self.turnOnCam(constraints: constraints, cameraId: nil)
+    }
+    
+    public func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil) async throws {
         
-        let currentCamera = self.data.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.data.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device : self.data.selectedCamera
+        let currentCamera: AVCaptureDevice?
+        
+        if let cameraId = cameraId {
+            currentCamera = self.parent.data.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.parent.data.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device : self.parent.data.selectedCamera
+        } else {
+            currentCamera = self.parent.data.selectedCamera
+        }
 
-        let currentConstraints = constraints ?? self.data.constraints ?? defaultVideoConstraints
+        let currentConstraints = constraints ?? self.parent.data.constraints ?? defaultVideoConstraints
 
         try currentConstraints.width.validate()
         try currentConstraints.height.validate()
@@ -158,22 +179,22 @@ extension Device {
         #endif
 
 
-        self.data.constraints = currentConstraints
+        self.parent.data.constraints = currentConstraints
         
         turnOffCam()
         let (capturer, videoTrack) = self.createLocalVideoTrack(currentConstraints)
-        self.data.localVideoCapturer = capturer
-        self.data.localVideoTrack = videoTrack
-        self.data.localMediaStream.addVideoTrack(videoTrack)
+        self.parent.data.localVideoCapturer = capturer
+        self.parent.data.localVideoTrack = videoTrack
+        self.parent.data.localMediaStream.addVideoTrack(videoTrack)
 
         #if targetEnvironment(simulator)
         (capturer as! RTCFileVideoCapturer).startCapturing(fromFileNamed: "")
         #else
-        try await (capturer as! RTCCameraVideoCapturer).startCapture(with: self.data.selectedCamera!, format: selectedFormat!, fps: Int(currentConstraints.frameRate.max))
+        try await (capturer as! RTCCameraVideoCapturer).startCapture(with: self.parent.data.selectedCamera!, format: selectedFormat!, fps: Int(currentConstraints.frameRate.max))
         #endif
     }
 
-    func switchCam(completionHandler handler: @escaping (Error?) -> Void) {
+    public func switchCam(completionHandler handler: @escaping (Error?) -> Void) {
         Task {
               do {
                   try await self.switchCam()
@@ -184,11 +205,11 @@ extension Device {
           }
     }
 
-    func switchCam() async throws {
-        if self.data.selectedCamera!.position == .front {
-            self.data.selectedCamera = self.data.availableCameras.first(where: { $0.device.position == .back })?.device
+    public func switchCam() async throws {
+        if self.parent.data.selectedCamera!.position == .front {
+            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .back })?.device
         } else {
-            self.data.selectedCamera = self.data.availableCameras.first(where: { $0.device.position == .front })?.device
+            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .front })?.device
         }
 
         try await self.turnOnCam()

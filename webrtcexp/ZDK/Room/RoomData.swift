@@ -27,9 +27,12 @@ public class RoomData: DataRepository {
     let wsData: WebSocketData
     
     public let members = CurrentValueSubject<[Room_Members_Public_Server_V1_Member], Never>([])
+    public let blockedMembersIds = CurrentValueSubject<[String], Never>([])
     @Published public internal(set) var roomId: String?
     @Published public internal(set) var status: RoomStatus = .idle
 //    @Published public internal(set) var syncStatuses: RoomSyncStatuses = RoomSyncStatuses(room: .idle, members: .idle, restrictions: .idle)
+    
+    
     
     init(wsData: WebSocketData) {
         self.wsData = wsData

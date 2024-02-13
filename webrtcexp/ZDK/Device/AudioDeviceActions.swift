@@ -1,0 +1,91 @@
+//
+//  AudioDevice.swift
+//  webrtcexp
+//
+//  Created by Patryk Rogalski on 01/12/2023.
+//
+
+import Foundation
+import WebRTC
+
+public struct AudioConstraints {
+    let echoCancellation: Bool
+    let autoGainControl: Bool
+    let noiseSuppression: Bool
+    
+    public init(echoCancellation: Bool = true, autoGainControl: Bool = true, noiseSuppression: Bool = true) {
+        self.echoCancellation = echoCancellation
+        self.autoGainControl = autoGainControl
+        self.noiseSuppression = noiseSuppression
+    }
+    
+    fileprivate func toRTCMediaConstraints() -> RTCMediaConstraints {
+        let d: [String:String] = [
+            "kGoogEchoCancellation": self.echoCancellation ? "kValueTrue" : "kValueFalse",
+            "kAutoGainControl":      self.autoGainControl  ? "kValueTrue" : "kValueFalse",
+            "kNoiseSuppression":     self.noiseSuppression ? "kValueTrue" : "kValueFalse",
+        ]
+        
+        return RTCMediaConstraints(mandatoryConstraints: d, optionalConstraints: nil)
+    }
+}
+
+public protocol AudioDeviceActions {
+    func muteMic()
+    func unmuteMic()
+    func turnOffMic()
+    func turnOnMic(constraints: AudioConstraints) async throws
+    func turnOnMic(constraints: AudioConstraints, completionHandler handler: @escaping (Error?) -> Void)
+}
+
+
+extension _DeviceActions: AudioDeviceActions {
+    
+    private func createLocalAudioTrack(constraints: AudioConstraints = AudioConstraints()) -> RTCAudioTrack {
+        let audioSource = self.parent.data.factory.audioSource(with: constraints.toRTCMediaConstraints())
+        return self.parent.data.factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
+    }
+    
+    public func muteMic(){
+        if let audioTrack = self.parent.data.localAudioTrack {
+            audioTrack.isEnabled = false
+            self.parent.data.localAudioMuted = true
+        }
+    }
+    
+    public func unmuteMic(){
+        if let audioTrack = self.parent.data.localAudioTrack {
+            audioTrack.isEnabled = true
+            self.parent.data.localAudioMuted = false
+        }
+    }
+    
+    public func turnOffMic(){
+        if let audioTrack = self.parent.data.localAudioTrack {
+            self.parent.data.localAudioTrack = nil
+            self.parent.data.localMediaStream.removeAudioTrack(audioTrack)
+        }
+    }
+    
+    public func turnOnMic(constraints: AudioConstraints = AudioConstraints()) async throws {
+        try await self.checkAndRequestPermission(.audio)
+        
+        self.turnOffMic()
+        let audioTrack = self.createLocalAudioTrack(constraints: constraints)
+        self.parent.data.localAudioTrack = audioTrack
+        self.parent.data.localMediaStream.addAudioTrack(audioTrack)
+    }
+    
+    public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), completionHandler handler: @escaping (Error?) -> Void){
+
+        Task{
+            do {
+                try await self.turnOnMic(constraints: constraints)
+                handler(nil)
+            }catch{
+                handler(error)
+            }
+        }
+    }
+    
+}

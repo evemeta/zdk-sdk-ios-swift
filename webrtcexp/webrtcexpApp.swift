@@ -7,10 +7,10 @@
 
 import SwiftUI
 
-func createDevice() -> Device {
+func createDeviceClass() -> Device {
     do {
-        return try Device()
-    }catch{
+        return try createDevice();
+    } catch {
         fatalError("failed to init device module")
     }
 }
@@ -18,8 +18,8 @@ func createDevice() -> Device {
 let core: Core = createCore(host: "dev.zu.casa")
 let websocket: WebSocket = createWebSocket(core: core)
 let user: User = createUser(core: core, websocket: websocket)
-let room: Room = createRoom(core: core, websocket: websocket)
-let deviceM: Device = createDevice()
+let room: Room = createRoom(core: core, websocket: websocket, user: user)
+let deviceM: Device = createDeviceClass()
 let conference: Conference = Conference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
 
 
