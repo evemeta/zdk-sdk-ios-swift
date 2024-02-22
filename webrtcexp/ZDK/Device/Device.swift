@@ -46,7 +46,7 @@ public func createDevice() throws -> Device  {
 }
 
 
-class _Device: Device {
+class _Device: Module<DeviceEvents>, Device {
     let _data: DeviceData
     private let rtcAudioSession =  RTCAudioSession.sharedInstance()
     public internal(set) lazy var actions: CombinedDeviceActions = { _DeviceActions(parent: self) }()

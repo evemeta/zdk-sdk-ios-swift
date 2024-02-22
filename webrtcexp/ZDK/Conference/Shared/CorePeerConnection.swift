@@ -131,9 +131,6 @@ class CorePeerConnection: NSObject {
     
     deinit {
         self.logger.debug("deinit")
-        for cancel in cancellableSet {
-            cancel.cancel()
-        }
     }
     
     private func initStatsTimer() -> Timer {
@@ -253,12 +250,18 @@ class CorePeerConnection: NSObject {
     }
     
     func close(){
+        try? self.sendPacket(Sfu_Public_Client_V1_DisconnectPacket())
         self.statsTimer?.invalidate()
         self.peerConnection.close()
+        
+        for cancel in cancellableSet {
+            cancel.cancel()
+        }
+        cancellableSet.removeAll()
     }
     
     func log(_ msg: String){
-        print("[\(self.sfuType)]: \(msg)")
+        self.logger.debug("[\(self.sfuType.rawValue)]: \(msg)")
     }
     
 }

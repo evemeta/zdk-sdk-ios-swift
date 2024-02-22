@@ -17,17 +17,20 @@ struct ContentView: View {
     private let user: User
     private let room: Room
 //    private var wv: WebView
+    
+    @State private var showingErrorAlert = false
+    @State private var errorMessage = ""
 
-    @State private var roomId: String = "73490332-b66f-414c-a770-0b4caed897ab"
+    @State private var roomId: String = "42f36707-c1ef-409b-b5f8-ecfef0949370"
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
     @State var senderStatus: RTCPeerConnectionState = .disconnected
     @State var receiverStatus: RTCPeerConnectionState = .disconnected
     @State var localVideoTrack: RTCVideoTrack? = nil
+    @State var localAudioTrack: RTCAudioTrack? = nil
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
-    @State var blockedMembersIds: [String] = []
 
     init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
         self.websocket = websocket
@@ -35,14 +38,7 @@ struct ContentView: View {
         self.conference = conference
         self.user = user
         self.room = room
-        //        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
-        //        self.wv.webview.load(URLRequest(url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!))
-        //        do{
-        //            try (self.websocket as! WKWebViewWebSocket).attach(self.wv.webview)
-        //        }catch{
-        //            print("Failed to attach websocket to webview: \(error).")
-        //        }
-                    }
+    }
 
     var conferenceStatuses: some View {
         HStack{
@@ -54,26 +50,6 @@ struct ContentView: View {
         }
     }
     
-    var blockedMembers: some View {
-        HStack{
-            Text("Blocked members ids")
-            List {
-                ForEach(blockedMembersIds, id: \.self) { memberId in
-                    HStack{
-                        Button("unblock \(memberId)") {
-                            Task<Void, Never>{
-                                do {
-                                    try await room.actions.unblockMember(userId: memberId)
-                                } catch {
-                                    print("failed to unblock member: \(error)")
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }.onReceive(room.data.blockedMembersIds.receive(on: DispatchQueue.main)){ x in self.blockedMembersIds = x}
-    }
 
     var camButtons: some View {
         HStack{
@@ -82,7 +58,7 @@ struct ContentView: View {
                     do {
                         try await device.actions.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
                     }catch{
-                        print("failed to turn on the cam: \(error)")
+                        printError("failed to turn on the cam: \(error)")
                     }
                 }
             } : Button("cam off"){
@@ -94,7 +70,7 @@ struct ContentView: View {
                         do {
                             try await device.actions.switchCam()
                         } catch {
-                            print("Failed to switch cam: \(error)")
+                            printError("Failed to switch cam: \(error)")
                             // Optionally, add more user-friendly error handling here
                         }
                     }
@@ -104,6 +80,22 @@ struct ContentView: View {
                 device.actions.muteCam()
             } :  Button("unmute cam"){
                 device.actions.unmuteCam()
+            }
+        }
+    }
+    
+    var micButtons: some View {
+        HStack{
+            localAudioTrack == nil ? Button("mic on"){
+                Task<Void, Never>{
+                    do {
+                        try await device.actions.turnOnMic()
+                    }catch{
+                        printError("failed to turn on the mic: \(error)")
+                    }
+                }
+            } : Button("mic off"){
+                device.actions.turnOffMic()
             }
         }
     }
@@ -126,7 +118,7 @@ struct ContentView: View {
                             do {
                                 try await room.actions.kickMember(userId: member.member.userID, reason: "")
                             } catch {
-                                print("failed to kick member: \(error)")
+                                printError("failed to kick member: \(error)")
                             }
                         }
                     }
@@ -135,7 +127,7 @@ struct ContentView: View {
                             do {
                                 try await room.actions.blockMember(userId: member.member.userID, duration: 10, reason: "")
                             } catch {
-                                print("failed to block member: \(error)")
+                                printError("failed to block member: \(error)")
                             }
                         }
                     }
@@ -147,43 +139,67 @@ struct ContentView: View {
     }
 
     var body: some View {
-        VStack {
-            Button("activate demo") {
-                Task<Void, Never>{
-                    do {
-                        try await activateDemo()
-                    } catch {
-                        print("failed to activate demo: \(error)")
+        NavigationStack{
+            VStack {
+                Button("activate demo") {
+                    Task<Void, Never>{
+                        do {
+                            try await activateDemo()
+                        } catch {
+                            printError("failed to activate demo: \(error)")
+                        }
                     }
                 }
-            }
-            Text("---- User ----")
-            Text("MODULE STATUS: \(userStatus.rawValue)").onReceive(user.data.$status.receive(on: DispatchQueue.main)){ x in self.userStatus = x}
-            Text("---- WebSocket ----")
-            Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
-            Text("---- Room ----")
-            Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
-            TextField("Enter roomId", text: $roomId)
-                .disableAutocorrection(true)
-                .border(.secondary)
-                .padding()
-            Button("join") {
-                Task<Void, Never> {
-                    do {
-                        try await self.room.actions.joinRoom(roomId: self.roomId)
-                    } catch {
-                        print("failed to join to room: \(error)")
-                    }
+                Text("---- User ----")
+                Text("MODULE STATUS: \(userStatus.rawValue)").onReceive(user.data.$status.receive(on: DispatchQueue.main)){ x in self.userStatus = x}
+                Text("---- WebSocket ----")
+                Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
+                Text("---- Room ----")
+                Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
+                TextField("Enter roomId", text: $roomId)
+                    .disableAutocorrection(true)
+                    .border(.secondary)
+                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+                HStack{
+                    Button("join") {
+                        Task<Void, Never> {
+                            do {
+                                try await self.room.actions.joinRoom(roomId: self.roomId)
+                            } catch {
+                                printError("failed to join to room: \(error)")
+                            }
+                        }
+                    }.disabled((roomStatus == .ready || roomStatus == .reloading))
+                    Button("leave", role: .cancel) {
+                        Task<Void, Never> {
+                            do {
+                                try await self.room.actions.leaveRoom()
+                            } catch {
+                                printError("failed to leave room: \(error)")
+                            }
+                        }
+                    }.disabled(roomStatus != .ready)
                 }
-            }
-            Text("---- Device ----")
-            camButtons
-            //wv.frame(maxHeight: 300)
-            Text("---- Conference ----")
-            conferenceStatuses
-            membersWithMediaView
-            blockedMembers
-        }.onReceive(device.data.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}
+                NavigationLink(destination: BlockedMembersView()) {
+                    Text("view blocked members")
+                }.disabled(roomStatus != .ready)
+                Text("---- Device ----")
+                HStack{
+                    camButtons
+                    micButtons
+                }
+                Text("---- Conference ----")
+                conferenceStatuses
+                membersWithMediaView
+            }.onReceive(device.data.$localVideoMuted.receive(on: DispatchQueue.main)){x in self.isVideoMuted = x}.alert(errorMessage, isPresented: $showingErrorAlert, actions: {
+                Button("OK") {
+                    showingErrorAlert = false
+                }
+            })
+            .onReceive(device.data.$localAudioTrack.receive(on: DispatchQueue.main)){x in self.localAudioTrack = x}
+            .onReceive(device.data.$localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}
+        }
+
 
     }
 
@@ -193,6 +209,12 @@ struct ContentView: View {
         try await self.websocket.actions.open()
         try await self.room.actions.joinRoom(roomId: self.roomId)
         print("joined room!")
+    }
+    
+    func printError(_ msg: String) {
+        print(msg)
+        errorMessage = msg
+        showingErrorAlert = true
     }
 
 

@@ -16,6 +16,8 @@ internal class WebSocketPacketHandler: PacketHandler {
         let types: [SwiftProtobuf.Message.Type] = [
             Room_Rooms_Public_Server_V1_EnterRoomPacket.self,
             Room_Rooms_Public_Server_V1_LeaveRoomPacket.self,
+            Room_Members_Public_Server_V1_KickMemberPacket.self,
+            Room_Rooms_Public_Server_V1_InvokeRoomActionPacket.self,
             Room_Connections_Public_Server_V1_CreateConnectionPacket.self,
             Sfu_Public_Server_V1_ConnectPacket.self,
             Sfu_Public_Server_V1_IceCandidatePacket.self,

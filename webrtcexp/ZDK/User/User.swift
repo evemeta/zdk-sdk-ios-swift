@@ -21,11 +21,10 @@ public func createUser(core: Core, websocket: WebSocket) -> User {
     return _User(core: core, websocket: websocket)
 }
 
-class _User: User {
+class _User: Module<UserEvents>, User {
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
     
     private let websocket: _InternalWebSocket
-    private var cancellableSet: Set<AnyCancellable> = []
     let _data: UserData
     public internal(set) lazy var actions: UserActions = { UserActions(parent: self) }()
     var webviewBridge: WebViewUserBridgeHandler

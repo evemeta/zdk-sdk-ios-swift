@@ -11,7 +11,7 @@ import WebKit
 import Combine
 import os
 
-class Conference{
+class Conference : Module<ConferenceEvents> {
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Conference.self))
     private let serialQueue = DispatchQueue(label: "serial")
     private let concurrentQueue = DispatchQueue(label: "concurrent", attributes: [.concurrent])
@@ -26,9 +26,6 @@ class Conference{
     private let streamsService: StreamsService
     
     
-    private var cancellableSet: Set<AnyCancellable> = []
-    
-    
     init(core: Core, websocket: WebSocket, device: Device, user: User, room: Room) {
         Conference.logger.debug("init")
         self.websocket = (websocket as! _InternalWebSocket)
@@ -37,8 +34,10 @@ class Conference{
         self.room = room
         self.streamsService = StreamsService(config: core.serviceConfiguration)
         self.data = ConferenceData(userData: self.user.data, roomData: self.room.data)
+        super.init()
         [
             self.websocket.addPacketHandler(self.handleRoomJoinPacket),
+            self.websocket.addPacketHandler(self.handleRoomLeavePacket),
             self.websocket.addPacketHandler(self.handleSfuConnectPacket),
             self.websocket.addPacketHandler(self.handleSfuIceCandidatePacket),
         ].forEach { $0.store(in: &cancellableSet) }
@@ -64,19 +63,32 @@ class Conference{
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
-        Conference.logger.debug("handleRoomJoinPacket: \(packet.debugDescription)")
         if self.data.receiver == nil {
-            concurrentQueue.async {
+            self.concurrentQueue.async {
                 self.data.receiver = ReceiverPeerConnection(websocket: self.websocket, device: self.device, room: self.room, data: self.data)
             }
             
         }
         
 //        if self.data.sender == nil {
-//            concurrentQueue.async {
+//            self.concurrentQueue.async {
 //                self.data.sender = SenderPeerConnection(websocket: self.websocket, device: self.device, streamsService: self.streamsService, data: self.data)
 //            }
 //        }
+        
+    }
+    
+    private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
+        if let receiver = self.data.receiver {
+            receiver.close()
+            self.data.receiver = nil
+        }
+        
+        if let sender = self.data.sender {
+            sender.close()
+            self.data.sender = nil
+        }
+
         
     }
     

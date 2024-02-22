@@ -25,13 +25,15 @@ public enum RoomError: Error {
 public protocol Room {
     var data: RoomData { get }
     var actions: RoomActions { get }
+    func addEventListener(_ delegate: RoomEvents)
 }
 
 public func createRoom(core: Core, websocket: WebSocket, user: User) -> Room {
     return _Room(core: core, websocket: websocket, user: user)
 }
 
-class _Room: Room {
+class _Room: Module<RoomEvents>, Room {
+    
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Room.self))
     
     let websocket: _InternalWebSocket
@@ -39,27 +41,47 @@ class _Room: Room {
     public internal(set) lazy var actions: RoomActions = { _RoomActions(parent: self) }()
     let data: RoomData
     var webviewBridge: WebViewRoomBridgeHandler
-    private var cancellableSet: Set<AnyCancellable> = []
     
     init(core: Core, websocket: WebSocket, user: User) {
         self.websocket = (websocket as! _InternalWebSocket)
         self.user = (user as! _User)
         self.data = RoomData(wsData: websocket.data)
         self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
+        super.init()
         [
             self.websocket.addPacketHandler(self.handleRoomJoinPacket),
             self.websocket.addPacketHandler(self.handleRoomLeavePacket),
+            self.websocket.addPacketHandler(self.handleKickMemberPacket),
         ].forEach { $0.store(in: &cancellableSet) }
     }
     
     deinit {
         _Room.logger.debug("deinit")
-        for cancel in cancellableSet {
-            cancel.cancel()
+    }
+    
+    private func handleInvokeRoomActionPacket(_ packet: Room_Rooms_Public_Server_V1_InvokeRoomActionPacket){
+        _Room.logger.debug("handleInvokeRoomActionPacket")
+        let customRoomPacket = CustomRoomPacket(userId: packet.userID, name: packet.name, data: packet.data)
+        self.events.forEach { delegate in
+            delegate.onCustomRoomPacket(customRoomPacket)
         }
+    
+    }
+    
+    private func handleKickMemberPacket(_ packet: Room_Members_Public_Server_V1_KickMemberPacket){
+        _Room.logger.debug("handleKickMemberPacket")
+        self.events.forEach { delegate in
+            delegate.onUserKicked(packet)
+        }
+    
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
+        _Room.logger.debug("handleRoomJoinPacket")
+        self.events.forEach { delegate in
+            delegate.onUserEntered(packet)
+        }
+        
         if self.data.roomId == packet.member.roomID {
             return
         }
@@ -68,7 +90,12 @@ class _Room: Room {
     }
     
     private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
-        if self.data.roomId != nil {
+        _Room.logger.debug("handleRoomLeavePacket")
+        self.events.forEach { delegate in
+            delegate.onUserLeft(packet)
+        }
+        
+        if self.data.roomId == nil {
             return
         }
         

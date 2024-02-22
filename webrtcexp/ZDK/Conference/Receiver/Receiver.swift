@@ -75,8 +75,11 @@ internal class ReceiverPeerConnection: CorePeerConnection {
             self.startTrackManager()
 //            self.setupTrackListeners()
         }
-        //peerConnection.statistics()
         
+    }
+    
+    deinit {
+        print("deinit-receiver")
     }
     
     private func handleStreamsPacket(_ packet: Sfu_Public_Server_V1_StreamsPacket) {
@@ -127,25 +130,12 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         
         async let streamsPacketAsync = self.onStreamsPacket
             .setFailureType(to: ReceiverError.self)
-            .timeout(.seconds(30), scheduler: self.concurrentQueue, customError: { return ReceiverError.RenegotiateTimeout})
+            .timeout(.seconds(30), scheduler: self.serialQueue, customError: { return ReceiverError.RenegotiateTimeout})
             .first()
             .async()
         
-//        let streamsPacketFuture = Future<Sfu_Public_Server_V1_StreamsPacket, Never> { promise in
-//            self.onStreamsPacket.first().sink{
-//                promise(.success($0))
-//                print("streamsPacketFuture success!!!!")
-//            }.store(in: &self.cancellableSet)
-//        }
-        
         logger.debug("streams packet sent ->>>")
         try self.sendPacket(packet)
-//        let streamsPacket = try await streamsPacketFuture
-//            .receive(on: self.concurrentQueue)
-//            .print("renegotiate")
-//            .setFailureType(to: ReceiverError.self)
-//            .timeout(.seconds(30), scheduler: self.concurrentQueue, customError: { return ReceiverError.RenegotiateTimeout})
-//            .async()
         
         let streamsPacket = try await streamsPacketAsync
         let remoteDescription = try RTCSessionDescription(data: streamsPacket.sdpAnswer.unzip()!)

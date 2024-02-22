@@ -34,6 +34,7 @@ public protocol AudioDeviceActions {
     func muteMic()
     func unmuteMic()
     func turnOffMic()
+    func turnOnMic() async throws
     func turnOnMic(constraints: AudioConstraints) async throws
     func turnOnMic(constraints: AudioConstraints, completionHandler handler: @escaping (Error?) -> Void)
 }
@@ -67,13 +68,19 @@ extension _DeviceActions: AudioDeviceActions {
         }
     }
     
+    public func turnOnMic() async throws {
+        try await self.turnOnMic(constraints: AudioConstraints())
+    }
+    
     public func turnOnMic(constraints: AudioConstraints = AudioConstraints()) async throws {
+        print("turnOnMic start")
         try await self.checkAndRequestPermission(.audio)
         
         self.turnOffMic()
         let audioTrack = self.createLocalAudioTrack(constraints: constraints)
         self.parent.data.localAudioTrack = audioTrack
         self.parent.data.localMediaStream.addAudioTrack(audioTrack)
+        print("turnOnMic done")
     }
     
     public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), completionHandler handler: @escaping (Error?) -> Void){

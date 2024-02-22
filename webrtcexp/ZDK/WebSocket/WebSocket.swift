@@ -42,9 +42,8 @@ protocol _InternalWebSocket: WebSocket{
 }
 
 
-class WKWebViewWebSocket: _InternalWebSocket {
+class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
     
-    private var cancellableSet: Set<AnyCancellable> = []
     let wsph: WebSocketPacketHandler
     public internal(set) lazy var actions: WebSocketActions = { _WebSocketActions(parent: self) }()
     var wvmh: WebViewMessageHandler?
@@ -60,9 +59,6 @@ class WKWebViewWebSocket: _InternalWebSocket {
     init(core: Core){
         print("WKWebViewWebSocket:init")
         self.wsph = WebSocketPacketHandler()
-        self._data._status.sink { receiveValue in
-            print("ws status: \(receiveValue)")
-        }.store(in: &cancellableSet)
         self._data._status.value = .idle
         
         self.wvmh = WebViewMessageHandler(webview: (core as! WebViewCore).webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
