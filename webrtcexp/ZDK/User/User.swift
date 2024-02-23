@@ -26,7 +26,7 @@ class _User: Module<UserEvents>, User {
     
     private let websocket: _InternalWebSocket
     let _data: UserData
-    public internal(set) lazy var actions: UserActions = { UserActions(parent: self) }()
+    public internal(set) lazy var actions: UserActions = { _UserActions(parent: self) }()
     var webviewBridge: WebViewUserBridgeHandler
     
     var data: UserData {

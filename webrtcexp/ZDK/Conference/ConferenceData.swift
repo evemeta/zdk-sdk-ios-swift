@@ -10,14 +10,19 @@ import zdkpb
 import Combine
 import WebRTC
 
+
+let defaultVideoCodecs = [Codec.VP9, Codec.VP8, Codec.AV1]
+let defaultAudioCodecs = [Codec.OPUS]
+let defaultMaxCameraSenderBitrate = 500_000
+
 typealias StreamKind = Room_Streams_Public_Server_V1_Kind
 
-struct ConferenceSyncStatuses {
+public struct ConferenceSyncStatuses {
     let streams: SyncStatus
     let connections: SyncStatus
 }
 
-class ConferenceData: DataRepository {
+public class ConferenceData: DataRepository {
     var sender: SenderPeerConnection? = nil
     var receiver: ReceiverPeerConnection? = nil
     
@@ -28,11 +33,14 @@ class ConferenceData: DataRepository {
     let receiverConnectionState = CurrentValueSubject<RTCPeerConnectionState, Never>(.closed)
     let receiverICEConnectionState = CurrentValueSubject<RTCIceConnectionState, Never>(.closed)
     
-    @Published var  isConferenceSyncing = true
-    @Published var conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: .idle)
-    let streams = CurrentValueSubject<[Room_Streams_Public_Server_V1_Stream], Never>([])
-    let connections = CurrentValueSubject<[Room_Connections_Public_Server_V1_Connection], Never>([])
-    @Published var membersWithMedia: [MemberWithMedia] = []
+    @Published public internal(set) var videoCodecs: [Codec] = defaultVideoCodecs
+    @Published public internal(set) var audioCodecs: [Codec] = defaultAudioCodecs
+    @Published public internal(set) var maxCameraSenderBitrate = defaultMaxCameraSenderBitrate
+    @Published public internal(set) var isConferenceSyncing = true
+    @Published public internal(set) var conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: .idle)
+    public let streams = CurrentValueSubject<[Room_Streams_Public_Server_V1_Stream], Never>([])
+    public let connections = CurrentValueSubject<[Room_Connections_Public_Server_V1_Connection], Never>([])
+    @Published public internal(set) var membersWithMedia: [MemberWithMedia] = []
     
     
     init(userData: UserData, roomData: RoomData) {

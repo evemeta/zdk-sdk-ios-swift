@@ -9,13 +9,13 @@ import Foundation
 import WebRTC
 import Combine
 
-enum DevicePermissionError: Error {
+public enum DevicePermissionError: Error {
     case userDenied
     case previouslyDenied
     case deviceUnavailable
 }
 
-struct Camera {
+public struct Camera {
     let deviceId: String
     let name: String
     internal let device: AVCaptureDevice

@@ -8,7 +8,12 @@
 import Foundation
 import zdkpb
 
-public class UserActions {
+public protocol UserActions {
+    func open(token: String) async throws -> User_Users_Public_Server_V1_User
+    func close() async throws
+}
+
+public class _UserActions: UserActions {
     let parent: _User
     
     init(parent: _User) {

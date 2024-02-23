@@ -20,7 +20,7 @@ let websocket: WebSocket = createWebSocket(core: core)
 let user: User = createUser(core: core, websocket: websocket)
 let room: Room = createRoom(core: core, websocket: websocket, user: user)
 let deviceM: Device = createDeviceClass()
-let conference: Conference = Conference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
+let conference: Conference = createConference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
 
 
 @main
