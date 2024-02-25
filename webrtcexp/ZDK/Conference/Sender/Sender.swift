@@ -63,7 +63,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         ].forEach { $0.store(in: &cancellableSet) }
         
         Task{
-            try await self.connect()
+//            try await self.connect()
             self.setupTrackListeners()
         }
         

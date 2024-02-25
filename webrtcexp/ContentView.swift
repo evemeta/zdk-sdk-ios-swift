@@ -21,7 +21,8 @@ struct ContentView: View {
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
-    @State private var roomId: String = "42f36707-c1ef-409b-b5f8-ecfef0949370"
+    @State private var roomId: String = "c982a62e-c17b-4111-8d75-79b6ab3f076e"
+    @State var clientId: String?
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
@@ -103,7 +104,19 @@ struct ContentView: View {
     var membersWithMediaView: some View {
         List(membersWithMedia) { member in
             HStack{
-                VideoTrackView(track: .constant(member.video.track), videoContentMode: .scaleAspectFit, mirror: false)
+                ZStack{
+                    switch member.video.status {
+                    case .Loading:
+                        ProgressView()
+                    case .Ready:
+                        VideoTrackView(track: .constant(member.video.track), videoContentMode: .scaleAspectFit, mirror: user.data.clientId == member.member.userID)
+                    default:
+                        Image(systemName: "network.slash")
+                            .imageScale(.large)
+                            .foregroundStyle(.tint)
+                    }
+                }.frame(width: 150)
+                
                 VStack(alignment: .leading){
                     Text("User ID: \(member.member.userID)")
                     Text("Video Status: \(member.video.status.rawValue)")
@@ -198,6 +211,7 @@ struct ContentView: View {
             })
             .onReceive(device.data.$localAudioTrack.receive(on: DispatchQueue.main)){x in self.localAudioTrack = x}
             .onReceive(device.data.$localVideoTrack.receive(on: DispatchQueue.main)){x in self.localVideoTrack = x}
+            .onReceive(user.data.$clientId.receive(on: DispatchQueue.main)){x in self.clientId = x}
         }
 
 

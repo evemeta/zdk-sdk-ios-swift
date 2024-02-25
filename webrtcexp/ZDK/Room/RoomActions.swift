@@ -8,6 +8,7 @@
 import Foundation
 
 public protocol RoomActions {
+    func joinRoom(roomId: String, forceEnter: Bool) async throws
     func joinRoom(roomId: String) async throws
     func leaveRoom() async throws
     func sendCustomRoomPacket(name: String, data: [String: String]) async throws
@@ -25,6 +26,10 @@ class _RoomActions: RoomActions {
     }
     
     func joinRoom(roomId: String) async throws {
+        try await self.joinRoom(roomId: roomId, forceEnter: false)
+    }
+    
+    func joinRoom(roomId: String, forceEnter: Bool) async throws {
         if self.parent.data.wsData.status.value != .connected {
             throw WebSockerError.noConnection
         }
@@ -35,7 +40,7 @@ class _RoomActions: RoomActions {
         
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.joinRoom(roomId);
+                const result = await zdkLatestModules.Room.actions.joinRoom(roomId, force);
                 console.log("room join ok");
                 return {"result": "ok", "error": null};
             }catch(err){
@@ -43,7 +48,7 @@ class _RoomActions: RoomActions {
                 return {"result": null, "error": err.toString()};
             }
         """
-        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["roomId": roomId], contentWorld: .page)
+        let result = try await self.parent.webviewBridge.webview.callAsyncJavaScript(call, arguments: ["roomId": roomId, "force": forceEnter], contentWorld: .page)
         let jsResult = JSResult<String>(r: result)
         print(jsResult)
         if jsResult.error != nil {

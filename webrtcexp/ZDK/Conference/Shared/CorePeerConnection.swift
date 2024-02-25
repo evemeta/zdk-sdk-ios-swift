@@ -172,24 +172,30 @@ class CorePeerConnection: NSObject {
     }
     
     internal func connect(iceRestart: Bool = false) async throws {
-        let sessionDescription = await self.createOffer()
-        let packet = try Sfu_Public_Client_V1_ConnectPacket.with {
-            $0.offer = try Sfu_Public_Client_V1_Offer.with {
-                $0.sfuType = self.sfuType
-                $0.clientType = .iOs
-                $0.protocolVersion = .protocolVersion111
-                $0.options = createSfuOptions(iceRestart: iceRestart)
-                $0.sdp = try sessionDescription.serializeToJson().zip()!
+        try await Future<Void, Error>{promise in
+            self.serialQueue.async {
+                Task{
+                    do {
+                        let sessionDescription = await self.createOffer()
+                        let packet = try Sfu_Public_Client_V1_ConnectPacket.with {
+                            $0.offer = try Sfu_Public_Client_V1_Offer.with {
+                                $0.sfuType = self.sfuType
+                                $0.clientType = .iOs
+                                $0.protocolVersion = .protocolVersion111
+                                $0.options = createSfuOptions(iceRestart: iceRestart)
+                                $0.sdp = try sessionDescription.serializeToJson().zip()!
+                            }
+                        }
+                        
+                        try await self.peerConnection.setLocalDescription(sessionDescription)
+                        try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
+                        promise(.success(()))
+                    } catch {
+                        promise(.failure(error))
+                    }
+                }
             }
-        }
-        
-        try await self.peerConnection.setLocalDescription(sessionDescription)
-        self.serialQueue.async {
-            Task{
-                try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
-            }
-        }
-        
+        }.value
     }
     
     internal func onRemoteIceCandidate(icecandidate: Sfu_Public_Server_V1_IceCandidate){
