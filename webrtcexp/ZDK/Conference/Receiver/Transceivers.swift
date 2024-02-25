@@ -11,6 +11,7 @@ import WebRTC
 import zdkpb
 
 class Transceivers {
+    
     static func adjust(receiverConnection: ReceiverPeerConnection, toAdd: [SfuSub], toRemove: [SfuSub]) -> (addRequests: [Sfu_Public_Server_V1_StreamInfo], removeRequests: [Sfu_Public_Server_V1_StreamInfo]){
         let getTransceiverAndActivate: (RTCRtpMediaType, String) -> RTCRtpTransceiver = { kind, userId in
             var unusedTranscivers = receiverConnection.unusedTranscivers[kind]!

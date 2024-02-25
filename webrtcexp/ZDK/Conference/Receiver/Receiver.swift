@@ -16,6 +16,12 @@ enum ReceiverError: Error {
     case RenegotiateTimeout
 }
 
+struct RenegotiateResult {
+    let failedAddSubscriptions: [Sfu_Public_Server_V1_StreamInfo]
+    let succededAddRequests: [Sfu_Public_Server_V1_StreamInfo]
+    let succededRemoveRequests: [Sfu_Public_Server_V1_StreamInfo]
+}
+
 internal class ReceiverPeerConnection: CorePeerConnection {
     override internal var logger: Logger {
         get {
@@ -70,7 +76,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         ].forEach { $0.store(in: &cancellableSet) }
         
         Task{
-            try await self.connect()
+//            try await self.connect()
             self.startSubscriptionManager()
             self.startTrackManager()
 //            self.setupTrackListeners()
@@ -94,8 +100,8 @@ internal class ReceiverPeerConnection: CorePeerConnection {
 //        return try await self.renegotiate(addRequests: addRequests, removeRequests: removeRequests).async()
 //    }
     
-    func renegotiate(addRequests: [Sfu_Public_Server_V1_StreamInfo], removeRequests: [Sfu_Public_Server_V1_StreamInfo]) -> Future<Sfu_Public_Server_V1_StreamsPacket, Error> {
-        return Future<Sfu_Public_Server_V1_StreamsPacket, Error> { promise in
+    func renegotiate(addRequests: [Sfu_Public_Server_V1_StreamInfo], removeRequests: [Sfu_Public_Server_V1_StreamInfo]) -> Future<RenegotiateResult, Error> {
+        return Future<RenegotiateResult, Error> { promise in
             Task{
                 do {
                     self.logger.debug("renegotiate trying")
@@ -111,7 +117,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         }
     }
     
-    func renegotiate(addRequests: [Sfu_Public_Server_V1_StreamInfo], removeRequests: [Sfu_Public_Server_V1_StreamInfo]) async throws -> Sfu_Public_Server_V1_StreamsPacket {
+    func renegotiate(addRequests: [Sfu_Public_Server_V1_StreamInfo], removeRequests: [Sfu_Public_Server_V1_StreamInfo]) async throws -> RenegotiateResult {
         let sessionDescription = await self.createOffer()
         try await self.peerConnection.setLocalDescription(sessionDescription)
         let packet = try Sfu_Public_Client_V1_StreamsPacket.with {
@@ -143,7 +149,13 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         logger.debug("b: setRemoteDescription start")
         try await self.peerConnection.setRemoteDescription(remoteDescription)
         logger.debug("b: setRemoteDescription end")
-        return streamsPacket
+        
+        var failedAddSubscriptions = addRequests
+        streamsPacket.addRequests.forEach { streamInfo in
+            failedAddSubscriptions.removeAll { si in si.userID == streamInfo.userID && si.type == streamInfo.type }
+        }
+        
+        return RenegotiateResult(failedAddSubscriptions: failedAddSubscriptions, succededAddRequests: streamsPacket.addRequests, succededRemoveRequests: streamsPacket.removalRequests)
     }
     
 }
