@@ -22,6 +22,52 @@ class _ConferenceActions: ConferenceActions {
         self.parent = parent
     }
     
+    internal func connect(sender: Bool = true, receiver: Bool = true){
+        self.parent.concurrentQueue.async {
+            Task {
+                do {
+                    try await withThrowingTaskGroup(of: (Void).self) { group in
+                        if self.parent.data.receiver == nil && receiver {
+                            let receiver = ReceiverPeerConnection(websocket: self.parent.websocket, device: self.parent.device, room: self.parent.room, data: self.parent.data)
+                            group.addTask {
+                                do {
+                                    try await receiver.connect()
+                                    self.parent.data.receiver = receiver
+                                } catch {
+                                    _Conference.logger.error("[receiver] failed to connect with sfu: \(error)")
+                                    receiver.close()
+                                }
+                                
+                                return
+                            }
+                        }
+                        
+//                        if self.parent.data.sender == nil && sender {
+//                            let sender = SenderPeerConnection(websocket: self.parent.websocket, device: self.parent.device, streamsService: self.parent.streamsService, data: self.parent.data)
+//                            self.parent.data.sender = sender
+//                            group.addTask {
+//                                do {
+//                                    try await sender.connect()
+//                                    self.parent.data.sender = sender
+//                                } catch {
+//                                    _Conference.logger.error("[sender] failed to connect with sfu: \(error)")
+//                                    sender.close()
+//                                }
+//                            }
+//                        }
+                        
+                        for try await (_) in group {}
+                        
+                    }
+                }catch{
+                    print("_ConferenceActions connect failed: \(error)");
+                }
+                
+                
+            }
+        }
+    }
+    
     func setAudioCodecs(codecs: [Codec]?) throws {
         let codecs = codecs ?? defaultAudioCodecs
         if codecs.count < 1 {

@@ -41,7 +41,7 @@ class TrackManager {
         return Publishers.CombineLatest4(receiverConnection.data.streams, receiverConnection.data.connections, receiverConnection.$activeSfuSubs, localTracksPublisher)
             .receive(on: receiverConnection.serialQueue)
             .debounce(for: .milliseconds(100), scheduler: receiverConnection.serialQueue)
-            .map({ streams, connections, subscriptions, localTracks in
+            .map({ streams, connections, _, _ in
                 let clientId = receiverConnection.data.userData.clientId
                 let clientVideoTrack = receiverConnection.device.data.localVideoTrack
                 let clientAudioTrack = receiverConnection.device.data.localAudioTrack

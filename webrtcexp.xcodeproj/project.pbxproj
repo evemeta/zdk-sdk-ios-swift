@@ -13,6 +13,7 @@
 		5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */; };
 		5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */; };
 		5E49FCC52B8CF668005F0B92 /* NativeWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */; };
+		5E49FCC72B8E40CA005F0B92 /* CorePeerConnectionIce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */; };
 		5E4F83932B61491800DD0DE1 /* MemberWithMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83922B61491800DD0DE1 /* MemberWithMedia.swift */; };
 		5E4F83962B614CB100DD0DE1 /* Room.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83952B614CB100DD0DE1 /* Room.swift */; };
 		5E4F83982B614CC300DD0DE1 /* RoomData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83972B614CC300DD0DE1 /* RoomData.swift */; };
@@ -87,6 +88,7 @@
 		5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
 		5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWebSocket.swift; sourceTree = "<group>"; };
+		5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnectionIce.swift; sourceTree = "<group>"; };
 		5E4F83922B61491800DD0DE1 /* MemberWithMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberWithMedia.swift; sourceTree = "<group>"; };
 		5E4F83952B614CB100DD0DE1 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
 		5E4F83972B614CC300DD0DE1 /* RoomData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomData.swift; sourceTree = "<group>"; };
@@ -367,6 +369,7 @@
 				5E6B5B422B2B77E200C3909C /* CorePacketHandler.swift */,
 				5E6B5B442B2B7A4200C3909C /* CorePeerConnectionHandlers.swift */,
 				5E6B5B462B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift */,
+				5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -499,6 +502,7 @@
 				5E4F83962B614CB100DD0DE1 /* Room.swift in Sources */,
 				5EBF5F002B6C4996007D7A7A /* Core.swift in Sources */,
 				5EFA4C212B1E66D400C128AE /* Sender.swift in Sources */,
+				5E49FCC72B8E40CA005F0B92 /* CorePeerConnectionIce.swift in Sources */,
 				B68CF5E82B70D7DD00772461 /* DeviceData.swift in Sources */,
 				5EC2C5232B17847B003F360A /* ContentView.swift in Sources */,
 				5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */,

@@ -58,9 +58,9 @@ extension CorePeerConnection: RTCPeerConnectionDelegate {
                             $0.candidate = try JSONEncoder().encode(IceCandidate(from: candidate))
                         }
                     }
-                    try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
+                    self.localIceCandidates.send(packet)
                 }catch{
-                    fatalError("failed to send icecandidate: \(error)")
+                    fatalError("failed to create icecandidate: \(error)")
                 }
             }
         }

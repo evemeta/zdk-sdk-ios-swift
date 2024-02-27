@@ -23,8 +23,8 @@ public struct ConferenceSyncStatuses {
 }
 
 public class ConferenceData: DataRepository {
-    var sender: SenderPeerConnection? = nil
-    var receiver: ReceiverPeerConnection? = nil
+    @Published var sender: SenderPeerConnection? = nil
+    @Published var receiver: ReceiverPeerConnection? = nil
     
     let userData: UserData
     let roomData: RoomData
