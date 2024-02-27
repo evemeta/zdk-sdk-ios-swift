@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 
 func createDeviceClass() -> Device {
     do {
@@ -25,6 +26,8 @@ let conference: Conference = createConference(core: core, websocket: websocket, 
 
 @main
 struct webrtcexpApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
     var body: some Scene {
         WindowGroup {
             ContentView(websocket, deviceM, conference, user, room)

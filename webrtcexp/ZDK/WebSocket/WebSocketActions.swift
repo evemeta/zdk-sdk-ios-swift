@@ -20,10 +20,6 @@ class _WebSocketActions: WebSocketActions {
     }
     
     func open() async throws {
-        guard let wvmh = self.parent.wvmh else {
-            throw WebSockerError.notInitialized
-        }
-        
         if self.parent._data.status.value == .connected {
             throw WebSockerError.alreadyOpened
         }
@@ -38,7 +34,7 @@ class _WebSocketActions: WebSocketActions {
                 }
         """
         
-        await wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+        await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
         
         let status = try await self.parent._data._status.filter({ s in
             return s == .connected || s == .interrupted

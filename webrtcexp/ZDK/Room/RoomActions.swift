@@ -11,6 +11,7 @@ public protocol RoomActions {
     func joinRoom(roomId: String, forceEnter: Bool) async throws
     func joinRoom(roomId: String) async throws
     func leaveRoom() async throws
+    func leaveRoom(onCompletion: @escaping (Error?) -> Void)
     func sendCustomRoomPacket(name: String, data: [String: String]) async throws
     func kickMember(userId: String, reason: String?) async throws
     func blockMember(userId: String, duration: Int64, reason: String?) async throws
@@ -78,6 +79,18 @@ class _RoomActions: RoomActions {
         let jsResult = JSResult<String>(r: result)
         if jsResult.error != nil {
             throw RoomError.failedToLeave(reason: jsResult.error!)
+        }
+    }
+    
+    func leaveRoom(onCompletion: @escaping (Error?) -> Void) {
+        Task {
+            do {
+                try await self.leaveRoom()
+                onCompletion(nil)
+            } catch {
+                onCompletion(error)
+            }
+            
         }
     }
     

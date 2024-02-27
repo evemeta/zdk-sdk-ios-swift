@@ -45,8 +45,9 @@ protocol _InternalWebSocket: WebSocket{
 class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
     
     let wsph: WebSocketPacketHandler
+    let nws: NativeWebSocketBridge
     public internal(set) lazy var actions: WebSocketActions = { _WebSocketActions(parent: self) }()
-    var wvmh: WebViewMessageHandler?
+    var wvmh: WebViewMessageHandler
     let onAcknowledgePacket = PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>()
     let _data: WKWebViewWebSocketData = WKWebViewWebSocketData()
     
@@ -61,6 +62,7 @@ class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
         self.wsph = WebSocketPacketHandler()
         self._data._status.value = .idle
         
+        self.nws = NativeWebSocketBridge(webview: (core as! WebViewCore).webview)
         self.wvmh = WebViewMessageHandler(webview: (core as! WebViewCore).webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
     }
     
@@ -73,10 +75,6 @@ class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
     }
     
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool = true) async throws {
-        guard let wvmh = self.wvmh else {
-            throw WebSockerError.notInitialized
-        }
-        
         if self._data.status.value != .connected {
             throw WebSockerError.noConnection
         }

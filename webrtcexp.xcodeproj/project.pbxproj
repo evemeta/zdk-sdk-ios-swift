@@ -11,6 +11,8 @@
 		5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */; };
 		5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */; };
 		5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */; };
+		5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */; };
+		5E49FCC52B8CF668005F0B92 /* NativeWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */; };
 		5E4F83932B61491800DD0DE1 /* MemberWithMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83922B61491800DD0DE1 /* MemberWithMedia.swift */; };
 		5E4F83962B614CB100DD0DE1 /* Room.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83952B614CB100DD0DE1 /* Room.swift */; };
 		5E4F83982B614CC300DD0DE1 /* RoomData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4F83972B614CC300DD0DE1 /* RoomData.swift */; };
@@ -83,6 +85,8 @@
 		5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transceivers.swift; sourceTree = "<group>"; };
 		5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineEmptySink.swift; sourceTree = "<group>"; };
 		5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
+		5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWebSocket.swift; sourceTree = "<group>"; };
 		5E4F83922B61491800DD0DE1 /* MemberWithMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberWithMedia.swift; sourceTree = "<group>"; };
 		5E4F83952B614CB100DD0DE1 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
 		5E4F83972B614CC300DD0DE1 /* RoomData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomData.swift; sourceTree = "<group>"; };
@@ -260,6 +264,7 @@
 				5EC2C5242B17847C003F360A /* Assets.xcassets */,
 				5EC2C5262B17847C003F360A /* Preview Content */,
 				5EF3C53D2B86397E007F06D0 /* BlockedMembersView.swift */,
+				5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */,
 			);
 			path = webrtcexp;
 			sourceTree = "<group>";
@@ -297,6 +302,7 @@
 				5E51CE962B3B171E00B9C86A /* WebSocketData.swift */,
 				5EBF5F072B6FB175007D7A7A /* WebSocketActions.swift */,
 				5EF3C5512B87AB37007F06D0 /* WebSocketEvents.swift */,
+				5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */,
 			);
 			path = WebSocket;
 			sourceTree = "<group>";
@@ -495,6 +501,7 @@
 				5EFA4C212B1E66D400C128AE /* Sender.swift in Sources */,
 				B68CF5E82B70D7DD00772461 /* DeviceData.swift in Sources */,
 				5EC2C5232B17847B003F360A /* ContentView.swift in Sources */,
+				5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */,
 				5EF3C5422B878A1C007F06D0 /* WeakPropertyWrapper.swift in Sources */,
 				5E6B5B492B2CB82200C3909C /* ConferenceData.swift in Sources */,
 				5E4F839C2B61B01E00DD0DE1 /* Data.swift in Sources */,
@@ -511,6 +518,7 @@
 				5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */,
 				5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */,
 				5EBF5F0A2B6FB85A007D7A7A /* RoomActions.swift in Sources */,
+				5E49FCC52B8CF668005F0B92 /* NativeWebSocket.swift in Sources */,
 				5E5594D02B27986700F8E486 /* SDP.swift in Sources */,
 				5E4F839A2B614D7600DD0DE1 /* WebViewRoomBridge.swift in Sources */,
 				5EBF5F0C2B6FCE02007D7A7A /* SyncStatus.swift in Sources */,
