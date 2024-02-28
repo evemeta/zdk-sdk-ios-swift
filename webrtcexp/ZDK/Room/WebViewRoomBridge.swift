@@ -12,18 +12,21 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
     private let data: RoomData
     private let js = """
+    BigInt.prototype["toJSON"] = function () {
+      return this.toString();
+    };
     const initIntervalRoom = setInterval(() => {
         if(zdkLatestModules && zdkLatestModules.Room){
             clearInterval(initIntervalRoom);
             const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
             const roomHandler = window.webkit.messageHandlers.roomHandler;
     
-            roomHandler.postMessage({name: "members", data: (zdkLatestModules.Room.data.members.val() ?? []).map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
+            //roomHandler.postMessage({name: "members", data: (zdkLatestModules.Room.data.members.val() ?? []).map((value) => Array.from(JSON.toString(value)).map(letter => letter.charCodeAt(0)))});
             
-            zdkLatestModules.Room.data.members.onChange((value) => {
+            zdkLatestModules.Room.data.members.onAutoChange((value) => {
                 console.log("members");
                 console.log(value);
-                window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: value.map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
+                window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
             });
     
             roomHandler.postMessage({name: "blockedMembersIds", data: (zdkLatestModules.Room.data.blockedMembersIds.val() ?? []).map((value) => value)});
@@ -74,7 +77,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.members)
+            self.data.handleUpdate(data, subject: self.data.members, fromJSON: true)
             break
         case "blockedMembersIds":
             print("BLOCKED MEMBERS");

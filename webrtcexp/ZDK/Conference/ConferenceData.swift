@@ -40,6 +40,7 @@ public class ConferenceData: DataRepository {
     @Published public internal(set) var conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: .idle)
     public let streams = CurrentValueSubject<[Room_Streams_Public_Server_V1_Stream], Never>([])
     public let connections = CurrentValueSubject<[Room_Connections_Public_Server_V1_Connection], Never>([])
+    @Published var activeSfuSubs: [SfuSub] = []
     @Published public internal(set) var membersWithMedia: [MemberWithMedia] = []
     
     

@@ -30,12 +30,12 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
             zdkLatestModules.ConferenceProxy.data.streams.onAutoChange((value) => {
                 console.log("streams");
                 console.log(value);
-                window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "streams", data: (value ?? []).map((stream) => Array.from(stream[MESSAGE_TYPE].toBinary(stream)))});
+                window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "streams", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
             });
             zdkLatestModules.ConferenceProxy.data.connections.onAutoChange((value) => {
                 console.log("connections");
                 console.log(value);
-                window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "connections", data: (value ?? []).map((connection) => Array.from(connection[MESSAGE_TYPE].toBinary(connection)))});
+                window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "connections", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
             });
             zdkLatestModules.ConferenceProxy.data.conferenceSyncStatuses.onAutoChange((value) => {
                 console.log("conferenceSyncStatuses");
@@ -84,14 +84,14 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.streams)
+            self.data.handleUpdate(data, subject: self.data.streams, fromJSON: true)
             break
         case "connections":
             guard let data = dict["data"]! as? NSArray else {
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.connections)
+            self.data.handleUpdate(data, subject: self.data.connections, fromJSON: true)
             break
         case "isConferenceSyncing":
             guard let data = dict["data"]! as? Int else {

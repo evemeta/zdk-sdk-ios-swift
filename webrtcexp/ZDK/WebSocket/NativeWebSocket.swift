@@ -37,8 +37,6 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
     
         send(data){
             window.webkit.messageHandlers.nativeWebSocketImplMessageHandler.postMessage({name: "send", data: {instanceNumber: this.instanceNumber, data: Array.from(data)}});
-            console.log("NativeWebsocket::send");
-            console.log(data);
         }
     
         addEventListener(type, callback) {
@@ -61,10 +59,10 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
     init(webview: WKWebView) {
         self.webview = webview
         let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: false)
-        webview.configuration.userContentController.addUserScript(script)
+        //webview.configuration.userContentController.addUserScript(script)
         
         super.init()
-        webview.configuration.userContentController.add(self, name: "nativeWebSocketImplMessageHandler")
+        //webview.configuration.userContentController.add(self, name: "nativeWebSocketImplMessageHandler")
     }
     
     
@@ -145,10 +143,8 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
         
         let call = """
             try{
-                console.log("data");
                 const uint8array = new Uint8Array(data);
                 const blob = new Blob([uint8array.buffer], {type: 'application/octet-stream'});
-                console.log(blob);
                 window.wsInstancesMap.get(instanceNumber).onmessage(new MessageEvent("message", {
                     data: blob,
                 }));

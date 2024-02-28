@@ -32,7 +32,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
     
     let device: Device
     let room: Room
-    @Published var activeSfuSubs: [SfuSub] = []
+    
     var unusedTranscivers: [RTCRtpMediaType:[RTCRtpTransceiver]] = [
         .audio: [],
         .video: [],
@@ -78,7 +78,6 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         Task{
 //            try await self.connect()
             self.startSubscriptionManager()
-            self.startTrackManager()
 //            self.setupTrackListeners()
         }
         
@@ -156,6 +155,11 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         }
         
         return RenegotiateResult(failedAddSubscriptions: failedAddSubscriptions, succededAddRequests: streamsPacket.addRequests, succededRemoveRequests: streamsPacket.removalRequests)
+    }
+    
+    override func close() {
+        self.data.activeSfuSubs = []
+        super.close()
     }
     
 }

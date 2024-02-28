@@ -170,8 +170,11 @@ class CorePeerConnection: NSObject {
                         }
                         
                         try await self.peerConnection.setLocalDescription(sessionDescription)
+                        print("about to send")
                         try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
+                        print("sent")
                         promise(.success(()))
+                        print("success")
                     } catch {
                         promise(.failure(error))
                     }

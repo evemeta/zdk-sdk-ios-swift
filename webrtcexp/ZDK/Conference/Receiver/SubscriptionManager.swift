@@ -108,7 +108,7 @@ class SubscriptionManager {
                             return connections.first { connection in return connection.userID == stream.userID } != nil
                         }
                         let newSubs = streamsWithConnections.toSfuSubs()
-                        let activeSubs = receiverConnection.activeSfuSubs
+                        let activeSubs = receiverConnection.data.activeSfuSubs
                         let changes: AddedRemoved = createComparisonOfSfuSubs(newSubs: newSubs, activeSubs: activeSubs)
                         return (changes)
                     }
@@ -129,7 +129,7 @@ class SubscriptionManager {
                         let addedInSubs = result.succededAddRequests.toSfuSubs()
                         let removedInSubs = result.succededRemoveRequests.toSfuSubs()
                         receiverConnection.logger.debug("activeSfuSubs updated, acceptedChanges: \n\n[+]\(addedInSubs)\n\n[-]\(removedInSubs)")
-                        var updatedRemoved = receiverConnection.activeSfuSubs.filter { currentSfuSub in
+                        var updatedRemoved = receiverConnection.data.activeSfuSubs.filter { currentSfuSub in
                             return !removedInSubs.contains { removedSub in return removedSub == currentSfuSub }
                         }
                         addedInSubs.forEach { newSub in updatedRemoved.append(newSub) }
@@ -141,7 +141,7 @@ class SubscriptionManager {
                             resubPublisher.send(())
                         }
                         
-                        receiverConnection.activeSfuSubs = updatedRemoved
+                        receiverConnection.data.activeSfuSubs = updatedRemoved
                         return updatedRemoved
                     }
             }
