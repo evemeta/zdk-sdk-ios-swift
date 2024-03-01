@@ -21,13 +21,15 @@ let user: User = createUser(core: core, websocket: websocket)
 let room: Room = createRoom(core: core, websocket: websocket, user: user)
 let deviceM: Device = createDeviceClass()
 let conference: Conference = Conference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
+let chat: Chat = createChat(core: core, websocket: websocket)
 
 
 @main
 struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(websocket, deviceM, conference, user, room)
+//            ContentView(websocket, deviceM, conference, user, room, chat)
+            ChatView(websocket, user, chat)
         }
     }
 }

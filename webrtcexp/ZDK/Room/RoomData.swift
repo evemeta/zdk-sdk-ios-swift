@@ -25,6 +25,7 @@ public struct RoomSyncStatuses {
 
 public class RoomData: DataRepository {
     let wsData: WebSocketData
+    let userData: UserData
     
     public let members = CurrentValueSubject<[Room_Members_Public_Server_V1_Member], Never>([])
     public let blockedMembersIds = CurrentValueSubject<[String], Never>([])
@@ -34,7 +35,8 @@ public class RoomData: DataRepository {
     
     
     
-    init(wsData: WebSocketData) {
+    init(wsData: WebSocketData, userData: UserData) {
         self.wsData = wsData
+        self.userData = userData
     }
 }

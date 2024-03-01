@@ -44,7 +44,7 @@ class _Room: Room {
     init(core: Core, websocket: WebSocket, user: User) {
         self.websocket = (websocket as! _InternalWebSocket)
         self.user = (user as! _User)
-        self.data = RoomData(wsData: websocket.data)
+        self.data = RoomData(wsData: websocket.data, userData: user.data)
         self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
         [
             self.websocket.addPacketHandler(self.handleRoomJoinPacket),

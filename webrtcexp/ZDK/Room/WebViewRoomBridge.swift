@@ -58,6 +58,9 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     }
     
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        print("ROOM CONTROLLER")
+        print(message);
+        
         guard let dict = message.body as? [String : AnyObject] else {
             print("not a map")
             print(message.body)

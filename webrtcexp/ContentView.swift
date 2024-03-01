@@ -16,6 +16,7 @@ struct ContentView: View {
     private let conference: Conference
     private let user: User
     private let room: Room
+    private let chat: Chat
 //    private var wv: WebView
 
     @State private var roomId: String = "73490332-b66f-414c-a770-0b4caed897ab"
@@ -29,12 +30,13 @@ struct ContentView: View {
     @State var membersWithMedia: [MemberWithMedia] = []
     @State var blockedMembersIds: [String] = []
 
-    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
+    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room, _ chat: Chat) {
         self.websocket = websocket
         self.device = device
         self.conference = conference
         self.user = user
         self.room = room
+        self.chat = chat
         //        self.wv = WebView(websocket, url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!)
         //        self.wv.webview.load(URLRequest(url: URL(string: "https://demo.dev.zu.casa/?ios-zdk&room=\(roomId)")!))
         //        do{
@@ -167,7 +169,7 @@ struct ContentView: View {
                 .disableAutocorrection(true)
                 .border(.secondary)
                 .padding()
-            Button("join") {
+            Button("join room") {
                 Task<Void, Never> {
                     do {
                         try await self.room.actions.joinRoom(roomId: self.roomId)

@@ -8,6 +8,7 @@
 import Foundation
 import WebRTC
 import Combine
+import os
 
 enum DevicePermissionError: Error {
     case userDenied
@@ -47,6 +48,7 @@ public func createDevice() throws -> Device  {
 
 
 class _Device: Device {
+    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Device.self))
     let _data: DeviceData
     private let rtcAudioSession =  RTCAudioSession.sharedInstance()
     public internal(set) lazy var actions: CombinedDeviceActions = { _DeviceActions(parent: self) }()
