@@ -29,7 +29,39 @@ extension _Conference {
                 _Conference.logger.debug("DeadConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
         ConferenceConnectionManager
+            .startDeadConnectionListener(self, subject: self.data.senderConnectionState, connection: self.data.$sender.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), resetFunc: { self.data.sender = nil })
+            .sink { completion in
+                _Conference.logger.debug("DeadConnManager completion ->")
+                switch completion{
+                case .finished:
+                    _Conference.logger.debug("DeadConnManager finished")
+                    break
+                case .failure(let error):
+                    _Conference.logger.debug("DeadConnManager finished with failure \(error)")
+                    break
+                }
+            } receiveValue: { () in
+                
+                _Conference.logger.debug("DeadConnManager receiveValue!!!!!!!!!!")
+            }.store(in: &self.cancellableSet)
+        ConferenceConnectionManager
             .startReconnectListener(self, subject: self.data.receiverConnectionState, connection: self.data.$receiver.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), connectFunc: { (self.actions as! _ConferenceActions).connect(sender: false) })
+            .sink { completion in
+                _Conference.logger.debug("ReConnManager completion ->")
+                switch completion{
+                case .finished:
+                    _Conference.logger.debug("ReConnManager finished")
+                    break
+                case .failure(let error):
+                    _Conference.logger.debug("ReConnManager finished with failure \(error)")
+                    break
+                }
+            } receiveValue: { () in
+                
+                _Conference.logger.debug("ReConnManager receiveValue!!!!!!!!!!")
+            }.store(in: &self.cancellableSet)
+        ConferenceConnectionManager
+            .startReconnectListener(self, subject: self.data.senderConnectionState, connection: self.data.$sender.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), connectFunc: { (self.actions as! _ConferenceActions).connect(receiver: false) })
             .sink { completion in
                 _Conference.logger.debug("ReConnManager completion ->")
                 switch completion{
