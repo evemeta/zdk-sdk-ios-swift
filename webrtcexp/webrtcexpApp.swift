@@ -29,7 +29,7 @@ struct webrtcexpApp: App {
     var body: some Scene {
         WindowGroup {
 //            ContentView(websocket, deviceM, conference, user, room, chat)
-            ChatView(websocket, user, chat)
+            ChatListView(websocket, user, chat)
         }
     }
 }

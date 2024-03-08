@@ -44,7 +44,7 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     
                     const chatMessagesSub = zdkLatestModules.Chats.data.getChatMessages(chatId);
                     chatMessagesSub.onChange((value) => {
-                         handler.postMessage({ name: "chatMessages", data: (value ?? [])});
+                         handler.postMessage({ name: "chatMessages", data: {[chatId]: (value ?? [])}});
                     });
     
                     const chatMetadataSub = zdkLatestModules.Chats.data.getChatMetadata(chatId);
@@ -61,8 +61,22 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                             handler.postMessage({ name: "chatSyncStatuses", data: {[chatId]: value}});
                         }
                     });
+    
+                    const clientChatMemberMetadataSub = zdkLatestModules.Chats.data.getClientChatMemberMetadata(chatId);
+                    clientChatMemberMetadataSub.onChange((value) => {
+                            if(!!chatId && !!value) {
+                                handler.postMessage({ name: "clientChatMemberMetadata", data: {[chatId]: value}});
+                            }
+                        });
+    
+                    const clientChatMemberRestrictionsSub = zdkLatestModules.Chats.data.getClientChatMemberRestrictions(chatId);
+                    clientChatMemberRestrictionsSub.onChange((value) => {
+                                if(!!chatId && !!value) {
+                                    handler.postMessage({ name: "clientChatMemberRestrictions", data: {[chatId]: value}});
+                                }
+                            });
         
-                    return [chatStatusSub, chatMembersSub, chatMessagesSub, chatMetadataSub, chatSyncStatusesSub];
+                    return [chatStatusSub, chatMembersSub, chatMessagesSub, chatMetadataSub, chatSyncStatusesSub, clientChatMemberMetadataSub, clientChatMemberRestrictionsSub];
     
                     
                 }).flat();
@@ -103,9 +117,6 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            print(data);
-            print(self.compareArrays(array1: self.data.chatsIds.value, array2: data as? [String] ?? []))
-            
             let (added, removed) = self.compareArrays(array1: self.data.chatsIds.value, array2: data as? [String] ?? [])
                 if(!added.isEmpty) {
                     added.forEach {id in
@@ -133,8 +144,6 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             
             if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
                 self.data.chats.value[index].status = newStatus
-                print("chatStatusInside")
-                print(self.data.chats.value[index].status)
             } else {
                 print("no chat of id \(String(describing: data.keys.first)) in chats store")
             }
@@ -142,13 +151,13 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             self.data.chats.send(self.data.chats.value)
             break
         case "chatMembers":
-            guard let data = dict["data"]! as? [String : Int] else {
+           
+            guard let data = dict["data"]! as? [String : String] else {
                 return
             }
             
-            
             if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
-                self.data.chats.value[index].membersAmount = data.values.first!
+                self.data.chats.value[index].membersAmount = Int(data.values.first!)
             } else {
                 print("no chat of id \(String(describing: data.keys.first)) in chats store")
             }
@@ -187,21 +196,61 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             self.data.chats.send(self.data.chats.value)
             break
         case "chatMessages":
-            print("chatMessages")
-            print(dict["data"])
-           
-            guard let data = dict["data"]! as? [String: [String: AnyObject]] else {
+            guard let data = dict["data"]! as? [String: [[String: AnyObject]]] else {
                 return
             }
             
+            if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
+                let messages = data.values.first!.compactMap { dict -> ChatMessage? in
+                    guard let id = dict["id"] as? String,
+                          let content = dict["content"] as? String,
+                          let userId = dict["userId"] as? String,
+                          let chatId = dict["chatId"] as? String,
+                          let sendingStatusRawValue = dict["sendingStatus"] as? String,
+                          let sendingStatus = SendingStatus(rawValue: sendingStatusRawValue),
+                          let metadata = dict["metadata"]! as? [String: AnyObject]
+                           else {
+                        return nil
+                    }
+                    return ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus )
+                }
+                
+                self.data.chats.value[index].messages = messages
+            } else {
+                print("no chat of id \(String(describing: data.keys.first)) in chats store")
+            }
+
+            self.data.chats.send(self.data.chats.value)
+            break
+        case "clientChatMemberMetadata":
+            guard let data = dict["data"]! as? [String: [String: String]] else {
+                return
+            }
+            
+            if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
+                self.data.chats.value[index].clientChatMemberMetadata = data.values.first!
+            } else {
+                print("no chat of id \(String(describing: data.keys.first)) in chats store")
+            }
+
+            self.data.chats.send(self.data.chats.value)
+            break
+        case "clientChatMemberRestrictions":
+            guard let data = dict["data"]! as? [String: NSArray] else {
+                return
+            }
+            
+            print("clientChatMemberRestrictions")
+            print(data)
+            
             
 //            if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
-//                self.data.chats.value[index].metadata = data.values.first!
+//                self.data.chats.value[index].clientChatMemberRestrictions = data.values.first!
 //            } else {
 //                print("no chat of id \(String(describing: data.keys.first)) in chats store")
 //            }
-
-            self.data.chats.send(self.data.chats.value)
+//
+//            self.data.chats.send(self.data.chats.value)
             break
         default:
             print("unhandled data in chatHandler")

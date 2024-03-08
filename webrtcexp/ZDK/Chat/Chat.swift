@@ -16,6 +16,15 @@ public enum ChatError: Error {
     case failedToLeave(reason: String)
     case doesNotExist(reason: String)
     case invalidParameter(reason: String)
+    case loading(reason: String?)
+    case failedToSend(reason: String)
+    case failedToUpdate(reason: String)
+    case failedToDelete(reason: String)
+    case failedToBlock(reason: String)
+    case failedToUnblock(reason: String)
+    case failedToMute(reason: String)
+    case failedToUnmute(reason: String)
+    case failedToKick(reason: String)
 }
 
 public protocol Chat {
