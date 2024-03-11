@@ -17,8 +17,8 @@ func createDeviceClass() -> Device {
 }
 
 let core: Core = createCore(host: "dev.zu.casa")
-let websocket: WebSocket = createWebSocket(core: core)
-let user: User = createUser(core: core, websocket: websocket)
+let user: User = createUser(core: core)
+let websocket: WebSocket = createWebSocket(core: core, user: user)
 let room: Room = createRoom(core: core, websocket: websocket, user: user)
 let deviceM: Device = createDeviceClass()
 let conference: Conference = createConference(core: core, websocket: websocket, device: deviceM, user: user, room: room)

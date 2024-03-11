@@ -17,14 +17,13 @@ public protocol User {
     var actions: UserActions { get }
 }
 
-public func createUser(core: Core, websocket: WebSocket) -> User {
-    return _User(core: core, websocket: websocket)
+public func createUser(core: Core) -> User {
+    return _User(core: core)
 }
 
 class _User: Module<UserEvents>, User {
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
     
-    private let websocket: _InternalWebSocket
     let _data: UserData
     public internal(set) lazy var actions: UserActions = { _UserActions(parent: self) }()
     var webviewBridge: WebViewUserBridgeHandler
@@ -35,8 +34,7 @@ class _User: Module<UserEvents>, User {
         }
     }
     
-    init(core: Core, websocket: WebSocket) {
-        self.websocket = (websocket as! _InternalWebSocket)
+    init(core: Core) {
         self._data = UserData(coreData: core.data)
         self.webviewBridge = WebViewUserBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
     }

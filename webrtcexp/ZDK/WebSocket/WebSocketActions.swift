@@ -26,7 +26,7 @@ class _WebSocketActions: WebSocketActions {
         
         let sendCall = """
                 try {
-                  await zdkLatestModules.WebSocket.actions.open();
+                  await window.wsModuleInstance.actions.open();
                 }
                 catch(err) {
                   console.log("ws err");
@@ -45,4 +45,21 @@ class _WebSocketActions: WebSocketActions {
         }
     }
     
+    func close() async throws {
+        if self.parent._data.status.value == .idle {
+            throw WebSockerError.noConnection
+        }
+        
+        let sendCall = """
+                try {
+                  await window.wsModuleInstance.actions.close();
+                }
+                catch(err) {
+                  console.log("ws err");
+                  console.log(err);
+                }
+        """
+        
+        await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+    }
 }

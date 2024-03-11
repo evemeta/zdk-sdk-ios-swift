@@ -21,7 +21,7 @@ struct ContentView: View {
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
-    @State private var roomId: String = "bb194e44-4ba8-4600-99ae-f890b61c3626"
+    @State private var roomId: String = "024b2cb2-0039-47e1-9f90-d0c026619d71"
     @State var clientId: String?
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle

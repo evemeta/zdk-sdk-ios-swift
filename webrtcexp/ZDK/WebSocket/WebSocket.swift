@@ -22,7 +22,7 @@ public enum WebSockerError: Error {
     case ackError(error: String)
 }
 
-func createWebSocket(core: Core) -> WebSocket {
+func createWebSocket(core: Core, user: User) -> WebSocket {
     return WKWebViewWebSocket(core: core)
 }
 

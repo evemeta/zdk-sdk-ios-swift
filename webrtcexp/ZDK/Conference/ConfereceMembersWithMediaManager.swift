@@ -28,6 +28,16 @@ extension _Conference {
             self.data.membersWithMedia = membersWithMedia
             _Conference.logger.debug("TrackManager receiveValue!!!!!!!!!!")
         }.store(in: &self.cancellableSet)
+        
+        self.data.streams.sink { completion in
+
+        } receiveValue: { streams in
+            streams.forEach { stream
+            in
+                print("stream: \(stream.userID) \(stream.status)")
+            }
+            print("===========")
+        }.store(in: &self.cancellableSet)
     }
 }
 
@@ -42,6 +52,7 @@ class MembersWithMediaManager {
             .receive(on: conference.serialQueue)
             .debounce(for: .milliseconds(100), scheduler: conference.serialQueue)
             .map({ streams, connections, _, _ in
+                print("MembersWithMediaManager refresh")
                 let clientId = conference.data.userData.clientId
                 let clientVideoTrack = conference.device.data.localVideoTrack
                 let clientAudioTrack = conference.device.data.localAudioTrack
@@ -50,11 +61,18 @@ class MembersWithMediaManager {
                 let clientAudio = conference.data.getClientStream(.audio)
                 let clientVideo = conference.data.getClientStream(.video)
                 
+                streams.forEach { stream
+                in
+                    print("?? MembersWithMediaManager stream: \(stream.userID) \(stream.status)")
+                }
+                print("-----------------------")
+                
                 let getStatus: (String, Room_Streams_Public_Server_V1_Kind) -> (MediaStatus, RTCMediaStreamTrack?) = { userId, kind in
                     let stream = clientId == userId ? (kind == .audio ? clientAudio : clientVideo) : streams.first(where: {$0.userID == userId && $0.kind == kind})
                     let track = conference.data.getTrackFor(mediaType: kind == .audio ? .audio : .video, userId: userId)
                     let clientTrack = kind == .audio ? clientAudioTrack : clientVideoTrack
                     
+                    print("-- MembersWithMediaManager stream: \(stream?.userID) \(stream?.status)")
                     if stream == nil {
                         return (.Unavailable, nil)
                     } else if stream!.status == .disabled {

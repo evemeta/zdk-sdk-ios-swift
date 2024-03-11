@@ -59,10 +59,10 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
     init(webview: WKWebView) {
         self.webview = webview
         let script = WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: false)
-        //webview.configuration.userContentController.addUserScript(script)
+        webview.configuration.userContentController.addUserScript(script)
         
         super.init()
-        //webview.configuration.userContentController.add(self, name: "nativeWebSocketImplMessageHandler")
+        webview.configuration.userContentController.add(self, name: "nativeWebSocketImplMessageHandler")
     }
     
     

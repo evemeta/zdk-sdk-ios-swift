@@ -21,6 +21,9 @@ internal class WebSocketPacketHandler: PacketHandler {
             Room_Connections_Public_Server_V1_CreateConnectionPacket.self,
             Sfu_Public_Server_V1_ConnectPacket.self,
             Sfu_Public_Server_V1_IceCandidatePacket.self,
+            Room_Streams_Public_Server_V1_CreateStreamPacket.self,
+            Room_Streams_Public_Server_V1_UpdateStreamPacket.self,
+            Room_Streams_Public_Server_V1_DeleteStreamPacket.self
         ]
         
         return types.enumerated().reduce(into: [String: SwiftProtobuf.Message.Type]()) { $0[$1.element.protoMessageName] = $1.element }

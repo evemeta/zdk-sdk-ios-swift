@@ -43,6 +43,8 @@ public class ConferenceData: DataRepository {
     @Published var activeSfuSubs: [SfuSub] = []
     @Published public internal(set) var membersWithMedia: [MemberWithMedia] = []
     
+    let streamPackets = PassthroughSubject<Any, Never>()
+    
     
     init(userData: UserData, roomData: RoomData) {
         self.userData = userData

@@ -15,6 +15,9 @@ extension _Conference {
             self.websocket.addPacketHandler(self.handleSfuConnectPacket),
             self.websocket.addPacketHandler(self.handleRoomJoinPacket),
             self.websocket.addPacketHandler(self.handleRoomLeavePacket),
+            self.websocket.addPacketHandler(self.handleRoomStreamCreatePacket),
+            self.websocket.addPacketHandler(self.handleRoomStreamUpdatePacket),
+            self.websocket.addPacketHandler(self.handleRoomStreamDeletePacket),
         ].forEach { $0.store(in: &cancellableSet) }
     }
     
@@ -44,5 +47,17 @@ extension _Conference {
         }
 
         
+    }
+    
+    private func handleRoomStreamCreatePacket(_ packet: Room_Streams_Public_Server_V1_CreateStreamPacket){
+        self.data.streamPackets.send(packet)
+    }
+    
+    private func handleRoomStreamUpdatePacket(_ packet: Room_Streams_Public_Server_V1_UpdateStreamPacket){
+        self.data.streamPackets.send(packet)
+    }
+    
+    private func handleRoomStreamDeletePacket(_ packet: Room_Streams_Public_Server_V1_DeleteStreamPacket){
+        self.data.streamPackets.send(packet)
     }
 }

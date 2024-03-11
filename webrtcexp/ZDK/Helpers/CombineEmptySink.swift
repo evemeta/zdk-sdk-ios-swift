@@ -13,3 +13,19 @@ public extension Publisher where Self.Failure == Never {
         sink(receiveValue: { _ in })
     }
 }
+
+extension Publisher {
+    func tap(using action: @escaping (Output) throws -> Void) -> Publishers.TryMap<Self, Output> {
+        tryMap { output in
+            try action(output)
+            return output
+        }
+    }
+    
+    func tap(using action: @escaping () throws -> Void) -> Publishers.TryMap<Self, Output> {
+        tryMap { output in
+            try action()
+            return output
+        }
+    }
+}

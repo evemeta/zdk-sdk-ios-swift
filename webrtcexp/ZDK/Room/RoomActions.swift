@@ -41,7 +41,7 @@ class _RoomActions: RoomActions {
         
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.joinRoom(roomId, force);
+                const result = await window.roomModuleInstance.actions.joinRoom(roomId, force);
                 console.log("room join ok");
                 return {"result": "ok", "error": null};
             }catch(err){
@@ -69,7 +69,7 @@ class _RoomActions: RoomActions {
         
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.leaveRoom();
+                const result = await window.roomModuleInstance.actions.leaveRoom();
                 return {"result": "ok", "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
@@ -109,7 +109,7 @@ class _RoomActions: RoomActions {
         
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.sendCustomRoomPacket(name, data);
+                const result = await window.roomModuleInstance.actions.sendCustomRoomPacket(name, data);
                 return {"result": "ok", "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
@@ -142,7 +142,7 @@ class _RoomActions: RoomActions {
         
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.kickMember(userId, reason);
+                const result = await window.roomModuleInstance.actions.kickMember(userId, reason);
                 return {"result": "ok", "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
@@ -177,7 +177,7 @@ class _RoomActions: RoomActions {
                 
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.blockMember(userId, duration, reason);
+                const result = await window.roomModuleInstance.actions.blockMember(userId, duration, reason);
                 return {"result": "ok", "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
@@ -213,7 +213,7 @@ class _RoomActions: RoomActions {
                 
         let call = """
             try {
-                const result = await zdkLatestModules.Room.actions.unblockMember(userId);
+                const result = await window.roomModuleInstance.actions.unblockMember(userId);
                 return {"result": "ok", "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
