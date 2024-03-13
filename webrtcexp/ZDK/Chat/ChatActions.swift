@@ -33,8 +33,7 @@ public class _ChatActions: ChatActions {
             throw WebSockerError.noConnection
         }
         
-        // temporary solution, to fix later
-        if self.parent.data.chatsIds.value.contains(chatId) {
+        if self.parent.data.chats.value.contains(where: {$0.id == chatId}) {
             throw ChatError.alreadyInThisChat
         }
         
