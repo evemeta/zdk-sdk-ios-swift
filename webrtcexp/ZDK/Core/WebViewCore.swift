@@ -40,7 +40,7 @@ class WebViewCore: Core {
         let webConfiguration = WKWebViewConfiguration()
         webConfiguration.allowsInlineMediaPlayback = true
         webConfiguration.mediaTypesRequiringUserActionForPlayback = []
-        self._data = CoreData()
+        self._data = CoreData(host: host)
         self._serviceConfiguration = ServiceConfiguration(hostAddress: host, coreData: self._data, group: PlatformSupport.makeEventLoopGroup(loopCount: 1))
         self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
         self.webview.isInspectable = true
@@ -50,7 +50,9 @@ class WebViewCore: Core {
         }
         
         let result = clock.measure {
-            self.webview.load(URLRequest(url: URL(string: "https://demo.\(host)/?ios-zdk")!))
+            let indexURL = Bundle.main.url(forResource: "web-zdk/index", withExtension: ".html")
+            self.webview.load(URLRequest(url: indexURL!))
+//            self.webview.load(URLRequest(url: URL(string: "https://demo.\(host)/?ios-zdk")!))
         }
         print("core load page took: \(result)")
     }

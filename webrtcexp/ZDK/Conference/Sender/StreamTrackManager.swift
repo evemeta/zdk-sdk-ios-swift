@@ -12,6 +12,12 @@ import CombineExt
 
 extension SenderPeerConnection {
     func setupTrackListeners(){
+        self.data.$maxCameraSenderBitrate
+            .sink { value in
+                print("max bitrate set to: \(value)")
+                self.cameraTransceiver.sender.parameters.encodings[0].maxBitrateBps = value as NSNumber
+            }
+            .store(in: &self.cancellableSet)
         self.device.data.$localVideoTrack
             .sink { track in
                 print("cameraTransceiver will new be set to: \(String(describing: track))")

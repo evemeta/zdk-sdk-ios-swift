@@ -26,6 +26,14 @@ class StreamsService: Service<Room_Streams_Public_Server_V1_ServiceAsyncClient> 
       )
     }
     
+    public func select(
+      _ request: Room_Streams_Public_Server_V1_SelectRequest) async throws -> Room_Streams_Public_Server_V1_SelectResponse {
+      return try await self.performAsyncUnaryCall(
+        path: Room_Streams_Public_Server_V1_ServiceClientMetadata.Methods.select.path,
+        request: request
+      )
+    }
+    
     public func update(
       _ request: Room_Streams_Public_Server_V1_UpdateRequest
     ) async throws -> Room_Streams_Public_Server_V1_UpdateResponse {

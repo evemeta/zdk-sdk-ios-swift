@@ -10,13 +10,13 @@ import WebRTC
 import Combine
 import os
 
-enum DevicePermissionError: Error {
+public enum DevicePermissionError: Error {
     case userDenied
     case previouslyDenied
     case deviceUnavailable
 }
 
-struct Camera {
+public struct Camera {
     let deviceId: String
     let name: String
     internal let device: AVCaptureDevice
@@ -47,7 +47,7 @@ public func createDevice() throws -> Device  {
 }
 
 
-class _Device: Device {
+class _Device: Module<DeviceEvents>, Device {
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Device.self))
     let _data: DeviceData
     private let rtcAudioSession =  RTCAudioSession.sharedInstance()

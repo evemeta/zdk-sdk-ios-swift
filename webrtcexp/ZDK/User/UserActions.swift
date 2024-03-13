@@ -8,7 +8,12 @@
 import Foundation
 import zdkpb
 
-public class UserActions {
+public protocol UserActions {
+    func open(token: String) async throws -> User_Users_Public_Server_V1_User
+    func close() async throws
+}
+
+public class _UserActions: UserActions {
     let parent: _User
     
     init(parent: _User) {
@@ -19,7 +24,7 @@ public class UserActions {
         let call = """
             try {
                 const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
-                const result = await zdkLatestModules.User.actions.open(token);
+                const result = await window.userModuleInstance.actions.open(token);
                 return {"result": Array.from(result[MESSAGE_TYPE].toBinary(result)), "error": null};
             }catch(err){
                 return {"result": null, "error": err.toString()};
@@ -38,7 +43,7 @@ public class UserActions {
     public func close() async throws {
         let call = """
         try {
-            zdkLatestModules.User.actions.close();
+            window.userModuleInstance.actions.close();
         } catch(err) {
             return {"result": null, "error": err.toString()};
         }

@@ -10,11 +10,11 @@ import WebRTC
 import Combine
 
 public class DeviceData {
-    @Published var localAudioTrack: RTCAudioTrack? = nil
+    @Published public internal(set) var localAudioTrack: RTCAudioTrack? = nil
     @Published var localAudioMuted: Bool = false
-    @Published var localVideoTrack: RTCVideoTrack? = nil
+    @Published public internal(set) var localVideoTrack: RTCVideoTrack? = nil
     @Published var localVideoMuted: Bool = false
-    @Published var availableCameras: [Camera] = []
+    @Published public internal(set) var availableCameras: [Camera] = []
     @Published var selectedCamera: AVCaptureDevice? = nil
     @Published var deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
         .video: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined),

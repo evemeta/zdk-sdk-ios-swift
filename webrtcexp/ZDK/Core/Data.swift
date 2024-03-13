@@ -13,10 +13,10 @@ import SwiftProtobuf
 
 public class DataRepository {
     
-    internal func handleUpdate<T : SwiftProtobuf.Message>(_ arr: NSArray, subject: CurrentValueSubject<[T], Never>) where T: Equatable {
+    internal func handleUpdate<T : SwiftProtobuf.Message>(_ arr: NSArray, subject: CurrentValueSubject<[T], Never>, fromJSON: Bool = false) where T: Equatable {
         do {
             let values = try (arr as! Array<Array<UInt8>>).map {data in
-                return try T.init(serializedData: Data(data))
+                return try !fromJSON ? T.init(serializedData: Data(data)) : T.init(jsonUTF8Data: Data(data))
             }
             
             if subject.value != values {

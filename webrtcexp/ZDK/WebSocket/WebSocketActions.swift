@@ -20,17 +20,13 @@ class _WebSocketActions: WebSocketActions {
     }
     
     func open() async throws {
-        guard let wvmh = self.parent.wvmh else {
-            throw WebSockerError.notInitialized
-        }
-        
         if self.parent._data.status.value == .connected {
             throw WebSockerError.alreadyOpened
         }
         
         let sendCall = """
                 try {
-                  await zdkLatestModules.WebSocket.actions.open();
+                  await window.wsModuleInstance.actions.open();
                 }
                 catch(err) {
                   console.log("ws err");
@@ -38,7 +34,7 @@ class _WebSocketActions: WebSocketActions {
                 }
         """
         
-        await wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+        await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
         
         let status = try await self.parent._data._status.filter({ s in
             return s == .connected || s == .interrupted
@@ -49,4 +45,21 @@ class _WebSocketActions: WebSocketActions {
         }
     }
     
+    func close() async throws {
+        if self.parent._data.status.value == .idle {
+            throw WebSockerError.noConnection
+        }
+        
+        let sendCall = """
+                try {
+                  await window.wsModuleInstance.actions.close();
+                }
+                catch(err) {
+                  console.log("ws err");
+                  console.log(err);
+                }
+        """
+        
+        await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+    }
 }

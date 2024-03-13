@@ -25,54 +25,36 @@ public enum RoomError: Error {
 public protocol Room {
     var data: RoomData { get }
     var actions: RoomActions { get }
+    func addEventListener(_ delegate: RoomEvents)
 }
 
 public func createRoom(core: Core, websocket: WebSocket, user: User) -> Room {
     return _Room(core: core, websocket: websocket, user: user)
 }
 
-class _Room: Room {
-    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Room.self))
+class _Room: Module<RoomEvents>, Room {
+    
+    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Room.self))
     
     let websocket: _InternalWebSocket
     let user: _User
     public internal(set) lazy var actions: RoomActions = { _RoomActions(parent: self) }()
     let data: RoomData
     var webviewBridge: WebViewRoomBridgeHandler
-    private var cancellableSet: Set<AnyCancellable> = []
     
     init(core: Core, websocket: WebSocket, user: User) {
         self.websocket = (websocket as! _InternalWebSocket)
         self.user = (user as! _User)
         self.data = RoomData(wsData: websocket.data, userData: user.data)
         self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
-        [
-            self.websocket.addPacketHandler(self.handleRoomJoinPacket),
-            self.websocket.addPacketHandler(self.handleRoomLeavePacket),
-        ].forEach { $0.store(in: &cancellableSet) }
+        super.init()
+        self.setupHandlers()
     }
     
     deinit {
         _Room.logger.debug("deinit")
-        for cancel in cancellableSet {
-            cancel.cancel()
-        }
     }
     
-    private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
-        if self.data.roomId == packet.member.roomID {
-            return
-        }
-        
-        self.data.roomId = packet.member.roomID
-    }
     
-    private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
-        if self.data.roomId != nil {
-            return
-        }
-        
-        self.data.roomId = nil
-    }
     
 }

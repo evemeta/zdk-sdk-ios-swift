@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 
 func createDeviceClass() -> Device {
     do {
@@ -16,20 +17,21 @@ func createDeviceClass() -> Device {
 }
 
 let core: Core = createCore(host: "dev.zu.casa")
-let websocket: WebSocket = createWebSocket(core: core)
-let user: User = createUser(core: core, websocket: websocket)
+let user: User = createUser(core: core)
+let websocket: WebSocket = createWebSocket(core: core, user: user)
 let room: Room = createRoom(core: core, websocket: websocket, user: user)
 let deviceM: Device = createDeviceClass()
-let conference: Conference = Conference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
+let conference: Conference = createConference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
 let chat: Chat = createChat(core: core, websocket: websocket)
 
 
 @main
 struct webrtcexpApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
-//            ContentView(websocket, deviceM, conference, user, room, chat)
-            ChatListView()
+            ContentView(websocket, deviceM, conference, user, room)
         }
     }
 }

@@ -59,13 +59,14 @@ class CorePeerConnection: NSObject {
     let roomId: String
     
     
-    @Published private var hasRemoteOffer = false
-    private let iceCandidates = PassthroughSubject<RTCIceCandidate, Never>()
+    @Published var hasRemoteOffer = false
+    let remoteIceCandidates = PassthroughSubject<RTCIceCandidate, Never>()
+    let localIceCandidates = PassthroughSubject<Sfu_Public_Client_V1_AddIceCandidatePacket, Never>()
     var sfuPacketTypeActionNameMap: [Int32:String] = [:]
     var sfuPacketTypeNameActionMap: [String:Int32] = [:]
-    @Published private var remoteCandidateStat: RTCStatistics?
-    @Published private var localCandidateStat: RTCStatistics?
-    private var statsTimer: Timer?
+    @Published var remoteCandidateStat: RTCStatistics?
+    @Published var localCandidateStat: RTCStatistics?
+    var statsTimer: Timer?
     
     internal var sfuType: Sfu_Public_Server_V1_SfuType {
         get {
@@ -104,36 +105,14 @@ class CorePeerConnection: NSObject {
         self.serverDataChannel.delegate = self
         self.pingDataChannel.delegate = self
         
-        Publishers.CombineLatest(
-            $hasRemoteOffer.filter({ hasRemoteOffer in hasRemoteOffer == true }),
-            iceCandidates.buffer(size: .max, prefetch: .byRequest, whenFull: .dropOldest)
-        )
-        .map({$1})
-        .removeDuplicates()
-        .sink { candidate in
-            self.serialQueue.async {
-                Task {
-                    do {
-                        try await self.peerConnection.add(candidate)
-                    }catch{
-                        fatalError("failed to add icecandidate to peerconnection: \(error)")
-                    }
-                }
-            }
-        }
-        .store(in: &self.cancellableSet)
-        
-        [
-            self.packetHandler.addPacketHandler(self.handlePingPacket),
-        ].forEach { $0.store(in: &cancellableSet) }
+        self.setupIceCandidateListeners()
+        self.setupHandlers()
         self.statsTimer = initStatsTimer()
+        self.connectionState.value = .new
     }
     
     deinit {
         self.logger.debug("deinit")
-        for cancel in cancellableSet {
-            cancel.cancel()
-        }
     }
     
     private func initStatsTimer() -> Timer {
@@ -175,24 +154,33 @@ class CorePeerConnection: NSObject {
     }
     
     internal func connect(iceRestart: Bool = false) async throws {
-        let sessionDescription = await self.createOffer()
-        let packet = try Sfu_Public_Client_V1_ConnectPacket.with {
-            $0.offer = try Sfu_Public_Client_V1_Offer.with {
-                $0.sfuType = self.sfuType
-                $0.clientType = .iOs
-                $0.protocolVersion = .protocolVersion111
-                $0.options = createSfuOptions(iceRestart: iceRestart)
-                $0.sdp = try sessionDescription.serializeToJson().zip()!
+        try await Future<Void, Error>{promise in
+            self.serialQueue.async {
+                Task{
+                    do {
+                        let sessionDescription = await self.createOffer()
+                        let packet = try Sfu_Public_Client_V1_ConnectPacket.with {
+                            $0.offer = try Sfu_Public_Client_V1_Offer.with {
+                                $0.sfuType = self.sfuType
+                                $0.clientType = .iOs
+                                $0.protocolVersion = .protocolVersion111
+                                $0.options = createSfuOptions(iceRestart: iceRestart)
+                                $0.sdp = try sessionDescription.serializeToJson().zip()!
+                            }
+                        }
+                        
+                        try await self.peerConnection.setLocalDescription(sessionDescription)
+                        print("about to send")
+                        try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
+                        print("sent")
+                        promise(.success(()))
+                        print("success")
+                    } catch {
+                        promise(.failure(error))
+                    }
+                }
             }
-        }
-        
-        try await self.peerConnection.setLocalDescription(sessionDescription)
-        self.serialQueue.async {
-            Task{
-                try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
-            }
-        }
-        
+        }.value
     }
     
     internal func onRemoteIceCandidate(icecandidate: Sfu_Public_Server_V1_IceCandidate){
@@ -200,7 +188,7 @@ class CorePeerConnection: NSObject {
             Task{
                 do {
                     let candidate = try JSONDecoder().decode(IceCandidate.self, from: icecandidate.candidate)
-                    self.iceCandidates.send(candidate.rtcIceCandidate)
+                    self.remoteIceCandidates.send(candidate.rtcIceCandidate)
                 }catch{
                     fatalError("failed to handle ice candidate: \(error)")
                 }
@@ -253,12 +241,18 @@ class CorePeerConnection: NSObject {
     }
     
     func close(){
+        try? self.sendPacket(Sfu_Public_Client_V1_DisconnectPacket())
         self.statsTimer?.invalidate()
         self.peerConnection.close()
+        
+        for cancel in cancellableSet {
+            cancel.cancel()
+        }
+        cancellableSet.removeAll()
     }
     
     func log(_ msg: String){
-        print("[\(self.sfuType)]: \(msg)")
+        self.logger.debug("[\(self.sfuType.rawValue)]: \(msg)")
     }
     
 }

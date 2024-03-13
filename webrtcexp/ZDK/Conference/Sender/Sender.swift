@@ -12,9 +12,6 @@ import DataCompression
 import Combine
 import os
 
-private let defaultVideoCodecs = [Codec.VP9, Codec.VP8, Codec.AV1]
-private let defaultAudioCodecs = [Codec.OPUS]
-
 internal class SenderPeerConnection: CorePeerConnection {
     override internal var logger: Logger {
         get {
@@ -28,8 +25,7 @@ internal class SenderPeerConnection: CorePeerConnection {
     internal let microphoneTransceiver: RTCRtpTransceiver
     internal let streamsService: StreamsService
     
-    private let videoCodecs: [Codec]
-    private let audioCodecs: [Codec]
+    
     
     override internal var sfuType: Sfu_Public_Server_V1_SfuType {
         get {
@@ -49,10 +45,8 @@ internal class SenderPeerConnection: CorePeerConnection {
         }
     }
     
-    init(websocket: _InternalWebSocket, device: Device, iceServers: [String] = defaultIceServers, videoCodecs: [Codec] = defaultVideoCodecs, audioCodecs: [Codec] = defaultAudioCodecs, streamsService: StreamsService, data: ConferenceData){
+    init(websocket: _InternalWebSocket, device: Device, iceServers: [String] = defaultIceServers, streamsService: StreamsService, data: ConferenceData){
         self.device = device
-        self.videoCodecs = videoCodecs
-        self.audioCodecs = audioCodecs
         self.streamsService = streamsService
         
         let peerConnection = createDefaultPeerConnection(device: device, iceServers: iceServers)
@@ -61,6 +55,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         self.cameraTransceiver = peerConnection.addTransceiver(of: .video, init: transceiverInit)!
         self.microphoneTransceiver = peerConnection.addTransceiver(of: .audio, init: transceiverInit)!
         
+        self.cameraTransceiver.sender.parameters.encodings[0].maxBitrateBps = (data.maxCameraSenderBitrate) as NSNumber
         super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomData.roomId!, data: data)
         [
             self.packetHandler.addPacketHandler(self.handleNoDataPacket),
@@ -68,7 +63,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         ].forEach { $0.store(in: &cancellableSet) }
         
         Task{
-            try await self.connect()
+//            try await self.connect()
             self.setupTrackListeners()
         }
         
@@ -81,9 +76,9 @@ internal class SenderPeerConnection: CorePeerConnection {
         sdp.addExt(type: "video", uri: "https://aomediacodec.github.io/av1-rtp-spec/#dependency-descriptor-rtp-header-extension")
         for t in sdp.transceivers {
             if t.type == "video" {
-                t.setCodecs(self.videoCodecs)
+                t.setCodecs(self.data.videoCodecs)
             }else if t.type == "audio" {
-                t.setCodecs(self.audioCodecs)
+                t.setCodecs(self.data.audioCodecs)
             }
         }
         

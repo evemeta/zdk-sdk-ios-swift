@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum Codec: String {
+public enum Codec: String {
     case VP8 = "VP8"
     case VP9 = "VP9"
     case AV1 = "AV1"

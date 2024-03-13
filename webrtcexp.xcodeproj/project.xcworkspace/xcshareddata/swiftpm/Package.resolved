@@ -131,8 +131,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stasel/WebRTC.git",
       "state" : {
-        "revision" : "3edaa8f0ddae889ad8ea236023de88672f6a16ec",
-        "version" : "120.0.0"
+        "revision" : "821fd35ea2297dfafa89c400de6199ce13f736df",
+        "version" : "122.0.0"
       }
     }
   ],

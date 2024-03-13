@@ -10,5 +10,10 @@ import Combine
 
 
 public class CoreData: DataRepository {
+    let host: String
     @Published var token: String? = nil
+    
+    init(host: String) {
+        self.host = host
+    }
 }

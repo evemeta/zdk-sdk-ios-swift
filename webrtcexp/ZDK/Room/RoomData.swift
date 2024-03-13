@@ -23,6 +23,12 @@ public struct RoomSyncStatuses {
     let restrictions: SyncStatus
 }
 
+public struct CustomRoomPacket {
+    let userId: String
+    let name: String
+    let data: Dictionary<String, String>
+}
+
 public class RoomData: DataRepository {
     let wsData: WebSocketData
     let userData: UserData

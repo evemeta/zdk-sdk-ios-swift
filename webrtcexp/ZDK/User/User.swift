@@ -17,17 +17,15 @@ public protocol User {
     var actions: UserActions { get }
 }
 
-public func createUser(core: Core, websocket: WebSocket) -> User {
-    return _User(core: core, websocket: websocket)
+public func createUser(core: Core) -> User {
+    return _User(core: core)
 }
 
-class _User: User {
+class _User: Module<UserEvents>, User {
     private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
     
-    private let websocket: _InternalWebSocket
-    private var cancellableSet: Set<AnyCancellable> = []
     let _data: UserData
-    public internal(set) lazy var actions: UserActions = { UserActions(parent: self) }()
+    public internal(set) lazy var actions: UserActions = { _UserActions(parent: self) }()
     var webviewBridge: WebViewUserBridgeHandler
     
     var data: UserData {
@@ -36,8 +34,7 @@ class _User: User {
         }
     }
     
-    init(core: Core, websocket: WebSocket) {
-        self.websocket = (websocket as! _InternalWebSocket)
+    init(core: Core) {
         self._data = UserData(coreData: core.data)
         self.webviewBridge = WebViewUserBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
     }

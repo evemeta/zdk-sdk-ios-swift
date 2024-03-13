@@ -12,38 +12,35 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
     private let data: RoomData
     private let js = """
-    const initIntervalRoom = setInterval(() => {
-        if(zdkLatestModules && zdkLatestModules.Room){
-            clearInterval(initIntervalRoom);
-            const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
-            const roomHandler = window.webkit.messageHandlers.roomHandler;
+    BigInt.prototype["toJSON"] = function () {
+      return this.toString();
+    };
+    window.roomModuleInstance = room.createRoom({
+      userModule: window.userModuleInstance,
+      webSocketModule: window.wsModuleInstance,
+    });
     
-            roomHandler.postMessage({name: "members", data: (zdkLatestModules.Room.data.members.val() ?? []).map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
-            
-            zdkLatestModules.Room.data.members.onChange((value) => {
-                console.log("members");
-                console.log(value);
-                window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: value.map((value) => Array.from(value[MESSAGE_TYPE].toBinary(value)))});
-            });
+    const roomHandler = window.webkit.messageHandlers.roomHandler;
     
-            roomHandler.postMessage({name: "blockedMembersIds", data: (zdkLatestModules.Room.data.blockedMembersIds.val() ?? []).map((value) => value)});
-            
-            zdkLatestModules.Room.data.blockedMembersIds.onChange((value) => {
-                console.log("restrictions");
-                console.log(value);
-                window.webkit.messageHandlers.roomHandler.postMessage({name: "blockedMembersIds", data: value.map((value) => value)});
-            });
+    //roomHandler.postMessage({name: "members", data: (zdkLatestModules.Room.data.members.val() ?? []).map((value) => Array.from(JSON.toString(value)).map(letter => letter.charCodeAt(0)))});
     
-            zdkLatestModules.Room.data.status.onAutoChange((value) => {
-                window.webkit.messageHandlers.roomHandler.postMessage({name: "status", data: value});
-            });
+    window.roomModuleInstance.data.members.onAutoChange((value) => {
+        console.log("members");
+        console.log(value);
+        window.webkit.messageHandlers.roomHandler.postMessage({name: "members", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
+    });
     
+    roomHandler.postMessage({name: "blockedMembersIds", data: (zdkLatestModules.Room.data.blockedMembersIds.val() ?? []).map((value) => value)});
     
-            console.log("injection complete room");
-        }else{
-            console.log("waiting... room");
-        }
-    }, 100);
+    window.roomModuleInstance.data.blockedMembersIds.onChange((value) => {
+        console.log("restrictions");
+        console.log(value);
+        window.webkit.messageHandlers.roomHandler.postMessage({name: "blockedMembersIds", data: value.map((value) => value)});
+    });
+    
+    window.roomModuleInstance.data.status.onAutoChange((value) => {
+        window.webkit.messageHandlers.roomHandler.postMessage({name: "status", data: value});
+    });
     """
     
     init(webview: WKWebView, data: RoomData) {
@@ -77,7 +74,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.members)
+            self.data.handleUpdate(data, subject: self.data.members, fromJSON: true)
             break
         case "blockedMembersIds":
             print("BLOCKED MEMBERS");

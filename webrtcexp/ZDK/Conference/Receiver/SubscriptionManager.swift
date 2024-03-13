@@ -8,7 +8,7 @@
 import Foundation
 import zdkpb
 import Combine
-//import CombineExt
+import CombineExt
 
 enum SfuSubKind {
     case audio
@@ -80,10 +80,10 @@ class SubscriptionManager {
         return AddedRemoved(added: added, removed: removed)
     }
     
-    //TODO: handle case when sub fails to return transicivers to unused
     static func start(receiverConnection: ReceiverPeerConnection) -> AnyPublisher<[SfuSub], Error> {
         let userId = receiverConnection.data.userData.clientId
-        let otherMemberStreams = receiverConnection.data.streams.map { streams in
+        let resubPublisher = CurrentValueSubject<Void, Never>(())
+        let otherMemberStreams = Publishers.CombineLatest(receiverConnection.data.streams, resubPublisher).map { (streams, _) in
             return streams.filter { stream in
                 return stream.userID != userId
             }
@@ -95,12 +95,12 @@ class SubscriptionManager {
             }
         }
         
-        return Publishers.CombineLatest3(otherMemberStreams, otherMemberTransmitConnections, receiverConnection.$communicationReady)
+        return Publishers.CombineLatest4(otherMemberStreams, otherMemberTransmitConnections, receiverConnection.$communicationReady, receiverConnection.data.roomData.$status)
             .receive(on: receiverConnection.serialQueue)
-            .filter { (_, _, communicationReady) in return communicationReady }
+            .filter { (_, _, communicationReady, roomStatus) in return communicationReady && roomStatus == .ready }
             .debounce(for: .milliseconds(50), scheduler: receiverConnection.serialQueue)
             .buffer(size: 1, prefetch: .byRequest, whenFull: .dropOldest)
-            .flatMap(maxPublishers: .max(1)) { (streams, connections, connectionState) in
+            .flatMap(maxPublishers: .max(1)) { (streams, connections, connectionState, roomStatus) in
                 return Just("")
                     .setFailureType(to: Error.self)
                     .map { _ in
@@ -108,7 +108,7 @@ class SubscriptionManager {
                             return connections.first { connection in return connection.userID == stream.userID } != nil
                         }
                         let newSubs = streamsWithConnections.toSfuSubs()
-                        let activeSubs = receiverConnection.activeSfuSubs
+                        let activeSubs = receiverConnection.data.activeSfuSubs
                         let changes: AddedRemoved = createComparisonOfSfuSubs(newSubs: newSubs, activeSubs: activeSubs)
                         return (changes)
                     }
@@ -118,23 +118,30 @@ class SubscriptionManager {
                     }
                     .buffer(size: 1, prefetch: .byRequest, whenFull: .dropOldest)
                     .map { (ar: AddedRemoved) in
-                        receiverConnection.logger.debug("started subscribing. Changes: \n\n[+]\(ar.added)\n\n[-]\(ar.removed)")
+                        receiverConnection.logger.debug("[\(receiverConnection.data.roomData.status.rawValue)] started subscribing. Changes: \n\n[+]\(ar.added)\n\n[-]\(ar.removed)")
                         let changesInStreamInfo = Transceivers.adjust(receiverConnection: receiverConnection, toAdd: ar.added, toRemove: ar.removed)
                         return changesInStreamInfo
                     }
                     .flatMap(maxPublishers: .max(1)) { (addRequests: [Sfu_Public_Server_V1_StreamInfo], removalRequests: [Sfu_Public_Server_V1_StreamInfo]) in
-                        receiverConnection.logger.debug("flatMap")
                         return receiverConnection.renegotiate(addRequests: addRequests, removeRequests: removalRequests)
                     }
-                    .map { (streams: Sfu_Public_Server_V1_StreamsPacket) in
-                        let addedInSubs = streams.addRequests.toSfuSubs()
-                        let removedInSubs = streams.removalRequests.toSfuSubs()
+                    .map { (result: RenegotiateResult) in
+                        let addedInSubs = result.succededAddRequests.toSfuSubs()
+                        let removedInSubs = result.succededRemoveRequests.toSfuSubs()
                         receiverConnection.logger.debug("activeSfuSubs updated, acceptedChanges: \n\n[+]\(addedInSubs)\n\n[-]\(removedInSubs)")
-                        var updatedRemoved = receiverConnection.activeSfuSubs.filter { currentSfuSub in
+                        var updatedRemoved = receiverConnection.data.activeSfuSubs.filter { currentSfuSub in
                             return !removedInSubs.contains { removedSub in return removedSub == currentSfuSub }
                         }
                         addedInSubs.forEach { newSub in updatedRemoved.append(newSub) }
-                        receiverConnection.activeSfuSubs = updatedRemoved
+                        
+                        let failedAddSubs = result.failedAddSubscriptions.toSfuSubs()
+                        receiverConnection.logger.debug("activeSfuSubs missingSubs: \n\n[?]\(failedAddSubs)")
+                        if failedAddSubs.count > 0 {
+                            _ = Transceivers.adjust(receiverConnection: receiverConnection, toAdd: [], toRemove: failedAddSubs)
+                            resubPublisher.send(())
+                        }
+                        
+                        receiverConnection.data.activeSfuSubs = updatedRemoved
                         return updatedRemoved
                     }
             }

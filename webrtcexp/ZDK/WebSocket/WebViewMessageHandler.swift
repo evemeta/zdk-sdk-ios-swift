@@ -16,24 +16,18 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
     private let onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>
     private let messageHandlerFunc: (String, NSArray) -> ()
     private let js = """
-    const initInterval = setInterval(() => {
-        if(zdkLatestModules && zdkLatestModules.WebSocket){
-            clearInterval(initInterval);
-            const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
-            zdkLatestModules.WebSocket.events._onMessage(message => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: message["name"], data: Array.from(message["data"])}));
-            zdkLatestModules.WebSocket.events._onAcknowledgePacket$.subscribe({
-                next: (v) => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: 'ack', data: Array.from(v[MESSAGE_TYPE].toBinary(v))}),
-            });
-            zdkLatestModules.WebSocket.data.status.onAutoChange((value) => {
-                window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "status", data: value});
-            });
+    window.wsModuleInstance = webSocket.createWebSocket({
+      userModule: window.userModuleInstance,
+    });
     
-            window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "host", data: zdkLatestModules.User.config.host});
-            console.log("injection complete");
-        }else{
-            console.log("waiting...");
-        }
-    }, 100);
+
+    window.wsModuleInstance.events._onMessage(message => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: message["name"], data: Array.from(message["data"])}));
+    window.wsModuleInstance.events._onAcknowledgePacket$.subscribe({
+        next: (v) => window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: 'ack', data: Array.from(v[MESSAGE_TYPE].toBinary(v))}),
+    });
+    window.wsModuleInstance.data.status.onAutoChange((value) => {
+        window.webkit.messageHandlers.nativeMessageHandler.postMessage({name: "status", data: value});
+    });
     """
     
     init(webview: WKWebView, data: WKWebViewWebSocketData, onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>, messageHandlerFunc: @escaping (String, NSArray) -> ()) {
