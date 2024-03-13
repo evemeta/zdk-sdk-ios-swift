@@ -117,8 +117,8 @@ public class ChatInfo: ObservableObject {
     @Published var status: ChatStatus
     @Published var syncStatuses: SyncStatuses
     @Published var membersAmount: Int?
-    @Published var metadata: [String: String]
-    @Published var clientChatMemberMetadata: [String: String]
+    @Published var metadata: [String: AnyObject]
+    @Published var clientChatMemberMetadata: [String: AnyObject]
     @Published var clientChatMemberRestrictions: [Chat_Members_Public_Server_V1_Restriction]
     @Published var messages: [ChatMessage]
     
@@ -140,17 +140,17 @@ extension ChatInfo: Identifiable, Hashable {
         lhs.status == rhs.status &&
         lhs.syncStatuses as AnyHashable == rhs.syncStatuses as AnyHashable &&
         lhs.membersAmount == rhs.membersAmount &&
-        lhs.metadata == rhs.metadata &&
+        NSDictionary(dictionary: lhs.metadata).isEqual(to: rhs.metadata) &&
         lhs.messages == rhs.messages // Assuming ChatMessage conforms to Equatable
     }
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
         hasher.combine(status)
-        hasher.combine(syncStatuses) // Assuming SyncStatuses conforms to Hashable
+        hasher.combine(syncStatuses)
         hasher.combine(membersAmount)
-        hasher.combine(metadata)
-        hasher.combine(messages) // Assuming ChatMessage conforms to Hashable
+        hasher.combine(metadata as NSDictionary)
+        hasher.combine(messages)
     }
 }
 
@@ -184,7 +184,7 @@ public class ChatData: DataRepository {
             .eraseToAnyPublisher()
     }
     
-    func getChatMetadata(id: String) -> AnyPublisher<[String: String]?, Never> {
+    func getChatMetadata(id: String) -> AnyPublisher<[String: AnyObject]?, Never> {
         chats
             .map { chats in chats.first { $0.id == id }?.metadata }
             .eraseToAnyPublisher()
@@ -196,7 +196,7 @@ public class ChatData: DataRepository {
             .eraseToAnyPublisher()
     }
     
-    func getClientChatMemberMetadata(id: String) -> AnyPublisher<[String: String]?, Never> {
+    func getClientChatMemberMetadata(id: String) -> AnyPublisher<[String: AnyObject]?, Never> {
         chats
             .map { chats in chats.first { $0.id == id }?.clientChatMemberMetadata }
             .eraseToAnyPublisher()

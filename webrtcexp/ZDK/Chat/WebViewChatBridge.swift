@@ -7,6 +7,7 @@
 
 import Foundation
 import WebKit
+import zdkpb
 
 internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     
@@ -165,7 +166,7 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             self.data.chats.send(self.data.chats.value)
             break
         case "chatMetadata":
-            guard let data = dict["data"]! as? [String: [String: String]] else {
+            guard let data = dict["data"]! as? [String: [String: AnyObject]] else {
                 return
             }
             
@@ -223,7 +224,7 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             self.data.chats.send(self.data.chats.value)
             break
         case "clientChatMemberMetadata":
-            guard let data = dict["data"]! as? [String: [String: String]] else {
+            guard let data = dict["data"]! as? [String: [String: AnyObject]] else {
                 return
             }
             
@@ -240,17 +241,19 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            print("clientChatMemberRestrictions")
-            print(data)
+            do {
+                let restrictions: [Chat_Members_Public_Server_V1_Restriction] = try self.data.deserialize(data.values.first!)
+                
+                if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
+                    self.data.chats.value[index].clientChatMemberRestrictions = restrictions
+                } else {
+                    print("no chat of id \(String(describing: data.keys.first)) in chats store")
+                }
+                
+            } catch {
+                fatalError(error.localizedDescription)
+            }
             
-            
-//            if let index = self.data.chats.value.firstIndex(where: { $0.id == data.keys.first }) {
-//                self.data.chats.value[index].clientChatMemberRestrictions = data.values.first!
-//            } else {
-//                print("no chat of id \(String(describing: data.keys.first)) in chats store")
-//            }
-//
-//            self.data.chats.send(self.data.chats.value)
             break
         default:
             print("unhandled data in chatHandler")

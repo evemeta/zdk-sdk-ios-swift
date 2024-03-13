@@ -37,7 +37,7 @@ public func createChat(core: Core, websocket: WebSocket) -> Chat {
 }
 
 class _Chat: Chat {
-    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
+    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Chat.self))
     
     private let websocket: _InternalWebSocket
     private var cancellableSet: Set<AnyCancellable> = []
@@ -56,15 +56,5 @@ class _Chat: Chat {
         self._data = ChatData(coreData: core.data, wsData: websocket.data)
         self.webviewBridge = WebViewChatBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
         
-    }
-    
-    private func compareArrays(array1: [String], array2: [String]) -> (added: [String], removed: [String]) {
-        let set1 = Set(array1)
-        let set2 = Set(array2)
-
-        let added = Array(set2.subtracting(set1))
-        let removed = Array(set1.subtracting(set2))
-
-        return (added, removed)
     }
 }

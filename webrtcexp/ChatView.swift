@@ -10,21 +10,12 @@ import SwiftUI
 import Combine
 
 struct ChatListView: View {
-    private let chats: Chat // Assume this array is populated appropriately
-    private let websocket: WebSocket
-    private let user: User
     
     @State private var chatMemberId: String = ""
     @State private var chatId: String = "0876250e-f3e1-4ba8-9754-bd43e6b6b80a"
     @State var userStatus: UserStatus = .inactive
     @State var wsStatus: TransportStatus = .unknown
     @State var activeChatsIds: [String] = []
-
-    init(_ websocket: WebSocket, _ user: User, _ chats: Chat) {
-        self.websocket = websocket
-        self.user = user
-        self.chats = chats
-    }
     
     var body: some View {
         VStack {
@@ -44,7 +35,7 @@ struct ChatListView: View {
             Button("join chat") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.joinChat(chatId: chatId)
+                        try await chat.actions.joinChat(chatId: chatId)
                     } catch {
                         print("failed to joined chat: \(error)")
                     }
@@ -53,7 +44,7 @@ struct ChatListView: View {
             Button("leave chat") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.leaveChat(chatId: chatId)
+                        try await chat.actions.leaveChat(chatId: chatId)
                     } catch {
                         print("failed to leave chat: \(error)")
                     }
@@ -62,7 +53,7 @@ struct ChatListView: View {
             Button("send message") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.sendMessage(chatId: chatId, content: DateFormatter.localizedString(from: Date(), dateStyle: .long, timeStyle: .medium))
+                        try await chat.actions.sendMessage(chatId: chatId, content: DateFormatter.localizedString(from: Date(), dateStyle: .long, timeStyle: .medium))
                     } catch {
                         print("failed to send message: \(error)")
                     }
@@ -71,7 +62,7 @@ struct ChatListView: View {
             Button("block chat member") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.blockChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: 5, reason: nil)
+                        try await chat.actions.blockChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: 5, reason: nil)
                     } catch {
                         print("failed to block chat member: \(error)")
                     }
@@ -80,7 +71,7 @@ struct ChatListView: View {
             Button("unblock chat member") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.unblockChatMember(chatId: chatId, chatMemberId: chatMemberId)
+                        try await chat.actions.unblockChatMember(chatId: chatId, chatMemberId: chatMemberId)
                     } catch {
                         print("failed to unblock chat member: \(error)")
                     }
@@ -89,7 +80,7 @@ struct ChatListView: View {
             Button("mute chat member") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.muteChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: 5, reason: nil)
+                        try await chat.actions.muteChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: 5, reason: nil)
                     } catch {
                         print("failed to mute chat member: \(error)")
                     }
@@ -98,7 +89,7 @@ struct ChatListView: View {
             Button("unmute chat member") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.unmuteChatMember(chatId: chatId, chatMemberId: chatMemberId)
+                        try await chat.actions.unmuteChatMember(chatId: chatId, chatMemberId: chatMemberId)
                     } catch {
                         print("failed to unmute chat member: \(error)")
                     }
@@ -107,7 +98,7 @@ struct ChatListView: View {
             Button("kick chat member") {
                 Task<Void, Never>{
                     do {
-                        try await chats.actions.kickChatMember(chatId: chatId, chatMemberId: chatMemberId,  reason: nil)
+                        try await chat.actions.kickChatMember(chatId: chatId, chatMemberId: chatMemberId,  reason: nil)
                     } catch {
                         print("failed to unmute chat member: \(error)")
                     }
@@ -123,24 +114,23 @@ struct ChatListView: View {
                 .padding()
             Text("---- Chats ----")
             List(self.activeChatsIds, id: \.self) { chatId in
-                ChatView(chatId: chatId, chats: chats)
+                ChatView(chatId: chatId)
             }
         }.onReceive(chat.data.chatsIds.receive(on: DispatchQueue.main)){x in self.activeChatsIds = x}
     }
         
         func activateDemo() async throws {
             let token = try await getToken()
-            try await self.user.actions.open(token: token)
-            try await self.websocket.actions.open()
+            try await user.actions.open(token: token)
+            try await websocket.actions.open()
             print("joined chat!")
         }
 }
 
 struct ChatView: View {
     var chatId: String
-    var chats: Chat
     
-    @State var chat: ChatInfo? = nil
+    @State var chatInfo: ChatInfo? = nil
     @State var chatStatus: ChatStatus? = nil
     @State var chatMessages: [ChatMessage] = []
 
@@ -148,30 +138,29 @@ struct ChatView: View {
     var body: some View {
        
         VStack(alignment: .leading, spacing: 8) {
-            if let chat = chat {
+            if let chatInfo = chatInfo {
                     VStack(alignment: .center) {
-                        Text("Chat ID: \(chat.id)").font(.headline)
+                        Text("Chat ID: \(chatInfo.id)").font(.headline)
                         Text("Chat status: \(chatStatus?.rawValue ?? "Unknown")")
-                            .font(.headline).onReceive(chats.data.getChatStatus(id: chatId)){x in self.chatStatus = x}
+                            .font(.headline).onReceive(chat.data.getChatStatus(id: chatId)){x in self.chatStatus = x}
                         Text("Messages: \(chatMessages.count)").font(.subheadline)
                         VStack {
                             ForEach(chatMessages, id: \.id) { message in
-                                MessageView(message: message, chats: chats)
+                                MessageView(message: message)
                             }
-                        }.onReceive(chats.data.getChatMessages(id: chatId)) { messages in
+                        }.onReceive(chat.data.getChatMessages(id: chatId)) { messages in
                             self.chatMessages = messages
                         }
                     }
                 } else {
                     ProgressView()
                 }
-        }.padding().onReceive(chats.data.getChat(id: chatId).receive(on: DispatchQueue.main)){x in self.chat = x}
+        }.padding().onReceive(chat.data.getChat(id: chatId).receive(on: DispatchQueue.main)){x in self.chatInfo = x}
     }
 }
 
 struct MessageView: View {
     let message: ChatMessage
-    let chats: Chat
 
     var body: some View {
         HStack {
@@ -181,7 +170,7 @@ struct MessageView: View {
                 Task {
                     do {
                         let updatedContent = DateFormatter.localizedString(from: Date.now, dateStyle: .long, timeStyle: .medium)
-                        try await chats.actions.updateMessage(chatId: message.chatId, messageId: message.id, content: updatedContent)
+                        try await chat.actions.updateMessage(chatId: message.chatId, messageId: message.id, content: updatedContent)
                     } catch {
                         print("Failed to update message: \(error)")
                     }
@@ -193,7 +182,7 @@ struct MessageView: View {
             Button(action: {
                 Task {
                     do {
-                        try await chats.actions.deleteMessage(chatId: message.chatId, messageId: message.id)
+                        try await chat.actions.deleteMessage(chatId: message.chatId, messageId: message.id)
                     } catch {
                         print("Failed to delete message: \(error)")
                     }
@@ -206,7 +195,7 @@ struct MessageView: View {
                 Button(action: {
                     Task {
                         do {
-                            try await chats.actions.resendMessage(chatId: message.chatId, messageId: message.id)
+                            try await chat.actions.resendMessage(chatId: message.chatId, messageId: message.id)
                         } catch {
                             print("Failed to resend message: \(error)")
                         }
