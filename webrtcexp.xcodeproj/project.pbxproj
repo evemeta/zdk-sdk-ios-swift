@@ -11,6 +11,10 @@
 		5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */; };
 		5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */; };
 		5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */; };
+		5E2766C92BA48EB500EA5182 /* CombineCBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2766C82BA48EB500EA5182 /* CombineCBuffer.swift */; };
+		5E2766CC2BA4CC6100EA5182 /* Nanoseconds in Frameworks */ = {isa = PBXBuildFile; productRef = 5E2766CB2BA4CC6100EA5182 /* Nanoseconds */; };
+		5E2766CE2BA4CDDD00EA5182 /* UnixNanoToDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2766CD2BA4CDDD00EA5182 /* UnixNanoToDate.swift */; };
+		5E2766D02BA8DC3E00EA5182 /* WebViewCoreBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2766CF2BA8DC3E00EA5182 /* WebViewCoreBridge.swift */; };
 		5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */; };
 		5E49FCC52B8CF668005F0B92 /* NativeWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */; };
 		5E49FCC72B8E40CA005F0B92 /* CorePeerConnectionIce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */; };
@@ -89,6 +93,9 @@
 		5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transceivers.swift; sourceTree = "<group>"; };
 		5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineEmptySink.swift; sourceTree = "<group>"; };
 		5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
+		5E2766C82BA48EB500EA5182 /* CombineCBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineCBuffer.swift; sourceTree = "<group>"; };
+		5E2766CD2BA4CDDD00EA5182 /* UnixNanoToDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnixNanoToDate.swift; sourceTree = "<group>"; };
+		5E2766CF2BA8DC3E00EA5182 /* WebViewCoreBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewCoreBridge.swift; sourceTree = "<group>"; };
 		5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		5E49FCC42B8CF668005F0B92 /* NativeWebSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWebSocket.swift; sourceTree = "<group>"; };
 		5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePeerConnectionIce.swift; sourceTree = "<group>"; };
@@ -166,6 +173,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5E51CEA42B3C68AD00B9C86A /* CombineExt in Frameworks */,
+				5E2766CC2BA4CC6100EA5182 /* Nanoseconds in Frameworks */,
 				5EC2C5302B17885E003F360A /* zdkpb in Frameworks */,
 				5EE7BA8B2B1A200C0028EB3B /* WebRTC in Frameworks */,
 				5E6B5B2F2B2A00A200C3909C /* DataCompression in Frameworks */,
@@ -181,6 +189,8 @@
 				5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */,
 				5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */,
 				5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */,
+				5E2766C82BA48EB500EA5182 /* CombineCBuffer.swift */,
+				5E2766CD2BA4CDDD00EA5182 /* UnixNanoToDate.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -209,6 +219,7 @@
 				5EBF5F0D2B6FD45A007D7A7A /* JSResult.swift */,
 				5EF3C5452B878B89007F06D0 /* Events.swift */,
 				5EF3C5492B87A6C5007F06D0 /* Module.swift */,
+				5E2766CF2BA8DC3E00EA5182 /* WebViewCoreBridge.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -412,6 +423,7 @@
 				5EE7BA8A2B1A200C0028EB3B /* WebRTC */,
 				5E6B5B2E2B2A00A200C3909C /* DataCompression */,
 				5E51CEA32B3C68AD00B9C86A /* CombineExt */,
+				5E2766CB2BA4CC6100EA5182 /* Nanoseconds */,
 			);
 			productName = webrtcexp;
 			productReference = 5EC2C51D2B17847B003F360A /* webrtcexp.app */;
@@ -446,6 +458,7 @@
 				5EE7BA892B1A200C0028EB3B /* XCRemoteSwiftPackageReference "WebRTC" */,
 				5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */,
 				5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */,
+				5E2766CA2BA4CC6100EA5182 /* XCRemoteSwiftPackageReference "Nanoseconds" */,
 			);
 			productRefGroup = 5EC2C51E2B17847B003F360A /* Products */;
 			projectDirPath = "";
@@ -492,6 +505,7 @@
 				5E96D1552B3DCCA2004B0292 /* Receiver.swift in Sources */,
 				5EBF5F0E2B6FD45A007D7A7A /* JSResult.swift in Sources */,
 				5EF3C5402B878701007F06D0 /* RoomEvents.swift in Sources */,
+				5E2766CE2BA4CDDD00EA5182 /* UnixNanoToDate.swift in Sources */,
 				5E6B5B392B2A2E9400C3909C /* CorePeerConnection.swift in Sources */,
 				B64E65F02B724EC200D612C2 /* DeviceActions.swift in Sources */,
 				5E76B6092B8F566F0036D2A4 /* ConferenceConnectionManager.swift in Sources */,
@@ -504,10 +518,12 @@
 				5EC2C5352B18BDA1003F360A /* WebSocket.swift in Sources */,
 				5EF3C5562B88D9AA007F06D0 /* RoomHandlers.swift in Sources */,
 				5EBF5EFC2B6AE6EB007D7A7A /* UserData.swift in Sources */,
+				5E2766D02BA8DC3E00EA5182 /* WebViewCoreBridge.swift in Sources */,
 				5EBF5EFE2B6AE708007D7A7A /* WebViewUserBridge.swift in Sources */,
 				5EBF5F082B6FB175007D7A7A /* WebSocketActions.swift in Sources */,
 				5E51CEA12B3B4FD000B9C86A /* StreamTrackManager.swift in Sources */,
 				5EFA4C1A2B1A4AE900C128AE /* AudioDeviceActions.swift in Sources */,
+				5E2766C92BA48EB500EA5182 /* CombineCBuffer.swift in Sources */,
 				5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */,
 				5EF3C5582B88DB2A007F06D0 /* ConferenceHandlers.swift in Sources */,
 				5E4F83962B614CB100DD0DE1 /* Room.swift in Sources */,
@@ -692,7 +708,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -725,7 +741,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -757,6 +773,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		5E2766CA2BA4CC6100EA5182 /* XCRemoteSwiftPackageReference "Nanoseconds" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dominicegginton/Nanoseconds";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.2;
+			};
+		};
 		5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/CombineCommunity/CombineExt.git";
@@ -792,6 +816,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5E2766CB2BA4CC6100EA5182 /* Nanoseconds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E2766CA2BA4CC6100EA5182 /* XCRemoteSwiftPackageReference "Nanoseconds" */;
+			productName = Nanoseconds;
+		};
 		5E51CEA32B3C68AD00B9C86A /* CombineExt */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */;

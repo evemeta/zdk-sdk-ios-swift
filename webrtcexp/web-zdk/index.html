@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>ZDK</title>
-  <script>
+  <script crossorigin>
+      window.onerror = function (message, file, line, col, error) {
+         const errMsg = `${message} (${file}:${line}:${col})`;
+         window.webkit.messageHandlers.coreHandler.postMessage({name: "error", data: errMsg});
+         return false;
+      };
+      
     window.process = {};
     window.process.env = {};
     window.process.NODE_ENV = 'production';
@@ -16,47 +22,6 @@
   <script type="text/javascript" src="./lib/conferenceProxy/index.iife.js"></script>
   <script>
       const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
-//    async function delay(ms) {
-//      return await new Promise(resolve => setTimeout(resolve, ms));
-//    }
-//
-//    const userToken = //"0fHbppnfMEpjZP5n-pTgrgdwOXwsq3j6b7EtOWj8oQ-xEL934_NiNEYXuZu9wA_uql_gNKVw0JBjKD3Kmd78brYrsPkujmmEz7G8CflLrxMbiZOhalCdPy24qdMHhs8zhEp-5ph1aTmd-qbzIHKbA1Igml97Oqo9rbhCcKmwproubrE9LvW-ens-atk//drIrHGVEQAdpc"
-//    const roomId = "2428c7a3-3642-42fe-8c62-74f5c86d833f"
-//
-//    async function loop() {
-//      console.log('--- starting ---');
-//
-//      const userInstance = user.createUser({
-//        config: {host: 'dev.zu.casa'}
-//      });
-//      const webSocketInstance = webSocket.createWebSocket({
-//        userModule: userInstance,
-//      });
-//      const roomInstance = room.createRoom({
-//        userModule: userInstance,
-//        webSocketModule: webSocketInstance,
-//      });
-//
-//      const unlistenNickname = userInstance.data.clientNickname.onAutoChange(nickname => {console.log("nickname: " + nickname)})
-//      const unlistenRoomMembersAmount = roomInstance.data.membersAmount.onAutoChange(amount => console.log("roomMembersAmount: " + amount));
-//
-//      const client = await userInstance.actions.open(userToken);
-//      await webSocketInstance.actions.open()
-//      await roomInstance.actions.joinRoom(roomId);
-//
-//      await delay(6000)
-//
-//      console.log('--- stopping ---');
-//      unlistenNickname()
-//      unlistenRoomMembersAmount()
-//      roomInstance.destroy();
-//      webSocketInstance.destroy();
-//      userInstance.destroy();
-//
-//      loop();
-//    }
-//    loop();
-
   </script>
 
   <style>

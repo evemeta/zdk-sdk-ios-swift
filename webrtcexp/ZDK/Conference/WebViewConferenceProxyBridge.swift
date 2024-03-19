@@ -28,11 +28,11 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
         console.log(value);
         window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "isConferenceSyncing", data: value});
     });
-    window.cpModuleInstance.data.streams.onAutoChange((value) => {
-        console.log("streams");
-        console.log(value);
-        window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "streams", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
-    });
+        //window.cpModuleInstance.data.streams.onAutoChange((value) => {
+        //    console.log("streams");
+        //    console.log(value);
+        //    window.webkit.messageHandlers.conferenceProxyHandler.postMessage({name: "streams", data: (value ?? []).map((value) => Array.from(JSON.stringify(value)).map(letter => letter.charCodeAt(0)))});
+        //});
     window.cpModuleInstance.data.connections.onAutoChange((value) => {
         console.log("connections");
         console.log(value);
@@ -72,7 +72,8 @@ internal class WebViewConferenceProxyBridgeHandler: NSObject, WKScriptMessageHan
                 return
             }
             
-            self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
+            self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: self.data.conferenceSyncStatuses.streams, connections: SyncStatus(rawValue: data["connections"]!)!)
+//            self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: SyncStatus(rawValue: data["streams"]!)!, connections: SyncStatus(rawValue: data["connections"]!)!)
             break
         case "streams":
             guard let data = dict["data"]! as? NSArray else {

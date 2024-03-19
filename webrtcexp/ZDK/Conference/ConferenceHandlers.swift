@@ -18,6 +18,9 @@ extension _Conference {
             self.websocket.addPacketHandler(self.handleRoomStreamCreatePacket),
             self.websocket.addPacketHandler(self.handleRoomStreamUpdatePacket),
             self.websocket.addPacketHandler(self.handleRoomStreamDeletePacket),
+            self.websocket.addPacketHandler(self.handleRoomConnectionCreatePacket),
+            self.websocket.addPacketHandler(self.handleRoomConnectionUpdatePacket),
+            self.websocket.addPacketHandler(self.handleRoomConnectionDeletePacket),
         ].forEach { $0.store(in: &cancellableSet) }
     }
     
@@ -32,6 +35,7 @@ extension _Conference {
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
+        self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .unknown, connections: self.data.conferenceSyncStatuses.connections)
         //(self.actions as! _ConferenceActions).connect()
     }
     
@@ -46,18 +50,31 @@ extension _Conference {
             self.data.sender = nil
         }
 
-        
+        self.data.streams.value = []
+        self.data.connections.value = []
     }
     
     private func handleRoomStreamCreatePacket(_ packet: Room_Streams_Public_Server_V1_CreateStreamPacket){
-        self.data.streamPackets.send(packet)
+        self.data.streamPackets.send(.create(packet))
     }
     
     private func handleRoomStreamUpdatePacket(_ packet: Room_Streams_Public_Server_V1_UpdateStreamPacket){
-        self.data.streamPackets.send(packet)
+        self.data.streamPackets.send(.update(packet))
     }
     
     private func handleRoomStreamDeletePacket(_ packet: Room_Streams_Public_Server_V1_DeleteStreamPacket){
-        self.data.streamPackets.send(packet)
+        self.data.streamPackets.send(.delete(packet))
+    }
+    
+    private func handleRoomConnectionCreatePacket(_ packet: Room_Connections_Public_Server_V1_CreateConnectionPacket){
+        self.data.connectionPackets.send(.create(packet))
+    }
+    
+    private func handleRoomConnectionUpdatePacket(_ packet: Room_Connections_Public_Server_V1_UpdateConnectionPacket){
+        self.data.connectionPackets.send(.update(packet))
+    }
+    
+    private func handleRoomConnectionDeletePacket(_ packet: Room_Connections_Public_Server_V1_DeleteConnectionPacket){
+        self.data.connectionPackets.send(.delete(packet))
     }
 }

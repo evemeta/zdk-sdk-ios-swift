@@ -16,12 +16,11 @@ struct ContentView: View {
     private let conference: Conference
     private let user: User
     private let room: Room
-//    private var wv: WebView
     
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
-    @State private var roomId: String = "024b2cb2-0039-47e1-9f90-d0c026619d71"
+    @State private var roomId: String = "35133a7c-a18c-4c00-86e6-6ccf0fe3ea4a"
     @State var clientId: String?
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
@@ -222,7 +221,7 @@ struct ContentView: View {
         try await self.user.actions.open(token: token)
         try await self.websocket.actions.open()
         try await self.room.actions.joinRoom(roomId: self.roomId)
-        print("joined room!")
+        //print("joined room!")
     }
     
     func printError(_ msg: String) {

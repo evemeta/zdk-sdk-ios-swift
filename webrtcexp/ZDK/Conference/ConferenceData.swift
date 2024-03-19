@@ -22,6 +22,18 @@ public struct ConferenceSyncStatuses {
     let connections: SyncStatus
 }
 
+enum ConnectionPacket {
+    case create(Room_Connections_Public_Server_V1_CreateConnectionPacket)
+    case delete(Room_Connections_Public_Server_V1_DeleteConnectionPacket)
+    case update(Room_Connections_Public_Server_V1_UpdateConnectionPacket)
+}
+
+enum StreamPacket {
+    case create(Room_Streams_Public_Server_V1_CreateStreamPacket)
+    case delete(Room_Streams_Public_Server_V1_DeleteStreamPacket)
+    case update(Room_Streams_Public_Server_V1_UpdateStreamPacket)
+}
+
 public class ConferenceData: DataRepository {
     @Published var sender: SenderPeerConnection? = nil
     @Published var receiver: ReceiverPeerConnection? = nil
@@ -43,7 +55,8 @@ public class ConferenceData: DataRepository {
     @Published var activeSfuSubs: [SfuSub] = []
     @Published public internal(set) var membersWithMedia: [MemberWithMedia] = []
     
-    let streamPackets = PassthroughSubject<Any, Never>()
+    let streamPackets = PassthroughSubject<StreamPacket, Never>()
+    let connectionPackets = PassthroughSubject<ConnectionPacket, Never>()
     
     
     init(userData: UserData, roomData: RoomData) {

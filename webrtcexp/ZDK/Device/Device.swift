@@ -41,7 +41,7 @@ public func createDevice() throws -> Device  {
         return try _Device()
     }
      catch {
-        fatalError("failed to init device module")
+        fatalError("failed to init device module: \(error)")
     }
 }
 
@@ -74,7 +74,11 @@ class _Device: Module<DeviceEvents>, Device {
         } else if let camera = self._data.availableCameras.first?.device {
             self._data.selectedCamera = camera
         } else {
+            #if targetEnvironment(simulator)
+            print("DevicePermissionError.deviceUnavailable should be thrown, be we're in simulator")
+            #else
             throw DevicePermissionError.deviceUnavailable
+            #endif
         }
 
     }
