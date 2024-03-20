@@ -60,6 +60,7 @@ class _Conference : Module<ConferenceEvents>, Conference {
         
         self.startMembersWithMediaManager()
         self.startConnectionManager()
+        self.startStreamsManager()
     }
     
     deinit {

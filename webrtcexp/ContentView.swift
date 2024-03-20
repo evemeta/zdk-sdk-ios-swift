@@ -234,7 +234,7 @@ struct ContentView: View {
         try await websocket.actions.open()
         try await room.actions.joinRoom(roomId: self.roomId)
 //        try await chat.actions.joinChat(chatId: "0876250e-f3e1-4ba8-9754-bd43e6b6b80a")
-        print("joined room!")
+        //print("joined room!")
     }
 
     func printError(_ msg: String) {

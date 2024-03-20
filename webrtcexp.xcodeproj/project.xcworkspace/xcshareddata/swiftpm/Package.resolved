@@ -1,4 +1,5 @@
 {
+  "originHash" : "4f166e6e37b7f88eb5bb6de1d7124f47b4450daff8c399d1e2a32f36c1214760",
   "pins" : [
     {
       "identity" : "combineext",
@@ -25,6 +26,15 @@
       "state" : {
         "revision" : "663a85221ecf93e4b8fb1f0fdd34d4b27ae78665",
         "version" : "1.20.0"
+      }
+    },
+    {
+      "identity" : "nanoseconds",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/dominicegginton/Nanoseconds",
+      "state" : {
+        "revision" : "34318d7a13b5b5013102fbe18b36b80368b4dcbd",
+        "version" : "1.1.2"
       }
     },
     {
@@ -136,5 +146,5 @@
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }

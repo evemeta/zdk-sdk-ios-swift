@@ -8,6 +8,8 @@
 import Foundation
 import Combine
 
+
+
 public protocol Core {
     var serviceConfiguration: ServiceConfiguration { get }
     var data: CoreData { get }

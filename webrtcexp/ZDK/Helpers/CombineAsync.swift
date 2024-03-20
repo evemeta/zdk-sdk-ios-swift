@@ -8,10 +8,6 @@
 import Foundation
 import Combine
 
-fileprivate func print2(_ msg: String){
-    print(msg)
-}
-
 extension Publisher {
     func async() async throws -> Output {
         try await withCheckedThrowingContinuation { continuation in
