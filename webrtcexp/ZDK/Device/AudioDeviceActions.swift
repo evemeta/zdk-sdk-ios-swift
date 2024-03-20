@@ -36,7 +36,7 @@ public protocol AudioDeviceActions {
     func turnOffMic()
     func turnOnMic() async throws
     func turnOnMic(constraints: AudioConstraints) async throws
-    func turnOnMic(constraints: AudioConstraints, completionHandler handler: @escaping (Error?) -> Void)
+    func turnOnMic(constraints: AudioConstraints, onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 
@@ -83,14 +83,14 @@ extension _DeviceActions: AudioDeviceActions {
         print("turnOnMic done")
     }
     
-    public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), completionHandler handler: @escaping (Error?) -> Void){
+    public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), onCompletion: @escaping (Result<Void, Error>) -> Void){
 
         Task{
             do {
                 try await self.turnOnMic(constraints: constraints)
-                handler(nil)
+                onCompletion(.success(()))
             }catch{
-                handler(error)
+                onCompletion(.failure(error))
             }
         }
     }

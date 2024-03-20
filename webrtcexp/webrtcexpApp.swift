@@ -16,14 +16,14 @@ func createDeviceClass() -> Device {
     }
 }
 
-let core: Core = createCore(host: "dev.zu.casa")
-let user: User = createUser(core: core)
-let websocket: WebSocket = createWebSocket(core: core, user: user)
-let room: Room = createRoom(core: core, websocket: websocket, user: user)
-let deviceM: Device = createDeviceClass()
-let conference: Conference = createConference(core: core, websocket: websocket, device: deviceM, user: user, room: room)
-let chat: Chat = createChat(core: core, websocket: websocket)
-
+let zdk: ZDK = ZDK(host: "dev.zu.casa")
+let user: User = zdk.user
+let websocket: WebSocket = zdk.websocket
+let room: Room = zdk.room
+let device: Device = zdk.device
+let conference: Conference = zdk.conference
+let chat: Chat = zdk.chat
+let roomChat: RoomChat = zdk.roomChat
 
 @main
 struct webrtcexpApp: App {
@@ -31,7 +31,7 @@ struct webrtcexpApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView(websocket, deviceM, conference, user, room)
+            ContentView()
         }
     }
 }

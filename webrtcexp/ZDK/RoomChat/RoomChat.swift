@@ -26,6 +26,7 @@ class _RoomChat: RoomChat {
     private var cancellableSet: Set<AnyCancellable> = []
     let _data: RoomChatData
     public internal(set) lazy var actions: RoomChatActions = { _RoomChatActions(parent: self) }()
+    var webviewBridge: WebViewRoomChatBridgeHandler
     
     var data: RoomChatData {
         get {
@@ -34,9 +35,14 @@ class _RoomChat: RoomChat {
     }
     
     init(core: Core, websocket: WebSocket, chat: Chat, room: Room) {
+        print("room chat haj haj")
         self.websocket = (websocket as! _InternalWebSocket)
         self.chat = chat
-        self._data = RoomChatData(coreData: core.data, wsData: websocket.data, chatData: chat.data)
-        
+        self._data = RoomChatData(coreData: core.data, wsData: websocket.data, chatData: chat.data, roomData: room.data)
+        self.webviewBridge = WebViewRoomChatBridgeHandler(webview: (core as! WebViewCore).webview)
+    }
+    
+    deinit {
+        print("room chat baj baj")
     }
 }

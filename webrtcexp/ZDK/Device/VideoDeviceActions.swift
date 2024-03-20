@@ -67,10 +67,11 @@ public protocol VideoDeviceActions {
     func unmuteCam()
     func turnOffCam()
     func turnOnCam(constraints: VideoConstraints?, cameraId: String?) async throws
+    func turnOnCam(constraints: VideoConstraints?, cameraId: String?, onCompletion: @escaping (Result<Void, Error>) -> Void)
     func turnOnCam(constraints: VideoConstraints?) async throws
-    func turnOnCam(constraints: VideoConstraints?, cameraId: String?, completionHandler handler: @escaping (Error?) -> Void)
+    func turnOnCam(constraints: VideoConstraints?, onCompletion: @escaping (Result<Void, Error>) -> Void) async throws
     func switchCam() async throws
-    func switchCam(completionHandler handler: @escaping (Error?) -> Void)
+    func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 extension _DeviceActions: VideoDeviceActions {
@@ -119,22 +120,6 @@ extension _DeviceActions: VideoDeviceActions {
             self.parent.data.localVideoCapturer = nil
             self.parent.data.localMediaStream.removeVideoTrack(track)
         }
-    }
-    
-    public func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil, completionHandler handler: @escaping (Error?) -> Void){
-
-        Task{
-            do {
-                try await self.turnOnCam(constraints: constraints, cameraId: cameraId)
-                handler(nil)
-            }catch{
-                handler(error)
-            }
-        }
-    }
-    
-    public func turnOnCam(constraints: VideoConstraints? = nil) async throws {
-        try await self.turnOnCam(constraints: constraints, cameraId: nil)
     }
     
     public func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil) async throws {
@@ -193,16 +178,33 @@ extension _DeviceActions: VideoDeviceActions {
         try await (capturer as! RTCCameraVideoCapturer).startCapture(with: self.parent.data.selectedCamera!, format: selectedFormat!, fps: Int(currentConstraints.frameRate.max))
         #endif
     }
+    
+    public func turnOnCam(constraints: VideoConstraints? = nil, cameraId: String? = nil, onCompletion: @escaping (Result<Void, Error>) -> Void){
 
-    public func switchCam(completionHandler handler: @escaping (Error?) -> Void) {
-        Task {
-              do {
-                  try await self.switchCam()
-                  handler(nil)
-              } catch {
-                  handler(error)
-              }
-          }
+        Task{
+            do {
+                try await self.turnOnCam(constraints: constraints, cameraId: cameraId)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
+    }
+    
+    public func turnOnCam(constraints: VideoConstraints? = nil) async throws {
+        try await self.turnOnCam(constraints: constraints, cameraId: nil)
+    }
+    
+    public func turnOnCam(constraints: VideoConstraints?, onCompletion: @escaping (Result<Void, Error>) -> Void){
+
+        Task{
+            do {
+                try await self.turnOnCam(constraints: constraints)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
     }
 
     public func switchCam() async throws {
@@ -214,6 +216,17 @@ extension _DeviceActions: VideoDeviceActions {
 
         try await self.turnOnCam()
 
+    }
+    
+    public func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+              do {
+                  try await self.switchCam()
+                  onCompletion(.success(()))
+              } catch {
+                  onCompletion(.failure(error))
+              }
+          }
     }
 
 }

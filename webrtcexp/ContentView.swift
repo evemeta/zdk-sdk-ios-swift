@@ -11,37 +11,39 @@ import WebRTC
 import zdkpb
 
 struct ContentView: View {
-    private let websocket: WebSocket
-    private let device: Device
-    private let conference: Conference
-    private let user: User
-    private let room: Room
-    private let chat: Chat
+//    private let websocket: WebSocket
+//    private let device: Device
+//    private let conference: Conference
+//    private let user: User
+//    private let room: Room
+//    private let chat: Chat
 //    private var wv: WebView
 
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
-    @State private var roomId: String = "024b2cb2-0039-47e1-9f90-d0c026619d71"
+    @State private var roomId: String = "9232c4a6-520d-4368-b9d0-eb43094124de"
     @State var clientId: String?
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
+    @State var chatsIds: [String] = []
     @State var senderStatus: RTCPeerConnectionState = .disconnected
     @State var receiverStatus: RTCPeerConnectionState = .disconnected
     @State var localVideoTrack: RTCVideoTrack? = nil
     @State var localAudioTrack: RTCAudioTrack? = nil
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
+    @State var roomChatId: String? = nil
 
-    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room, _ chat: Chat) {
-        self.websocket = websocket
-        self.device = device
-        self.conference = conference
-        self.user = user
-        self.room = room
-        self.chat = chat
-    }
+//    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room, _ chat: Chat) {
+//        self.websocket = websocket
+//        self.device = device
+//        self.conference = conference
+//        self.user = user
+//        self.room = room
+//        self.chat = chat
+//    }
 
     var conferenceStatuses: some View {
         HStack{
@@ -171,6 +173,10 @@ struct ContentView: View {
                 Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
                 Text("---- Room ----")
                 Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
+                Text("---- CHATS ----")
+                Text("MODULE STATUS: \(chatsIds.count)").onReceive(chat.data.chatsIds.receive(on: DispatchQueue.main)){ x in self.chatsIds = x}
+                Text("---- ROOM CHAT ID ----")
+                Text("MODULE STATUS: \((roomChatId != nil ? roomChatId! : ""))").onReceive(roomChat.data.chatId.receive(on: DispatchQueue.main)){ x in self.roomChatId = x}
                 TextField("Enter roomId", text: $roomId)
                     .disableAutocorrection(true)
                     .border(.secondary)
@@ -179,7 +185,7 @@ struct ContentView: View {
                     Button("join") {
                         Task<Void, Never> {
                             do {
-                                try await self.room.actions.joinRoom(roomId: self.roomId)
+                                try await room.actions.joinRoom(roomId: self.roomId)
                             } catch {
                                 printError("failed to join to room: \(error)")
                             }
@@ -188,7 +194,7 @@ struct ContentView: View {
                     Button("leave", role: .cancel) {
                         Task<Void, Never> {
                             do {
-                                try await self.room.actions.leaveRoom()
+                                try await room.actions.leaveRoom()
                             } catch {
                                 printError("failed to leave room: \(error)")
                             }
@@ -197,6 +203,9 @@ struct ContentView: View {
                 }
                 NavigationLink(destination: BlockedMembersView()) {
                     Text("view blocked members")
+                }.disabled(roomStatus != .ready)
+                NavigationLink(destination: RoomChatView()) {
+                    Text("view room chat")
                 }.disabled(roomStatus != .ready)
                 Text("---- Device ----")
                 HStack{
@@ -221,9 +230,10 @@ struct ContentView: View {
 
     func activateDemo() async throws {
         let token = try await getToken()
-        try await self.user.actions.open(token: token)
-        try await self.websocket.actions.open()
-        try await self.room.actions.joinRoom(roomId: self.roomId)
+        try await user.actions.open(token: token)
+        try await websocket.actions.open()
+        try await room.actions.joinRoom(roomId: self.roomId)
+//        try await chat.actions.joinChat(chatId: "0876250e-f3e1-4ba8-9754-bd43e6b6b80a")
         print("joined room!")
     }
 

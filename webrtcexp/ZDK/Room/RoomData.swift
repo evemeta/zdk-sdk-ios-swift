@@ -35,6 +35,7 @@ public class RoomData: DataRepository {
     
     public let members = CurrentValueSubject<[Room_Members_Public_Server_V1_Member], Never>([])
     public let blockedMembersIds = CurrentValueSubject<[String], Never>([])
+    public let chatId = CurrentValueSubject<String?, Never>(nil)
     @Published public internal(set) var roomId: String?
     @Published public internal(set) var status: RoomStatus = .idle
 //    @Published public internal(set) var syncStatuses: RoomSyncStatuses = RoomSyncStatuses(room: .idle, members: .idle, restrictions: .idle)

@@ -41,6 +41,10 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     window.roomModuleInstance.data.status.onAutoChange((value) => {
         window.webkit.messageHandlers.roomHandler.postMessage({name: "status", data: value});
     });
+    
+    window.roomModuleInstance.data.chatId.onAutoChange((value) => {
+       window.webkit.messageHandlers.roomHandler.postMessage({name: "chatId", data: value || undefined});
+    });
     """
     
     init(webview: WKWebView, data: RoomData) {
@@ -54,10 +58,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
         webview.configuration.userContentController.add(self, name: "roomHandler")
     }
     
-    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        print("ROOM CONTROLLER")
-        print(message);
-        
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {        
         guard let dict = message.body as? [String : AnyObject] else {
             print("not a map")
             print(message.body)
@@ -101,8 +102,15 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 data.status = newStatus
             }
             return
+        case "chatId":
+            guard let data = dict["data"] as? String else {
+                return
+            }
+            
+            self.data.chatId.value = data
+            return
         default:
-            print("unhandeled data in roomHandler")
+            print("unhandled data in roomHandler")
             print(dict)
             break
         }

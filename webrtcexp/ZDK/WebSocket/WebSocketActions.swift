@@ -10,6 +10,9 @@ import WebKit
 
 public protocol WebSocketActions {
     func open() async throws
+    func open(onCompletion: @escaping (Result<Void, Error>) -> Void)
+    func close() async throws
+    func close(onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 class _WebSocketActions: WebSocketActions {
@@ -45,6 +48,17 @@ class _WebSocketActions: WebSocketActions {
         }
     }
     
+    public func open(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.open()
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
+    }
+    
     func close() async throws {
         if self.parent._data.status.value == .idle {
             throw WebSockerError.noConnection
@@ -61,5 +75,16 @@ class _WebSocketActions: WebSocketActions {
         """
         
         await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+    }
+    
+    public func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.close()
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
     }
 }

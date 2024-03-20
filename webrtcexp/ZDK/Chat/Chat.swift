@@ -36,15 +36,14 @@ public func createChat(core: Core, websocket: WebSocket) -> Chat {
     return _Chat(core: core, websocket: websocket)
 }
 
-class _Chat: Chat {
-    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Chat.self))
+class _Chat: Module<ChatEvents>, Chat {
+    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Chat.self))
     
-    private let websocket: _InternalWebSocket
-    private var cancellableSet: Set<AnyCancellable> = []
+    let websocket: _InternalWebSocket
     let _data: ChatData
     public internal(set) lazy var actions: ChatActions = { _ChatActions(parent: self) }()
     var webviewBridge: WebViewChatBridgeHandler
-    
+
     var data: ChatData {
         get {
             return self._data
@@ -52,9 +51,9 @@ class _Chat: Chat {
     }
     
     init(core: Core, websocket: WebSocket) {
+        print("CREATE CHAT")
         self.websocket = (websocket as! _InternalWebSocket)
         self._data = ChatData(coreData: core.data, wsData: websocket.data)
         self.webviewBridge = WebViewChatBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
-        
     }
 }

@@ -22,7 +22,7 @@ struct ChatListView: View {
             Button("activate chat demo") {
                 Task<Void, Never>{
                     do {
-                        try await activateDemo()
+//                        try await activateDemo()
                     } catch {
                         print("failed to activate demo: \(error)")
                     }

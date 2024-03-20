@@ -13,60 +13,104 @@ public class RoomChatData: DataRepository {
     let coreData: CoreData
     let wsData: WebSocketData
     let chatData: ChatData
+    let roomData: RoomData
     
-    public let chatId = CurrentValueSubject<String?, Never>(nil)
+//    public let chatId = CurrentValueSubject<String?, Never>(nil)
     
-    init(coreData: CoreData, wsData: WebSocketData, chatData: ChatData) {
+    var chatId: CurrentValueSubject<String?, Never> {
+        get {
+            return roomData.chatId
+        }
+    }
+    
+    init(coreData: CoreData, wsData: WebSocketData, chatData: ChatData, roomData: RoomData) {
         self.coreData = coreData
         self.wsData = wsData
         self.chatData = chatData
+        self.roomData = roomData
     }
     
-    var chat: ChatInfo? {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }
-        }
+    func getChat() -> AnyPublisher<ChatInfo?, Never> {
+        print(roomData.chatId.value)
+        
+        return roomData.chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> ChatInfo? in
+                print(id)
+                print(chats)
+                guard let id = id else { return nil }
+                return chats.first { $0.id == id }
+            }
+            .eraseToAnyPublisher()
     }
     
-    var chatStatus: ChatStatus? {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.status
-        }
+    func getChatStatus() -> AnyPublisher<ChatStatus?, Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> ChatStatus? in
+                guard let id = id else { return nil }
+                return chats.first { $0.id == id }?.status
+            }
+            .eraseToAnyPublisher()
     }
     
-    var chatMessages: [ChatMessage] {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.messages ?? []
-        }
+    func getChatMessages() -> AnyPublisher<[ChatMessage], Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> [ChatMessage] in
+                guard let id = id else { return [] }
+                return chats.first { $0.id == id }?.messages ?? []
+            }
+            .eraseToAnyPublisher()
     }
     
-    var chatMetadata: [String: AnyObject] {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.metadata ?? [:]
-        }
+    func getChatMetadata() -> AnyPublisher<[String: AnyObject], Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> [String: AnyObject] in
+                guard let id = id else { return [:] }
+                return chats.first { $0.id == id }?.metadata ?? [:]
+            }
+            .eraseToAnyPublisher()
     }
     
-    var chatSyncStatuses: SyncStatuses? {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.syncStatuses
-        }
+    func getChatSyncStatuses() -> AnyPublisher<SyncStatuses?, Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> SyncStatuses? in
+                guard let id = id else { return nil }
+                return chats.first { $0.id == id }?.syncStatuses
+            }
+            .eraseToAnyPublisher()
     }
     
-    var clientChatMemberMetadata: [String: AnyObject] {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.clientChatMemberMetadata ?? [:]
-        }
+    func getClientChatMemberMetadata() -> AnyPublisher<[String: AnyObject], Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> [String: AnyObject] in
+                guard let id = id else { return [:] }
+                return chats.first { $0.id == id }?.clientChatMemberMetadata ?? [:]
+            }
+            .eraseToAnyPublisher()
     }
     
-    var clientChatMemberRestrictions: [Chat_Members_Public_Server_V1_Restriction] {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.clientChatMemberRestrictions ?? []
-        }
+    func getClientChatMemberMetadata() -> AnyPublisher<[Chat_Members_Public_Server_V1_Restriction], Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> [Chat_Members_Public_Server_V1_Restriction] in
+                guard let id = id else { return [] }
+                return chats.first { $0.id == id }?.clientChatMemberRestrictions ?? []
+            }
+            .eraseToAnyPublisher()
     }
     
-    var isChatSyncing: Bool? {
-        get {
-            return self.chatData.chats.value.first { $0.id == chatId.value }?.status != .ready
-        }
+    func isChatSyncing() -> AnyPublisher<Bool?, Never> {
+        return chatId
+            .combineLatest(chatData.chats)
+            .map { id, chats -> Bool? in
+                guard let id = id else { return nil }
+                return chats.first { $0.id == id }?.status != .ready
+            }
+            .eraseToAnyPublisher()
     }
 }
