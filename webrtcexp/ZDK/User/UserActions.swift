@@ -14,9 +14,9 @@ public protocol UserActions {
 }
 
 public class _UserActions: UserActions {
-    let parent: _User
+    let parent: _UserModule
     
-    init(parent: _User) {
+    init(parent: _UserModule) {
         self.parent = parent
     }
     

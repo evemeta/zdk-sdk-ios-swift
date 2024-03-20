@@ -12,7 +12,6 @@ internal class WebViewCoreBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
     
     init(webview: WKWebView) {
-        print("core bridge")
         self.webview = webview
         super.init()
         self.webview.configuration.userContentController.add(self, name: "coreHandler")
@@ -39,7 +38,7 @@ internal class WebViewCoreBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            WebViewCore.logger.error("An error had occured in webview: \(errMsg)")
+            WebViewCoreModule.logger.error("An error had occured in webview: \(errMsg)")
             return
         default:
             print("unhandeled data in coreHandler")

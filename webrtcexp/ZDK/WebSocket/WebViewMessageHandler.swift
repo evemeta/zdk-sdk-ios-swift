@@ -18,6 +18,7 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
     private let js = """
     window.wsModuleInstance = webSocket.createWebSocket({
       userModule: window.userModuleInstance,
+      plugins: [webSocket.WebSocketReconnection]
     });
     
 

@@ -22,37 +22,37 @@ public enum RoomError: Error {
     case invalidParameter(reason: String)
 }
 
-public protocol Room {
+public protocol RoomModule {
     var data: RoomData { get }
     var actions: RoomActions { get }
     func addEventListener(_ delegate: RoomEvents)
 }
 
-public func createRoom(core: Core, websocket: WebSocket, user: User) -> Room {
-    return _Room(core: core, websocket: websocket, user: user)
+public func createRoomModule(core: CoreModule, websocket: WebSocketModule, user: UserModule) -> RoomModule {
+    return _RoomModule(core: core, websocket: websocket, user: user)
 }
 
-class _Room: Module<RoomEvents>, Room {
+class _RoomModule: Module<RoomEvents>, RoomModule {
     
-    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Room.self))
+    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: RoomModule.self))
     
-    let websocket: _InternalWebSocket
-    let user: _User
+    let websocket: _InternalWebSocketModule
+    let user: _UserModule
     public internal(set) lazy var actions: RoomActions = { _RoomActions(parent: self) }()
     let data: RoomData
     var webviewBridge: WebViewRoomBridgeHandler
     
-    init(core: Core, websocket: WebSocket, user: User) {
-        self.websocket = (websocket as! _InternalWebSocket)
-        self.user = (user as! _User)
+    init(core: CoreModule, websocket: WebSocketModule, user: UserModule) {
+        self.websocket = (websocket as! _InternalWebSocketModule)
+        self.user = (user as! _UserModule)
         self.data = RoomData(wsData: websocket.data)
-        self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
+        self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCoreModule).webview, data: self.data)
         super.init()
         self.setupHandlers()
     }
     
     deinit {
-        _Room.logger.debug("deinit")
+        _RoomModule.logger.debug("deinit")
     }
     
     

@@ -23,7 +23,7 @@ extension CorePeerConnection {
                     do {
                         try await self.peerConnection.add(candidate)
                     }catch{
-                        fatalError("failed to add icecandidate to peerconnection: \(error)")
+                        _ConferenceModule.logger.error("failed to add icecandidate to peerconnection: \(error)")
                     }
                 }
             }
@@ -42,7 +42,7 @@ extension CorePeerConnection {
                     do {
                         try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
                     }catch{
-                        fatalError("failed to send icecandidate: \(error)")
+                        _ConferenceModule.logger.error("failed to send icecandidate: \(error)")
                     }
                 }
             }

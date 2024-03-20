@@ -12,9 +12,9 @@ public protocol DeviceActions {
 }
 
 public class _DeviceActions: DeviceActions {
-    let parent: Device
+    let parent: DeviceModule
     
-    init(parent: Device) {
+    init(parent: DeviceModule) {
         self.parent = parent
     }
     
@@ -27,10 +27,10 @@ public class _DeviceActions: DeviceActions {
         case .notDetermined:
             let granted = await AVCaptureDevice.requestAccess(for: type)
             if !granted {
-                throw DevicePermissionError.userDenied
+                throw DeviceError.permissionUserDenied
             }
         default:
-            throw DevicePermissionError.previouslyDenied
+            throw DeviceError.permissionPreviouslyDenied
         }
     }
 }

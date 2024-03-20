@@ -8,7 +8,7 @@
 import Foundation
 import zdkpb
 
-extension _Room {
+extension _RoomModule {
     
     func setupHandlers(){
         [
@@ -20,7 +20,7 @@ extension _Room {
     }
     
     private func handleInvokeRoomActionPacket(_ packet: Room_Rooms_Public_Server_V1_InvokeRoomActionPacket){
-        _Room.logger.debug("handleInvokeRoomActionPacket")
+        _RoomModule.logger.debug("handleInvokeRoomActionPacket")
         let customRoomPacket = CustomRoomPacket(userId: packet.userID, name: packet.name, data: packet.data)
         self.events.forEach { delegate in
             delegate.onCustomRoomPacket(customRoomPacket)
@@ -29,7 +29,7 @@ extension _Room {
     }
     
     private func handleKickMemberPacket(_ packet: Room_Members_Public_Server_V1_KickMemberPacket){
-        _Room.logger.debug("handleKickMemberPacket")
+        _RoomModule.logger.debug("handleKickMemberPacket")
         defer {
             self.events.forEach { delegate in
                 delegate.onUserKicked(packet)
@@ -39,7 +39,7 @@ extension _Room {
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
-        _Room.logger.debug("handleRoomJoinPacket")
+        _RoomModule.logger.debug("handleRoomJoinPacket")
         defer {
             self.events.forEach { delegate in
                 delegate.onUserEntered(packet)
@@ -54,7 +54,7 @@ extension _Room {
     }
     
     private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
-        _Room.logger.debug("handleRoomLeavePacket")
+        _RoomModule.logger.debug("handleRoomLeavePacket")
         defer {
             self.events.forEach { delegate in
                 delegate.onUserLeft(packet)

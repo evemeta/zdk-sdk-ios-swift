@@ -16,9 +16,9 @@ public protocol ConferenceActions {
 
 class _ConferenceActions: ConferenceActions {
     
-    let parent: _Conference
+    let parent: _ConferenceModule
     
-    init(parent: _Conference) {
+    init(parent: _ConferenceModule) {
         self.parent = parent
     }
     
@@ -35,7 +35,7 @@ class _ConferenceActions: ConferenceActions {
                                 do {
                                     try await receiver.connect()
                                 } catch {
-                                    _Conference.logger.error("[receiver] failed to connect with sfu: \(error)")
+                                    _ConferenceModule.logger.error("[receiver] failed to connect with sfu: \(error)")
                                     receiver.close()
                                     self.parent.data.receiver = nil
                                 }
@@ -51,7 +51,7 @@ class _ConferenceActions: ConferenceActions {
                                 do {
                                     try await sender.connect()
                                 } catch {
-                                    _Conference.logger.error("[sender] failed to connect with sfu: \(error)")
+                                    _ConferenceModule.logger.error("[sender] failed to connect with sfu: \(error)")
                                     sender.close()
                                     self.parent.data.sender = nil
                                 }

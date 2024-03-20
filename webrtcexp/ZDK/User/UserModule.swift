@@ -12,17 +12,17 @@ import os
 import Combine
 import WebKit
 
-public protocol User {
+public protocol UserModule {
     var data: UserData { get }
     var actions: UserActions { get }
 }
 
-public func createUser(core: Core) -> User {
-    return _User(core: core)
+public func createUserModule(core: CoreModule) -> UserModule {
+    return _UserModule(core: core)
 }
 
-class _User: Module<UserEvents>, User {
-    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
+class _UserModule: Module<UserEvents>, UserModule {
+    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: UserModule.self))
     
     let _data: UserData
     public internal(set) lazy var actions: UserActions = { _UserActions(parent: self) }()
@@ -34,9 +34,9 @@ class _User: Module<UserEvents>, User {
         }
     }
     
-    init(core: Core) {
+    init(core: CoreModule) {
         self._data = UserData(coreData: core.data)
-        self.webviewBridge = WebViewUserBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
+        self.webviewBridge = WebViewUserBridgeHandler(webview: (core as! WebViewCoreModule).webview, data: self._data)
     }
     
 }

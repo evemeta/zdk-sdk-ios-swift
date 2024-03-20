@@ -11,11 +11,11 @@ import WebRTC
 import zdkpb
 
 struct ContentView: View {
-    private let websocket: WebSocket
-    private let device: Device
-    private let conference: Conference
-    private let user: User
-    private let room: Room
+    private let websocket: WebSocketModule
+    private let device: DeviceModule
+    private let conference: ConferenceModule
+    private let user: UserModule
+    private let room: RoomModule
     
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
@@ -32,7 +32,7 @@ struct ContentView: View {
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
 
-    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room) {
+    init(_ websocket: WebSocketModule, _ device: DeviceModule, _ conference: ConferenceModule, _ user: UserModule, _ room: RoomModule) {
         self.websocket = websocket
         self.device = device
         self.conference = conference

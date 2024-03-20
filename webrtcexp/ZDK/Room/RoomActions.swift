@@ -20,9 +20,9 @@ public protocol RoomActions {
 
 class _RoomActions: RoomActions {
     
-    let parent: _Room
+    let parent: _RoomModule
     
-    init(parent: _Room) {
+    init(parent: _RoomModule) {
         self.parent = parent
     }
     

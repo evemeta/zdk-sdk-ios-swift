@@ -31,6 +31,7 @@ public struct AudioConstraints {
 }
 
 public protocol AudioDeviceActions {
+    func setSpeaker(speakerType: SpeakerType) throws
     func muteMic()
     func unmuteMic()
     func turnOffMic()
@@ -45,6 +46,15 @@ extension _DeviceActions: AudioDeviceActions {
     private func createLocalAudioTrack(constraints: AudioConstraints = AudioConstraints()) -> RTCAudioTrack {
         let audioSource = self.parent.data.factory.audioSource(with: constraints.toRTCMediaConstraints())
         return self.parent.data.factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
+    }
+    
+    public func setSpeaker(speakerType: SpeakerType) throws {
+        if self.parent.data.customAudioDevice != nil {
+            throw DeviceError.notSupportedWithCustomAudioDevice
+        }
+        
+        self.parent.data.selectedSpeaker = speakerType
+        (self.parent as! _DeviceModule).updateAudioSession()
     }
     
     public func muteMic(){

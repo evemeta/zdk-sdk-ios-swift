@@ -10,7 +10,7 @@ import Combine
 
 
 
-public protocol Core {
+public protocol CoreModule {
     var serviceConfiguration: ServiceConfiguration { get }
     var data: CoreData { get }
 }
