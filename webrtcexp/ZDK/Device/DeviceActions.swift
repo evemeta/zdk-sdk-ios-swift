@@ -12,9 +12,9 @@ public protocol DeviceActions {
 }
 
 public class _DeviceActions: DeviceActions {
-    let parent: DeviceModule
+    let parent: _DeviceModule
     
-    init(parent: DeviceModule) {
+    init(parent: _DeviceModule) {
         self.parent = parent
     }
     

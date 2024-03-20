@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AVFoundation
 import WebRTC
 import Combine
 import os
@@ -14,19 +15,8 @@ public enum DeviceError: Error {
     case permissionUserDenied
     case permissionPreviouslyDenied
     case deviceUnavailable
+    case deviceNotFound
     case notSupportedWithCustomAudioDevice
-}
-
-public struct Camera {
-    let deviceId: String
-    let name: String
-    internal let device: AVCaptureDevice
-
-    init(device: AVCaptureDevice) {
-        self.deviceId = device.uniqueID
-        self.name = device.localizedName
-        self.device = device
-    }
 }
 
 private let x = RTCInitializeSSL()
@@ -53,8 +43,7 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
     
     let serialQueue = DispatchQueue(label: "serial")
     let _data: DeviceData
-    private let rtcAudioSession =  RTCAudioSession.sharedInstance()
-    private let audioSession =  AVAudioSession.sharedInstance()
+    let rtcAudioSession =  RTCAudioSession.sharedInstance()
     public internal(set) lazy var actions: CombinedDeviceActions = { _DeviceActions(parent: self) }()
     
     var data: DeviceData {
@@ -65,6 +54,7 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
     
     init(customAudioDevice: RTCAudioDevice? = nil) throws {
         self._data = DeviceData(customAudioDevice)
+        
         self._data.availableCameras = AVCaptureDevice.DiscoverySession(
             deviceTypes: [
                 .builtInWideAngleCamera,
@@ -86,8 +76,50 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
         }
         super.init()
         self.updateAudioSession()
-
+        
+        let nc = NotificationCenter.default
+        nc.addObserver(self, selector: #selector(handleCamerasUpdated), name: NSNotification.Name.AVCaptureDeviceWasConnected, object: nil)
+        nc.addObserver(self, selector: #selector(handleMicrophonesUpdated), name: AVAudioSession.routeChangeNotification, object: nil)
     }
+    
+    @objc private func handleCamerasUpdated(notification: Notification) {
+        self._data.availableCameras = AVCaptureDevice.DiscoverySession(
+            deviceTypes: [
+                .builtInWideAngleCamera,
+                .builtInTelephotoCamera,
+                .external
+            ],
+            mediaType: .video,
+            position: .unspecified).devices.map { Camera(device: $0) }
+        
+        self.events.forEach { delegate in
+            delegate.onCameraListChange(cameras: self._data.availableCameras)
+        }
+    }
+    
+    @objc private func handleMicrophonesUpdated(notification: Notification) {
+        self.data.availableMicrophones = (self.rtcAudioSession.session.availableInputs ?? [AVAudioSessionPortDescription]()).map({ audioDesc in
+            Microphone(device: audioDesc)
+        })
+        
+        self.events.forEach { delegate in
+            delegate.onMicrophoneListChange(microphones: self.data.availableMicrophones)
+        }
+        
+        let currentInput = self.rtcAudioSession.session.currentRoute.inputs.first
+        if currentInput?.uid != self.data.selectedMicrophone?.deviceId {
+            let oldDevice = self.data.selectedMicrophone
+            self.data.selectedMicrophone = self.data.availableMicrophones.first(where: { mic in
+                mic.deviceId == currentInput?.uid
+            })
+            print("changed to new input device: \(self.data.selectedMicrophone)")
+            
+            self.events.forEach { delegate in
+                delegate.onMicrophoneDeviceChange(oldDevice: oldDevice, currentDevice: self.data.selectedMicrophone!, changedBySystem: true)
+            }
+        }
+    }
+
     
     func updateAudioSession() {
 //        do {
@@ -104,6 +136,7 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
 ////        self.rtcAudioSession.
 //        print(self.rtcAudioSession.currentRoute)
 ////        self.rtcAudioSession.setOutputDataSource(AVAudioSessionDataSourceDescription)
+        
         self.rtcAudioSession.lockForConfiguration()
         do{
             let config = RTCAudioSessionConfiguration.webRTC()
@@ -111,11 +144,19 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
             config.categoryOptions = self._data.selectedSpeaker == .earSpeaker ? [.allowBluetooth, .allowBluetoothA2DP] : [.allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker]
             config.mode = AVAudioSession.Mode.voiceChat.rawValue
             RTCAudioSessionConfiguration.setWebRTC(config)
+            if let selectedMicrophone = self.data.selectedMicrophone {
+                try self.rtcAudioSession.setPreferredInput(selectedMicrophone.device)
+            }
             try self.rtcAudioSession.setConfiguration(config, active: true)
         }catch{
             _DeviceModule.logger.error("Error changing AVAudioSession category: \(error)")
         }
         self.rtcAudioSession.unlockForConfiguration()
+    }
+    
+    override func destroy() {
+        NotificationCenter.default.removeObserver(self)
+        super.destroy()
     }
     
 }

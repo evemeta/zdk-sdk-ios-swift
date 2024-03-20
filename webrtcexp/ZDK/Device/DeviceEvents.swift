@@ -10,10 +10,14 @@ import zdkpb
 import Combine
 
 public protocol DeviceEvents: AnyObject {
-    
+    func onCameraListChange(cameras: [Camera])
+    func onMicrophoneListChange(microphones: [Microphone])
+    func onMicrophoneDeviceChange(oldDevice: Microphone?, currentDevice: Microphone, changedBySystem: Bool)
 }
 
 public extension DeviceEvents {
-    
+    func onCameraListChange(cameras: [Camera]) {}
+    func onMicrophoneListChange(microphones: [Microphone]) {}
+    func onMicrophoneDeviceChange(oldDevice: Microphone?, currentDevice: Microphone, changedBySystem: Bool) {}
 }
 

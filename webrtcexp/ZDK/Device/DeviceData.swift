@@ -10,6 +10,36 @@ import WebRTC
 import Combine
 import os
 
+public struct Camera {
+    var deviceId: String {
+        get { device.uniqueID }
+    }
+    var name: String {
+        get { device.localizedName }
+    }
+    
+    internal let device: AVCaptureDevice
+
+    internal init(device: AVCaptureDevice) {
+        self.device = device
+    }
+}
+
+public struct Microphone {
+    var deviceId: String {
+        get { device.uid }
+    }
+    var name: String {
+        get { device.portName }
+    }
+    
+    internal let device: AVAudioSessionPortDescription
+
+    internal init(device: AVAudioSessionPortDescription) {
+        self.device = device
+    }
+}
+
 public enum SpeakerType {
     case earSpeaker
     case speaker
@@ -21,7 +51,9 @@ public class DeviceData {
     @Published public internal(set) var localVideoTrack: RTCVideoTrack? = nil
     @Published var localVideoMuted: Bool = false
     @Published public internal(set) var availableCameras: [Camera] = []
+    @Published public internal(set) var availableMicrophones: [Microphone] = []
     @Published var selectedCamera: AVCaptureDevice? = nil
+    @Published public internal(set) var selectedMicrophone: Microphone? = nil
     @Published var deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
         .video: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined),
         .audio: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined)

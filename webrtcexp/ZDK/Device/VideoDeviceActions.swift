@@ -87,7 +87,6 @@ extension _DeviceActions: VideoDeviceActions {
         return (capturer, track)
     }
 
-
     public func muteCam(){
         if let track = self.parent.data.localVideoTrack {
             track.isEnabled = false
