@@ -59,7 +59,7 @@ class _Conference : Module<ConferenceEvents>, Conference {
         self.webviewBridge = WebViewConferenceProxyBridgeHandler(webview: (core as! WebViewCore).webview, data: self.data)
         
         self.startMembersWithMediaManager()
-        self.startConnectionManager()
+        //self.startConnectionManager()
         self.startStreamsManager()
     }
     

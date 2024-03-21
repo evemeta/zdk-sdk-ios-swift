@@ -8,14 +8,6 @@
 import SwiftUI
 import Combine
 
-func createDeviceClass() -> Device {
-    do {
-        return try createDevice();
-    } catch {
-        fatalError("failed to init device module")
-    }
-}
-
 let zdk: ZDK = ZDK(host: "dev.zu.casa")
 let user: User = zdk.user
 let websocket: WebSocket = zdk.websocket

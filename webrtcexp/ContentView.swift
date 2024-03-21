@@ -173,10 +173,10 @@ struct ContentView: View {
                 Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
                 Text("---- Room ----")
                 Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
-                Text("---- CHATS ----")
-                Text("MODULE STATUS: \(chatsIds.count)").onReceive(chat.data.chatsIds.receive(on: DispatchQueue.main)){ x in self.chatsIds = x}
-                Text("---- ROOM CHAT ID ----")
-                Text("MODULE STATUS: \((roomChatId != nil ? roomChatId! : ""))").onReceive(roomChat.data.chatId.receive(on: DispatchQueue.main)){ x in self.roomChatId = x}
+//                Text("---- CHATS ----")
+//                Text("MODULE STATUS: \(chatsIds.count)").onReceive(chat.data.chatsIds.receive(on: DispatchQueue.main)){ x in self.chatsIds = x}
+//                Text("---- ROOM CHAT ID ----")
+//                Text("MODULE STATUS: \((roomChatId != nil ? roomChatId! : ""))").onReceive(roomChat.data.chatId.receive(on: DispatchQueue.main)){ x in self.roomChatId = x}
                 TextField("Enter roomId", text: $roomId)
                     .disableAutocorrection(true)
                     .border(.secondary)
