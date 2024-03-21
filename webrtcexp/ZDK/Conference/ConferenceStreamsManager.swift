@@ -10,7 +10,8 @@ import zdkpb
 import Combine
 import Nanoseconds
 
-extension _Conference {
+extension _ConferenceModule {
+    
     func startStreamsManager() {
         let statusPublisher = self.data.$conferenceSyncStatuses
             .map({ conferenceSyncStatuses in
@@ -19,36 +20,35 @@ extension _Conference {
             .removeDuplicates()
             .eraseToAnyPublisher()
         
-        let streamsManager = ConferenceStreamsManager(conference: self)
-        streamsManager
+        self.streamsManager
             .startFetcher(statusPublisher: statusPublisher)
             .sink { completion in
-                _Conference.logger.debug("ConferenceStreamsManager completion ->")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager completion ->")
                 switch completion{
                 case .finished:
-                    _Conference.logger.debug("ConferenceStreamsManager finished")
+                    _ConferenceModule.logger.debug("ConferenceStreamsManager finished")
                     break
                 case .failure(let error):
-                    _Conference.logger.error("ConferenceStreamsManager finished with failure \(error)")
+                    _ConferenceModule.logger.error("ConferenceStreamsManager finished with failure \(error)")
                     break
                 }
             } receiveValue: { _ in
-                _Conference.logger.debug("ConferenceStreamsManager receiveValue!!!!!!!!!!")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
         
-        streamsManager.startPacketProcessor(statusPublisher: statusPublisher)
+        self.streamsManager.startPacketProcessor(statusPublisher: statusPublisher)
             .sink { completion in
-                _Conference.logger.debug("ConferenceStreamsManager streams completion ->")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager streams completion ->")
                 switch completion{
                 case .finished:
-                    _Conference.logger.debug("ConferenceStreamsManager streams finished")
+                    _ConferenceModule.logger.debug("ConferenceStreamsManager streams finished")
                     break
                 case .failure(let error):
-                    _Conference.logger.error("ConferenceStreamsManager streams finished with failure \(error)")
+                    _ConferenceModule.logger.error("ConferenceStreamsManager streams finished with failure \(error)")
                     break
                 }
             } receiveValue: { (_) in
-                _Conference.logger.debug("ConferenceStreamsManager streams receiveValue!!!!!!!!!!")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager streams receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
 
     }
@@ -57,11 +57,31 @@ extension _Conference {
 }
 
 class ConferenceStreamsManager {
-    private let conference: _Conference
+    private let conference: _ConferenceModule
     private var lastUpdate = Date()
     
-    init(conference: _Conference) {
+    init(conference: _ConferenceModule) {
         self.conference = conference
+    }
+    
+    func handleMemberKick(userId: String){
+        self.conference.data.streams.value
+            .filter { value in
+                value.userID == userId
+            }
+            .map { value in
+                Room_Streams_Public_Server_V1_DeleteStreamPacket.with {
+                    $0.id = value.id
+                    $0.roomID = value.roomID
+                    $0.timeframe = .with({
+                        $0.commence = 0
+                        $0.complete = 0
+                    })
+                }
+            }
+            .forEach { packet in
+                self.conference.data.streamPackets.send(.delete(packet))
+            }
     }
     
     func loadInitialState() -> Future<[Room_Streams_Public_Server_V1_Stream], Error> {
@@ -90,18 +110,16 @@ class ConferenceStreamsManager {
     func startFetcher(statusPublisher: AnyPublisher<SyncStatus, Never>) -> AnyPublisher<Void, Error> {
         return Publishers.CombineLatest(self.conference.data.roomData.$status, statusPublisher)
             .debounce(for: .milliseconds(100), scheduler: self.conference.serialQueue)
-            .filter { (roomStatus, streamStatus) in
-                roomStatus == .ready && streamStatus == .unknown
+            .filter { (roomStatus, status) in
+                roomStatus == .ready && status == .unknown
             }
-            .map({ (roomStatus, streamStatus) in
+            .map({ (roomStatus, status) in
                 return roomStatus
             })
-//            .removeDuplicates()
             .flatMap(maxPublishers: .max(1), { (_) in
                 return Just("")
                     .setFailureType(to: Error.self)
                     .tap {
-                        _Conference.logger.debug("ConferenceStreamsManager loading....")
                         let oldStatues = self.conference.data.conferenceSyncStatuses
                         self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .loading, connections: oldStatues.connections)
                     }
@@ -111,7 +129,6 @@ class ConferenceStreamsManager {
                     .tap { (streams) in
                         let oldStatues = self.conference.data.conferenceSyncStatuses
                         self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: oldStatues.connections)
-                        _Conference.logger.debug("ConferenceStreamsManager streams: \(streams)")
                         self.lastUpdate = Date()
                         self.conference.data.streams.value = streams
                     }
@@ -125,74 +142,53 @@ class ConferenceStreamsManager {
     func startPacketProcessor(statusPublisher: AnyPublisher<SyncStatus, Never>) -> AnyPublisher<Void, Error> {
         return self.conference.data.streamPackets
             .receive(on: self.conference.serialQueue)
-            .controlBuffer(statusPublisher) { streamsStatus in
-                _Conference.logger.debug("conference sync status changed: \(streamsStatus.rawValue)")
-                return streamsStatus == .idle ? .Passthrough : .Buffer
+            .controlBuffer(statusPublisher) { status in
+                return status == .idle ? .Passthrough : .Buffer
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
-            .tap { (streamPackets: [StreamPacket]) in
-                var streams = self.conference.data.streams.value
-                streamPackets.forEach { streamPacket in
+            .tap { (packets: [StreamPacket]) in
+                var values = self.conference.data.streams.value
+                packets.forEach { streamPacket in
                     switch streamPacket {
                     case .delete(let deletePacket):
-                        print("deletePacket: \n\(deletePacket)")
-                        var streamIndex = streams.firstIndex{ stream in
-                            return stream.id == deletePacket.id
-                        }
-                        
-                        guard var streamIndex = streamIndex else {
+                        guard let index = (values.firstIndex{ value in return value.id == deletePacket.id }) else {
                             return
                         }
                         
-                        streams.remove(at: streamIndex)
-                        print("stream deleted")
+                        values.remove(at: index)
                         break
                     case .update(let updatePacket):
-                        print("updatePacket: \n\(updatePacket)")
                         let update = updatePacket.timeframe.complete.fromUnixNanoToDate
-                        print("u  \(update.timeIntervalSince1970)")
-                        print("lu \(self.lastUpdate.timeIntervalSince1970)")
-                        
                         if update < self.lastUpdate {
                             return
                         }
                         
-                        var streamIndex = streams.firstIndex{ stream in
-                            return stream.id == updatePacket.id
-                        }
-                        
-                        guard var streamIndex = streamIndex else {
+                        guard let index = (values.firstIndex{ value in return value.id == updatePacket.id }) else {
                             return
                         }
-           
                         
                         let newUpdateTime = Int64(update.timeIntervalSince1970.milliseconds)
-                        if streams[streamIndex].updateTime > newUpdateTime {
+                        if values[index].updateTime > newUpdateTime {
                             return
                         }
                         
-                        streams[streamIndex].status = updatePacket.status.value
-                        streams[streamIndex].updateTime = newUpdateTime
-                        print("stream updated")
-                        
-                        
-                        
+                        values[index].status = updatePacket.status.value
+                        values[index].updateTime = newUpdateTime
                         break
                     case .create(let createPacket):
-                        print("createPacket: \n\(createPacket)")
-                        var streamIndex = streams.firstIndex{ stream in
-                            return stream.id == createPacket.stream.id
+                        let index = values.firstIndex{ value in
+                            return value.id == createPacket.stream.id
                         }
                         
-                        if streamIndex != nil {
+                        if index != nil {
                             return
                         }
                         
-                        streams.append(createPacket.stream)
+                        values.append(createPacket.stream)
                         break
                     }
                 }
-                self.conference.data.streams.value = streams
+                self.conference.data.streams.value = values
             }
             .map({ _ in
                 return ()

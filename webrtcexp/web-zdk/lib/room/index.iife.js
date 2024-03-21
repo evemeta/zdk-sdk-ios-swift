@@ -1,34 +1,5334 @@
-var room=function(fe){"use strict";var Qi=function(i,e){return Qi=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(t,n){t.__proto__=n}||function(t,n){for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(t[r]=n[r])},Qi(i,e)};function dt(i,e){if(typeof e!="function"&&e!==null)throw new TypeError("Class extends value "+String(e)+" is not a constructor or null");Qi(i,e);function t(){this.constructor=i}i.prototype=e===null?Object.create(e):(t.prototype=e.prototype,new t)}function Mu(i,e,t,n){function r(o){return o instanceof t?o:new t(function(c){c(o)})}return new(t||(t=Promise))(function(o,c){function s(u){try{a(n.next(u))}catch(d){c(d)}}function l(u){try{a(n.throw(u))}catch(d){c(d)}}function a(u){u.done?o(u.value):r(u.value).then(s,l)}a((n=n.apply(i,e||[])).next())})}function aa(i,e){var t={label:0,sent:function(){if(o[0]&1)throw o[1];return o[1]},trys:[],ops:[]},n,r,o,c;return c={next:s(0),throw:s(1),return:s(2)},typeof Symbol=="function"&&(c[Symbol.iterator]=function(){return this}),c;function s(a){return function(u){return l([a,u])}}function l(a){if(n)throw new TypeError("Generator is already executing.");for(;c&&(c=0,a[0]&&(t=0)),t;)try{if(n=1,r&&(o=a[0]&2?r.return:a[0]?r.throw||((o=r.return)&&o.call(r),0):r.next)&&!(o=o.call(r,a[1])).done)return o;switch(r=0,o&&(a=[a[0]&2,o.value]),a[0]){case 0:case 1:o=a;break;case 4:return t.label++,{value:a[1],done:!1};case 5:t.label++,r=a[1],a=[0];continue;case 7:a=t.ops.pop(),t.trys.pop();continue;default:if(o=t.trys,!(o=o.length>0&&o[o.length-1])&&(a[0]===6||a[0]===2)){t=0;continue}if(a[0]===3&&(!o||a[1]>o[0]&&a[1]<o[3])){t.label=a[1];break}if(a[0]===6&&t.label<o[1]){t.label=o[1],o=a;break}if(o&&t.label<o[2]){t.label=o[2],t.ops.push(a);break}o[2]&&t.ops.pop(),t.trys.pop();continue}a=e.call(i,t)}catch(u){a=[6,u],r=0}finally{n=o=0}if(a[0]&5)throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}}function Ot(i){var e=typeof Symbol=="function"&&Symbol.iterator,t=e&&i[e],n=0;if(t)return t.call(i);if(i&&typeof i.length=="number")return{next:function(){return i&&n>=i.length&&(i=void 0),{value:i&&i[n++],done:!i}}};throw new TypeError(e?"Object is not iterable.":"Symbol.iterator is not defined.")}function Et(i,e){var t=typeof Symbol=="function"&&i[Symbol.iterator];if(!t)return i;var n=t.call(i),r,o=[],c;try{for(;(e===void 0||e-- >0)&&!(r=n.next()).done;)o.push(r.value)}catch(s){c={error:s}}finally{try{r&&!r.done&&(t=n.return)&&t.call(n)}finally{if(c)throw c.error}}return o}function Bt(i,e,t){if(t||arguments.length===2)for(var n=0,r=e.length,o;n<r;n++)(o||!(n in e))&&(o||(o=Array.prototype.slice.call(e,0,n)),o[n]=e[n]);return i.concat(o||Array.prototype.slice.call(e))}function zt(i){return this instanceof zt?(this.v=i,this):new zt(i)}function Vu(i,e,t){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var n=t.apply(i,e||[]),r,o=[];return r={},c("next"),c("throw"),c("return"),r[Symbol.asyncIterator]=function(){return this},r;function c(m){n[m]&&(r[m]=function(g){return new Promise(function(N,O){o.push([m,g,N,O])>1||s(m,g)})})}function s(m,g){try{l(n[m](g))}catch(N){d(o[0][3],N)}}function l(m){m.value instanceof zt?Promise.resolve(m.value.v).then(a,u):d(o[0][2],m)}function a(m){s("next",m)}function u(m){s("throw",m)}function d(m,g){m(g),o.shift(),o.length&&s(o[0][0],o[0][1])}}function qu(i){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var e=i[Symbol.asyncIterator],t;return e?e.call(i):(i=typeof Ot=="function"?Ot(i):i[Symbol.iterator](),t={},n("next"),n("throw"),n("return"),t[Symbol.asyncIterator]=function(){return this},t);function n(o){t[o]=i[o]&&function(c){return new Promise(function(s,l){c=i[o](c),r(s,l,c.done,c.value)})}}function r(o,c,s,l){Promise.resolve(l).then(function(a){o({value:a,done:s})},c)}}function J(i){return typeof i=="function"}function Zi(i){var e=function(n){Error.call(n),n.stack=new Error().stack},t=i(e);return t.prototype=Object.create(Error.prototype),t.prototype.constructor=t,t}var er=Zi(function(i){return function(t){i(this),this.message=t?t.length+` errors occurred during unsubscription:
-`+t.map(function(n,r){return r+1+") "+n.toString()}).join(`
-  `):"",this.name="UnsubscriptionError",this.errors=t}});function kn(i,e){if(i){var t=i.indexOf(e);0<=t&&i.splice(t,1)}}var mt=function(){function i(e){this.initialTeardown=e,this.closed=!1,this._parentage=null,this._finalizers=null}return i.prototype.unsubscribe=function(){var e,t,n,r,o;if(!this.closed){this.closed=!0;var c=this._parentage;if(c)if(this._parentage=null,Array.isArray(c))try{for(var s=Ot(c),l=s.next();!l.done;l=s.next()){var a=l.value;a.remove(this)}}catch(O){e={error:O}}finally{try{l&&!l.done&&(t=s.return)&&t.call(s)}finally{if(e)throw e.error}}else c.remove(this);var u=this.initialTeardown;if(J(u))try{u()}catch(O){o=O instanceof er?O.errors:[O]}var d=this._finalizers;if(d){this._finalizers=null;try{for(var m=Ot(d),g=m.next();!g.done;g=m.next()){var N=g.value;try{ca(N)}catch(O){o=o??[],O instanceof er?o=Bt(Bt([],Et(o)),Et(O.errors)):o.push(O)}}}catch(O){n={error:O}}finally{try{g&&!g.done&&(r=m.return)&&r.call(m)}finally{if(n)throw n.error}}}if(o)throw new er(o)}},i.prototype.add=function(e){var t;if(e&&e!==this)if(this.closed)ca(e);else{if(e instanceof i){if(e.closed||e._hasParent(this))return;e._addParent(this)}(this._finalizers=(t=this._finalizers)!==null&&t!==void 0?t:[]).push(e)}},i.prototype._hasParent=function(e){var t=this._parentage;return t===e||Array.isArray(t)&&t.includes(e)},i.prototype._addParent=function(e){var t=this._parentage;this._parentage=Array.isArray(t)?(t.push(e),t):t?[t,e]:e},i.prototype._removeParent=function(e){var t=this._parentage;t===e?this._parentage=null:Array.isArray(t)&&kn(t,e)},i.prototype.remove=function(e){var t=this._finalizers;t&&kn(t,e),e instanceof i&&e._removeParent(this)},i.EMPTY=function(){var e=new i;return e.closed=!0,e}(),i}(),sa=mt.EMPTY;function la(i){return i instanceof mt||i&&"closed"in i&&J(i.remove)&&J(i.add)&&J(i.unsubscribe)}function ca(i){J(i)?i():i.unsubscribe()}var ua={onUnhandledError:null,onStoppedNotification:null,Promise:void 0,useDeprecatedSynchronousErrorHandling:!1,useDeprecatedNextContext:!1},tr={setTimeout:function(i,e){for(var t=[],n=2;n<arguments.length;n++)t[n-2]=arguments[n];var r=tr.delegate;return r?.setTimeout?r.setTimeout.apply(r,Bt([i,e],Et(t))):setTimeout.apply(void 0,Bt([i,e],Et(t)))},clearTimeout:function(i){var e=tr.delegate;return(e?.clearTimeout||clearTimeout)(i)},delegate:void 0};function fa(i){tr.setTimeout(function(){throw i})}function Gn(){}function Xn(i){i()}var nr=function(i){dt(e,i);function e(t){var n=i.call(this)||this;return n.isStopped=!1,t?(n.destination=t,la(t)&&t.add(n)):n.destination=Xu,n}return e.create=function(t,n,r){return new Jn(t,n,r)},e.prototype.next=function(t){this.isStopped||this._next(t)},e.prototype.error=function(t){this.isStopped||(this.isStopped=!0,this._error(t))},e.prototype.complete=function(){this.isStopped||(this.isStopped=!0,this._complete())},e.prototype.unsubscribe=function(){this.closed||(this.isStopped=!0,i.prototype.unsubscribe.call(this),this.destination=null)},e.prototype._next=function(t){this.destination.next(t)},e.prototype._error=function(t){try{this.destination.error(t)}finally{this.unsubscribe()}},e.prototype._complete=function(){try{this.destination.complete()}finally{this.unsubscribe()}},e}(mt),Ku=Function.prototype.bind;function ir(i,e){return Ku.call(i,e)}var zu=function(){function i(e){this.partialObserver=e}return i.prototype.next=function(e){var t=this.partialObserver;if(t.next)try{t.next(e)}catch(n){Hn(n)}},i.prototype.error=function(e){var t=this.partialObserver;if(t.error)try{t.error(e)}catch(n){Hn(n)}else Hn(e)},i.prototype.complete=function(){var e=this.partialObserver;if(e.complete)try{e.complete()}catch(t){Hn(t)}},i}(),Jn=function(i){dt(e,i);function e(t,n,r){var o=i.call(this)||this,c;if(J(t)||!t)c={next:t??void 0,error:n??void 0,complete:r??void 0};else{var s;o&&ua.useDeprecatedNextContext?(s=Object.create(t),s.unsubscribe=function(){return o.unsubscribe()},c={next:t.next&&ir(t.next,s),error:t.error&&ir(t.error,s),complete:t.complete&&ir(t.complete,s)}):c=t}return o.destination=new zu(c),o}return e}(nr);function Hn(i){fa(i)}function Gu(i){throw i}var Xu={closed:!0,next:Gn,error:Gu,complete:Gn},rr=function(){return typeof Symbol=="function"&&Symbol.observable||"@@observable"}();function It(i){return i}function Ju(){for(var i=[],e=0;e<arguments.length;e++)i[e]=arguments[e];return ha(i)}function ha(i){return i.length===0?It:i.length===1?i[0]:function(t){return i.reduce(function(n,r){return r(n)},t)}}var oe=function(){function i(e){e&&(this._subscribe=e)}return i.prototype.lift=function(e){var t=new i;return t.source=this,t.operator=e,t},i.prototype.subscribe=function(e,t,n){var r=this,o=Yu(e)?e:new Jn(e,t,n);return Xn(function(){var c=r,s=c.operator,l=c.source;o.add(s?s.call(o,l):l?r._subscribe(o):r._trySubscribe(o))}),o},i.prototype._trySubscribe=function(e){try{return this._subscribe(e)}catch(t){e.error(t)}},i.prototype.forEach=function(e,t){var n=this;return t=pa(t),new t(function(r,o){var c=new Jn({next:function(s){try{e(s)}catch(l){o(l),c.unsubscribe()}},error:o,complete:r});n.subscribe(c)})},i.prototype._subscribe=function(e){var t;return(t=this.source)===null||t===void 0?void 0:t.subscribe(e)},i.prototype[rr]=function(){return this},i.prototype.pipe=function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];return ha(e)(this)},i.prototype.toPromise=function(e){var t=this;return e=pa(e),new e(function(n,r){var o;t.subscribe(function(c){return o=c},function(c){return r(c)},function(){return n(o)})})},i.create=function(e){return new i(e)},i}();function pa(i){var e;return(e=i??ua.Promise)!==null&&e!==void 0?e:Promise}function Hu(i){return i&&J(i.next)&&J(i.error)&&J(i.complete)}function Yu(i){return i&&i instanceof nr||Hu(i)&&la(i)}function Qu(i){return J(i?.lift)}function Me(i){return function(e){if(Qu(e))return e.lift(function(t){try{return i(t,this)}catch(n){this.error(n)}});throw new TypeError("Unable to lift unknown Observable type")}}function me(i,e,t,n,r){return new Zu(i,e,t,n,r)}var Zu=function(i){dt(e,i);function e(t,n,r,o,c,s){var l=i.call(this,t)||this;return l.onFinalize=c,l.shouldUnsubscribe=s,l._next=n?function(a){try{n(a)}catch(u){t.error(u)}}:i.prototype._next,l._error=o?function(a){try{o(a)}catch(u){t.error(u)}finally{this.unsubscribe()}}:i.prototype._error,l._complete=r?function(){try{r()}catch(a){t.error(a)}finally{this.unsubscribe()}}:i.prototype._complete,l}return e.prototype.unsubscribe=function(){var t;if(!this.shouldUnsubscribe||this.shouldUnsubscribe()){var n=this.closed;i.prototype.unsubscribe.call(this),!n&&((t=this.onFinalize)===null||t===void 0||t.call(this))}},e}(nr),ef=Zi(function(i){return function(){i(this),this.name="ObjectUnsubscribedError",this.message="object unsubscribed"}}),q=function(i){dt(e,i);function e(){var t=i.call(this)||this;return t.closed=!1,t.currentObservers=null,t.observers=[],t.isStopped=!1,t.hasError=!1,t.thrownError=null,t}return e.prototype.lift=function(t){var n=new da(this,this);return n.operator=t,n},e.prototype._throwIfClosed=function(){if(this.closed)throw new ef},e.prototype.next=function(t){var n=this;Xn(function(){var r,o;if(n._throwIfClosed(),!n.isStopped){n.currentObservers||(n.currentObservers=Array.from(n.observers));try{for(var c=Ot(n.currentObservers),s=c.next();!s.done;s=c.next()){var l=s.value;l.next(t)}}catch(a){r={error:a}}finally{try{s&&!s.done&&(o=c.return)&&o.call(c)}finally{if(r)throw r.error}}}})},e.prototype.error=function(t){var n=this;Xn(function(){if(n._throwIfClosed(),!n.isStopped){n.hasError=n.isStopped=!0,n.thrownError=t;for(var r=n.observers;r.length;)r.shift().error(t)}})},e.prototype.complete=function(){var t=this;Xn(function(){if(t._throwIfClosed(),!t.isStopped){t.isStopped=!0;for(var n=t.observers;n.length;)n.shift().complete()}})},e.prototype.unsubscribe=function(){this.isStopped=this.closed=!0,this.observers=this.currentObservers=null},Object.defineProperty(e.prototype,"observed",{get:function(){var t;return((t=this.observers)===null||t===void 0?void 0:t.length)>0},enumerable:!1,configurable:!0}),e.prototype._trySubscribe=function(t){return this._throwIfClosed(),i.prototype._trySubscribe.call(this,t)},e.prototype._subscribe=function(t){return this._throwIfClosed(),this._checkFinalizedStatuses(t),this._innerSubscribe(t)},e.prototype._innerSubscribe=function(t){var n=this,r=this,o=r.hasError,c=r.isStopped,s=r.observers;return o||c?sa:(this.currentObservers=null,s.push(t),new mt(function(){n.currentObservers=null,kn(s,t)}))},e.prototype._checkFinalizedStatuses=function(t){var n=this,r=n.hasError,o=n.thrownError,c=n.isStopped;r?t.error(o):c&&t.complete()},e.prototype.asObservable=function(){var t=new oe;return t.source=this,t},e.create=function(t,n){return new da(t,n)},e}(oe),da=function(i){dt(e,i);function e(t,n){var r=i.call(this)||this;return r.destination=t,r.source=n,r}return e.prototype.next=function(t){var n,r;(r=(n=this.destination)===null||n===void 0?void 0:n.next)===null||r===void 0||r.call(n,t)},e.prototype.error=function(t){var n,r;(r=(n=this.destination)===null||n===void 0?void 0:n.error)===null||r===void 0||r.call(n,t)},e.prototype.complete=function(){var t,n;(n=(t=this.destination)===null||t===void 0?void 0:t.complete)===null||n===void 0||n.call(t)},e.prototype._subscribe=function(t){var n,r;return(r=(n=this.source)===null||n===void 0?void 0:n.subscribe(t))!==null&&r!==void 0?r:sa},e}(q),ma={now:function(){return(ma.delegate||Date).now()},delegate:void 0},tf=function(i){dt(e,i);function e(t,n){return i.call(this)||this}return e.prototype.schedule=function(t,n){return this},e}(mt),Yn={setInterval:function(i,e){for(var t=[],n=2;n<arguments.length;n++)t[n-2]=arguments[n];var r=Yn.delegate;return r?.setInterval?r.setInterval.apply(r,Bt([i,e],Et(t))):setInterval.apply(void 0,Bt([i,e],Et(t)))},clearInterval:function(i){var e=Yn.delegate;return(e?.clearInterval||clearInterval)(i)},delegate:void 0},nf=function(i){dt(e,i);function e(t,n){var r=i.call(this,t,n)||this;return r.scheduler=t,r.work=n,r.pending=!1,r}return e.prototype.schedule=function(t,n){var r;if(n===void 0&&(n=0),this.closed)return this;this.state=t;var o=this.id,c=this.scheduler;return o!=null&&(this.id=this.recycleAsyncId(c,o,n)),this.pending=!0,this.delay=n,this.id=(r=this.id)!==null&&r!==void 0?r:this.requestAsyncId(c,this.id,n),this},e.prototype.requestAsyncId=function(t,n,r){return r===void 0&&(r=0),Yn.setInterval(t.flush.bind(t,this),r)},e.prototype.recycleAsyncId=function(t,n,r){if(r===void 0&&(r=0),r!=null&&this.delay===r&&this.pending===!1)return n;n!=null&&Yn.clearInterval(n)},e.prototype.execute=function(t,n){if(this.closed)return new Error("executing a cancelled action");this.pending=!1;var r=this._execute(t,n);if(r)return r;this.pending===!1&&this.id!=null&&(this.id=this.recycleAsyncId(this.scheduler,this.id,null))},e.prototype._execute=function(t,n){var r=!1,o;try{this.work(t)}catch(c){r=!0,o=c||new Error("Scheduled action threw falsy error")}if(r)return this.unsubscribe(),o},e.prototype.unsubscribe=function(){if(!this.closed){var t=this,n=t.id,r=t.scheduler,o=r.actions;this.work=this.state=this.scheduler=null,this.pending=!1,kn(o,this),n!=null&&(this.id=this.recycleAsyncId(r,n,null)),this.delay=null,i.prototype.unsubscribe.call(this)}},e}(tf),ya=function(){function i(e,t){t===void 0&&(t=i.now),this.schedulerActionCtor=e,this.now=t}return i.prototype.schedule=function(e,t,n){return t===void 0&&(t=0),new this.schedulerActionCtor(this,e).schedule(n,t)},i.now=ma.now,i}(),rf=function(i){dt(e,i);function e(t,n){n===void 0&&(n=ya.now);var r=i.call(this,t,n)||this;return r.actions=[],r._active=!1,r}return e.prototype.flush=function(t){var n=this.actions;if(this._active){n.push(t);return}var r;this._active=!0;do if(r=t.execute(t.state,t.delay))break;while(t=n.shift());if(this._active=!1,r){for(;t=n.shift();)t.unsubscribe();throw r}},e}(ya),of=new rf(nf),af=of,_e=new oe(function(i){return i.complete()});function ba(i){return i&&J(i.schedule)}function or(i){return i[i.length-1]}function sf(i){return J(or(i))?i.pop():void 0}function ar(i){return ba(or(i))?i.pop():void 0}function lf(i,e){return typeof or(i)=="number"?i.pop():e}var ga=function(i){return i&&typeof i.length=="number"&&typeof i!="function"};function va(i){return J(i?.then)}function wa(i){return J(i[rr])}function ka(i){return Symbol.asyncIterator&&J(i?.[Symbol.asyncIterator])}function Ta(i){return new TypeError("You provided "+(i!==null&&typeof i=="object"?"an invalid object":"'"+i+"'")+" where a stream was expected. You can provide an Observable, Promise, ReadableStream, Array, AsyncIterable, or Iterable.")}function cf(){return typeof Symbol!="function"||!Symbol.iterator?"@@iterator":Symbol.iterator}var _a=cf();function Ra(i){return J(i?.[_a])}function Na(i){return Vu(this,arguments,function(){var t,n,r,o;return aa(this,function(c){switch(c.label){case 0:t=i.getReader(),c.label=1;case 1:c.trys.push([1,,9,10]),c.label=2;case 2:return[4,zt(t.read())];case 3:return n=c.sent(),r=n.value,o=n.done,o?[4,zt(void 0)]:[3,5];case 4:return[2,c.sent()];case 5:return[4,zt(r)];case 6:return[4,c.sent()];case 7:return c.sent(),[3,2];case 8:return[3,10];case 9:return t.releaseLock(),[7];case 10:return[2]}})})}function $a(i){return J(i?.getReader)}function De(i){if(i instanceof oe)return i;if(i!=null){if(wa(i))return uf(i);if(ga(i))return ff(i);if(va(i))return hf(i);if(ka(i))return Oa(i);if(Ra(i))return pf(i);if($a(i))return df(i)}throw Ta(i)}function uf(i){return new oe(function(e){var t=i[rr]();if(J(t.subscribe))return t.subscribe(e);throw new TypeError("Provided object does not correctly implement Symbol.observable")})}function ff(i){return new oe(function(e){for(var t=0;t<i.length&&!e.closed;t++)e.next(i[t]);e.complete()})}function hf(i){return new oe(function(e){i.then(function(t){e.closed||(e.next(t),e.complete())},function(t){return e.error(t)}).then(null,fa)})}function pf(i){return new oe(function(e){var t,n;try{for(var r=Ot(i),o=r.next();!o.done;o=r.next()){var c=o.value;if(e.next(c),e.closed)return}}catch(s){t={error:s}}finally{try{o&&!o.done&&(n=r.return)&&n.call(r)}finally{if(t)throw t.error}}e.complete()})}function Oa(i){return new oe(function(e){mf(i,e).catch(function(t){return e.error(t)})})}function df(i){return Oa(Na(i))}function mf(i,e){var t,n,r,o;return Mu(this,void 0,void 0,function(){var c,s;return aa(this,function(l){switch(l.label){case 0:l.trys.push([0,5,6,11]),t=qu(i),l.label=1;case 1:return[4,t.next()];case 2:if(n=l.sent(),!!n.done)return[3,4];if(c=n.value,e.next(c),e.closed)return[2];l.label=3;case 3:return[3,1];case 4:return[3,11];case 5:return s=l.sent(),r={error:s},[3,11];case 6:return l.trys.push([6,,9,10]),n&&!n.done&&(o=t.return)?[4,o.call(t)]:[3,8];case 7:l.sent(),l.label=8;case 8:return[3,10];case 9:if(r)throw r.error;return[7];case 10:return[7];case 11:return e.complete(),[2]}})})}function nt(i,e,t,n,r){n===void 0&&(n=0),r===void 0&&(r=!1);var o=e.schedule(function(){t(),r?i.add(this.schedule(null,n)):this.unsubscribe()},n);if(i.add(o),!r)return o}function Ea(i,e){return e===void 0&&(e=0),Me(function(t,n){t.subscribe(me(n,function(r){return nt(n,i,function(){return n.next(r)},e)},function(){return nt(n,i,function(){return n.complete()},e)},function(r){return nt(n,i,function(){return n.error(r)},e)}))})}function Ba(i,e){return e===void 0&&(e=0),Me(function(t,n){n.add(i.schedule(function(){return t.subscribe(n)},e))})}function yf(i,e){return De(i).pipe(Ba(e),Ea(e))}function bf(i,e){return De(i).pipe(Ba(e),Ea(e))}function gf(i,e){return new oe(function(t){var n=0;return e.schedule(function(){n===i.length?t.complete():(t.next(i[n++]),t.closed||this.schedule())})})}function vf(i,e){return new oe(function(t){var n;return nt(t,e,function(){n=i[_a](),nt(t,e,function(){var r,o,c;try{r=n.next(),o=r.value,c=r.done}catch(s){t.error(s);return}c?t.complete():t.next(o)},0,!0)}),function(){return J(n?.return)&&n.return()}})}function Ia(i,e){if(!i)throw new Error("Iterable cannot be null");return new oe(function(t){nt(t,e,function(){var n=i[Symbol.asyncIterator]();nt(t,e,function(){n.next().then(function(r){r.done?t.complete():t.next(r.value)})},0,!0)})})}function wf(i,e){return Ia(Na(i),e)}function kf(i,e){if(i!=null){if(wa(i))return yf(i,e);if(ga(i))return gf(i,e);if(va(i))return bf(i,e);if(ka(i))return Ia(i,e);if(Ra(i))return vf(i,e);if($a(i))return wf(i,e)}throw Ta(i)}function St(i,e){return e?kf(i,e):De(i)}function Ue(){for(var i=[],e=0;e<arguments.length;e++)i[e]=arguments[e];var t=ar(i);return St(i,t)}function Tf(i,e){var t=J(i)?i:function(){return i},n=function(r){return r.error(t())};return new oe(e?function(r){return e.schedule(n,0,r)}:n)}var _f=Zi(function(i){return function(){i(this),this.name="EmptyError",this.message="no elements in sequence"}});function Tn(i,e){var t=typeof e=="object";return new Promise(function(n,r){var o=new Jn({next:function(c){n(c),o.unsubscribe()},error:r,complete:function(){t?n(e.defaultValue):r(new _f)}});i.subscribe(o)})}function Rf(i){return i instanceof Date&&!isNaN(i)}function K(i,e){return Me(function(t,n){var r=0;t.subscribe(me(n,function(o){n.next(i.call(e,o,r++))}))})}var Nf=Array.isArray;function $f(i,e){return Nf(e)?i.apply(void 0,Bt([],Et(e))):i(e)}function Of(i){return K(function(e){return $f(i,e)})}var Ef=Array.isArray,Bf=Object.getPrototypeOf,If=Object.prototype,Sf=Object.keys;function Df(i){if(i.length===1){var e=i[0];if(Ef(e))return{args:e,keys:null};if(Uf(e)){var t=Sf(e);return{args:t.map(function(n){return e[n]}),keys:t}}}return{args:i,keys:null}}function Uf(i){return i&&typeof i=="object"&&Bf(i)===If}function Pf(i,e){return i.reduce(function(t,n,r){return t[n]=e[r],t},{})}function Sa(){for(var i=[],e=0;e<arguments.length;e++)i[e]=arguments[e];var t=ar(i),n=sf(i),r=Df(i),o=r.args,c=r.keys;if(o.length===0)return St([],t);var s=new oe(Af(o,t,c?function(l){return Pf(c,l)}:It));return n?s.pipe(Of(n)):s}function Af(i,e,t){return t===void 0&&(t=It),function(n){Da(e,function(){for(var r=i.length,o=new Array(r),c=r,s=r,l=function(u){Da(e,function(){var d=St(i[u],e),m=!1;d.subscribe(me(n,function(g){o[u]=g,m||(m=!0,s--),s||n.next(t(o.slice()))},function(){--c||n.complete()}))},n)},a=0;a<r;a++)l(a)},n)}}function Da(i,e,t){i?nt(t,i,e):e()}function jf(i,e,t,n,r,o,c,s){var l=[],a=0,u=0,d=!1,m=function(){d&&!l.length&&!a&&e.complete()},g=function(O){return a<n?N(O):l.push(O)},N=function(O){o&&e.next(O),a++;var _=!1;De(t(O,u++)).subscribe(me(e,function(j){r?.(j),o?g(j):e.next(j)},function(){_=!0},void 0,function(){if(_)try{a--;for(var j=function(){var I=l.shift();c?nt(e,c,function(){return N(I)}):N(I)};l.length&&a<n;)j();m()}catch(I){e.error(I)}}))};return i.subscribe(me(e,g,function(){d=!0,m()})),function(){s?.()}}function Ve(i,e,t){return t===void 0&&(t=1/0),J(e)?Ve(function(n,r){return K(function(o,c){return e(n,o,r,c)})(De(i(n,r)))},t):(typeof e=="number"&&(t=e),Me(function(n,r){return jf(n,r,i,t)}))}function xf(i){return i===void 0&&(i=1/0),Ve(It,i)}function Lf(i){return new oe(function(e){De(i()).subscribe(e)})}function Ua(i,e,t){i===void 0&&(i=0),t===void 0&&(t=af);var n=-1;return e!=null&&(ba(e)?t=e:n=e),new oe(function(r){var o=Rf(i)?+i-t.now():i;o<0&&(o=0);var c=0;return t.schedule(function(){r.closed||(r.next(c++),0<=n?this.schedule(void 0,n):r.complete())},o)})}function Dt(){for(var i=[],e=0;e<arguments.length;e++)i[e]=arguments[e];var t=ar(i),n=lf(i,1/0),r=i;return r.length?r.length===1?De(r[0]):xf(n)(St(r,t)):_e}function it(i,e){return Me(function(t,n){var r=0;t.subscribe(me(n,function(o){return i.call(e,o,r++)&&n.next(o)}))})}function sr(i,e){return Me(function(t,n){var r=[];De(i).subscribe(me(n,function(o){var c=[];r.push(c);var s=new mt,l=function(){kn(r,c),n.next(c),s.unsubscribe()};s.add(De(e(o)).subscribe(me(n,l,Gn)))},Gn)),t.subscribe(me(n,function(o){var c,s;try{for(var l=Ot(r),a=l.next();!a.done;a=l.next()){var u=a.value;u.push(o)}}catch(d){c={error:d}}finally{try{a&&!a.done&&(s=l.return)&&s.call(l)}finally{if(c)throw c.error}}},function(){for(;r.length>0;)n.next(r.shift());n.complete()}))})}function Cf(i,e){return e===void 0&&(e=It),i=i??Ff,Me(function(t,n){var r,o=!0;t.subscribe(me(n,function(c){var s=e(c);(o||!i(r,s))&&(o=!1,r=s,n.next(c))}))})}function Ff(i,e){return i===e}function Wf(i){i===void 0&&(i=1/0);var e;i&&typeof i=="object"?e=i:e={count:i};var t=e.count,n=t===void 0?1/0:t,r=e.delay,o=e.resetOnSuccess,c=o===void 0?!1:o;return n<=0?It:Me(function(s,l){var a=0,u,d=function(){var m=!1;u=s.subscribe(me(l,function(g){c&&(a=0),l.next(g)},void 0,function(g){if(a++<n){var N=function(){u?(u.unsubscribe(),u=null,d()):m=!0};if(r!=null){var O=typeof r=="number"?Ua(r):De(r(g,a)),_=me(l,function(){_.unsubscribe(),N()},function(){l.complete()});O.subscribe(_)}else N()}else l.error(g)})),m&&(u.unsubscribe(),u=null,d())};d()})}function yt(i,e){return Me(function(t,n){var r=null,o=0,c=!1,s=function(){return c&&!r&&n.complete()};t.subscribe(me(n,function(l){r?.unsubscribe();var a=0,u=o++;De(i(l,u)).subscribe(r=me(n,function(d){return n.next(e?e(l,d,u,a++):d)},function(){r=null,s()}))},function(){c=!0,s()}))})}function ye(i,e,t){var n=J(i)||e||t?{next:i,error:e,complete:t}:i;return n?Me(function(r,o){var c;(c=n.subscribe)===null||c===void 0||c.call(n);var s=!0;r.subscribe(me(o,function(l){var a;(a=n.next)===null||a===void 0||a.call(n,l),o.next(l)},function(){var l;s=!1,(l=n.complete)===null||l===void 0||l.call(n),o.complete()},function(l){var a;s=!1,(a=n.error)===null||a===void 0||a.call(n,l),o.error(l)},function(){var l,a;s&&((l=n.unsubscribe)===null||l===void 0||l.call(n)),(a=n.finalize)===null||a===void 0||a.call(n)}))}):It}function Gt(i){return e=>{const t=i.subscribe(e);return t.unsubscribe.bind(t)}}function Pa(i){let e=typeof i;if(e=="object"){if(Array.isArray(i))return"array";if(i===null)return"null"}return e}function Mf(i){return i!==null&&typeof i=="object"&&!Array.isArray(i)}let rt="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""),Qn=[];for(let i=0;i<rt.length;i++)Qn[rt[i].charCodeAt(0)]=i;Qn["-".charCodeAt(0)]=rt.indexOf("+"),Qn["_".charCodeAt(0)]=rt.indexOf("/");function Aa(i){let e=i.length*3/4;i[i.length-2]=="="?e-=2:i[i.length-1]=="="&&(e-=1);let t=new Uint8Array(e),n=0,r=0,o,c=0;for(let s=0;s<i.length;s++){if(o=Qn[i.charCodeAt(s)],o===void 0)switch(i[s]){case"=":r=0;case`
-`:case"\r":case"	":case" ":continue;default:throw Error("invalid base64 string.")}switch(r){case 0:c=o,r=1;break;case 1:t[n++]=c<<2|(o&48)>>4,c=o,r=2;break;case 2:t[n++]=(c&15)<<4|(o&60)>>2,c=o,r=3;break;case 3:t[n++]=(c&3)<<6|o,r=0;break}}if(r==1)throw Error("invalid base64 string.");return t.subarray(0,n)}function ja(i){let e="",t=0,n,r=0;for(let o=0;o<i.length;o++)switch(n=i[o],t){case 0:e+=rt[n>>2],r=(n&3)<<4,t=1;break;case 1:e+=rt[r|n>>4],r=(n&15)<<2,t=2;break;case 2:e+=rt[r|n>>6],e+=rt[n&63],t=0;break}return t&&(e+=rt[r],e+="=",t==1&&(e+="=")),e}var h;(function(i){i.symbol=Symbol.for("protobuf-ts/unknown"),i.onRead=(t,n,r,o,c)=>{(e(n)?n[i.symbol]:n[i.symbol]=[]).push({no:r,wireType:o,data:c})},i.onWrite=(t,n,r)=>{for(let{no:o,wireType:c,data:s}of i.list(n))r.tag(o,c).raw(s)},i.list=(t,n)=>{if(e(t)){let r=t[i.symbol];return n?r.filter(o=>o.no==n):r}return[]},i.last=(t,n)=>i.list(t,n).slice(-1)[0];const e=t=>t&&Array.isArray(t[i.symbol])})(h||(h={}));function Vf(i,e){return Object.assign(Object.assign({},i),e)}var f;(function(i){i[i.Varint=0]="Varint",i[i.Bit64=1]="Bit64",i[i.LengthDelimited=2]="LengthDelimited",i[i.StartGroup=3]="StartGroup",i[i.EndGroup=4]="EndGroup",i[i.Bit32=5]="Bit32"})(f||(f={}));function qf(){let i=0,e=0;for(let n=0;n<28;n+=7){let r=this.buf[this.pos++];if(i|=(r&127)<<n,!(r&128))return this.assertBounds(),[i,e]}let t=this.buf[this.pos++];if(i|=(t&15)<<28,e=(t&112)>>4,!(t&128))return this.assertBounds(),[i,e];for(let n=3;n<=31;n+=7){let r=this.buf[this.pos++];if(e|=(r&127)<<n,!(r&128))return this.assertBounds(),[i,e]}throw new Error("invalid varint")}function lr(i,e,t){for(let o=0;o<28;o=o+7){const c=i>>>o,s=!(!(c>>>7)&&e==0),l=(s?c|128:c)&255;if(t.push(l),!s)return}const n=i>>>28&15|(e&7)<<4,r=!!(e>>3);if(t.push((r?n|128:n)&255),!!r){for(let o=3;o<31;o=o+7){const c=e>>>o,s=!!(c>>>7),l=(s?c|128:c)&255;if(t.push(l),!s)return}t.push(e>>>31&1)}}const Zn=65536*65536;function xa(i){let e=i[0]=="-";e&&(i=i.slice(1));const t=1e6;let n=0,r=0;function o(c,s){const l=Number(i.slice(c,s));r*=t,n=n*t+l,n>=Zn&&(r=r+(n/Zn|0),n=n%Zn)}return o(-24,-18),o(-18,-12),o(-12,-6),o(-6),[e,n,r]}function cr(i,e){if(e>>>0<=2097151)return""+(Zn*e+(i>>>0));let t=i&16777215,n=(i>>>24|e<<8)>>>0&16777215,r=e>>16&65535,o=t+n*6777216+r*6710656,c=n+r*8147497,s=r*2,l=1e7;o>=l&&(c+=Math.floor(o/l),o%=l),c>=l&&(s+=Math.floor(c/l),c%=l);function a(u,d){let m=u?String(u):"";return d?"0000000".slice(m.length)+m:m}return a(s,0)+a(c,s)+a(o,1)}function La(i,e){if(i>=0){for(;i>127;)e.push(i&127|128),i=i>>>7;e.push(i)}else{for(let t=0;t<9;t++)e.push(i&127|128),i=i>>7;e.push(1)}}function Kf(){let i=this.buf[this.pos++],e=i&127;if(!(i&128))return this.assertBounds(),e;if(i=this.buf[this.pos++],e|=(i&127)<<7,!(i&128))return this.assertBounds(),e;if(i=this.buf[this.pos++],e|=(i&127)<<14,!(i&128))return this.assertBounds(),e;if(i=this.buf[this.pos++],e|=(i&127)<<21,!(i&128))return this.assertBounds(),e;i=this.buf[this.pos++],e|=(i&15)<<28;for(let t=5;i&128&&t<10;t++)i=this.buf[this.pos++];if(i&128)throw new Error("invalid varint");return this.assertBounds(),e>>>0}let M;function zf(){const i=new DataView(new ArrayBuffer(8));M=globalThis.BigInt!==void 0&&typeof i.getBigInt64=="function"&&typeof i.getBigUint64=="function"&&typeof i.setBigInt64=="function"&&typeof i.setBigUint64=="function"?{MIN:BigInt("-9223372036854775808"),MAX:BigInt("9223372036854775807"),UMIN:BigInt("0"),UMAX:BigInt("18446744073709551615"),C:BigInt,V:i}:void 0}zf();function Ca(i){if(!i)throw new Error("BigInt unavailable, see https://github.com/timostamm/protobuf-ts/blob/v1.0.8/MANUAL.md#bigint-support")}const Fa=/^-?[0-9]+$/,ei=4294967296,ti=2147483648;class Wa{constructor(e,t){this.lo=e|0,this.hi=t|0}isZero(){return this.lo==0&&this.hi==0}toNumber(){let e=this.hi*ei+(this.lo>>>0);if(!Number.isSafeInteger(e))throw new Error("cannot convert to safe number");return e}}class de extends Wa{static from(e){if(M)switch(typeof e){case"string":if(e=="0")return this.ZERO;if(e=="")throw new Error("string is no integer");e=M.C(e);case"number":if(e===0)return this.ZERO;e=M.C(e);case"bigint":if(!e)return this.ZERO;if(e<M.UMIN)throw new Error("signed value for ulong");if(e>M.UMAX)throw new Error("ulong too large");return M.V.setBigUint64(0,e,!0),new de(M.V.getInt32(0,!0),M.V.getInt32(4,!0))}else switch(typeof e){case"string":if(e=="0")return this.ZERO;if(e=e.trim(),!Fa.test(e))throw new Error("string is no integer");let[t,n,r]=xa(e);if(t)throw new Error("signed value for ulong");return new de(n,r);case"number":if(e==0)return this.ZERO;if(!Number.isSafeInteger(e))throw new Error("number is no integer");if(e<0)throw new Error("signed value for ulong");return new de(e,e/ei)}throw new Error("unknown value "+typeof e)}toString(){return M?this.toBigInt().toString():cr(this.lo,this.hi)}toBigInt(){return Ca(M),M.V.setInt32(0,this.lo,!0),M.V.setInt32(4,this.hi,!0),M.V.getBigUint64(0,!0)}}de.ZERO=new de(0,0);class ne extends Wa{static from(e){if(M)switch(typeof e){case"string":if(e=="0")return this.ZERO;if(e=="")throw new Error("string is no integer");e=M.C(e);case"number":if(e===0)return this.ZERO;e=M.C(e);case"bigint":if(!e)return this.ZERO;if(e<M.MIN)throw new Error("signed long too small");if(e>M.MAX)throw new Error("signed long too large");return M.V.setBigInt64(0,e,!0),new ne(M.V.getInt32(0,!0),M.V.getInt32(4,!0))}else switch(typeof e){case"string":if(e=="0")return this.ZERO;if(e=e.trim(),!Fa.test(e))throw new Error("string is no integer");let[t,n,r]=xa(e);if(t){if(r>ti||r==ti&&n!=0)throw new Error("signed long too small")}else if(r>=ti)throw new Error("signed long too large");let o=new ne(n,r);return t?o.negate():o;case"number":if(e==0)return this.ZERO;if(!Number.isSafeInteger(e))throw new Error("number is no integer");return e>0?new ne(e,e/ei):new ne(-e,-e/ei).negate()}throw new Error("unknown value "+typeof e)}isNegative(){return(this.hi&ti)!==0}negate(){let e=~this.hi,t=this.lo;return t?t=~t+1:e+=1,new ne(t,e)}toString(){if(M)return this.toBigInt().toString();if(this.isNegative()){let e=this.negate();return"-"+cr(e.lo,e.hi)}return cr(this.lo,this.hi)}toBigInt(){return Ca(M),M.V.setInt32(0,this.lo,!0),M.V.setInt32(4,this.hi,!0),M.V.getBigInt64(0,!0)}}ne.ZERO=new ne(0,0);const Ma={readUnknownField:!0,readerFactory:i=>new Xf(i)};function Gf(i){return i?Object.assign(Object.assign({},Ma),i):Ma}class Xf{constructor(e,t){this.varint64=qf,this.uint32=Kf,this.buf=e,this.len=e.length,this.pos=0,this.view=new DataView(e.buffer,e.byteOffset,e.byteLength),this.textDecoder=t??new TextDecoder("utf-8",{fatal:!0,ignoreBOM:!0})}tag(){let e=this.uint32(),t=e>>>3,n=e&7;if(t<=0||n<0||n>5)throw new Error("illegal tag: field no "+t+" wire type "+n);return[t,n]}skip(e){let t=this.pos;switch(e){case f.Varint:for(;this.buf[this.pos++]&128;);break;case f.Bit64:this.pos+=4;case f.Bit32:this.pos+=4;break;case f.LengthDelimited:let n=this.uint32();this.pos+=n;break;case f.StartGroup:let r;for(;(r=this.tag()[1])!==f.EndGroup;)this.skip(r);break;default:throw new Error("cant skip wire type "+e)}return this.assertBounds(),this.buf.subarray(t,this.pos)}assertBounds(){if(this.pos>this.len)throw new RangeError("premature EOF")}int32(){return this.uint32()|0}sint32(){let e=this.uint32();return e>>>1^-(e&1)}int64(){return new ne(...this.varint64())}uint64(){return new de(...this.varint64())}sint64(){let[e,t]=this.varint64(),n=-(e&1);return e=(e>>>1|(t&1)<<31)^n,t=t>>>1^n,new ne(e,t)}bool(){let[e,t]=this.varint64();return e!==0||t!==0}fixed32(){return this.view.getUint32((this.pos+=4)-4,!0)}sfixed32(){return this.view.getInt32((this.pos+=4)-4,!0)}fixed64(){return new de(this.sfixed32(),this.sfixed32())}sfixed64(){return new ne(this.sfixed32(),this.sfixed32())}float(){return this.view.getFloat32((this.pos+=4)-4,!0)}double(){return this.view.getFloat64((this.pos+=8)-8,!0)}bytes(){let e=this.uint32(),t=this.pos;return this.pos+=e,this.assertBounds(),this.buf.subarray(t,t+e)}string(){return this.textDecoder.decode(this.bytes())}}function P(i,e){if(!i)throw new Error(e)}function Jf(i,e){throw new Error(e??"Unexpected object: "+i)}const Hf=34028234663852886e22,Yf=-34028234663852886e22,Qf=4294967295,Zf=2147483647,eh=-2147483648;function _n(i){if(typeof i!="number")throw new Error("invalid int 32: "+typeof i);if(!Number.isInteger(i)||i>Zf||i<eh)throw new Error("invalid int 32: "+i)}function ni(i){if(typeof i!="number")throw new Error("invalid uint 32: "+typeof i);if(!Number.isInteger(i)||i>Qf||i<0)throw new Error("invalid uint 32: "+i)}function ur(i){if(typeof i!="number")throw new Error("invalid float 32: "+typeof i);if(Number.isFinite(i)&&(i>Hf||i<Yf))throw new Error("invalid float 32: "+i)}const Va={writeUnknownFields:!0,writerFactory:()=>new nh};function th(i){return i?Object.assign(Object.assign({},Va),i):Va}class nh{constructor(e){this.stack=[],this.textEncoder=e??new TextEncoder,this.chunks=[],this.buf=[]}finish(){this.chunks.push(new Uint8Array(this.buf));let e=0;for(let r=0;r<this.chunks.length;r++)e+=this.chunks[r].length;let t=new Uint8Array(e),n=0;for(let r=0;r<this.chunks.length;r++)t.set(this.chunks[r],n),n+=this.chunks[r].length;return this.chunks=[],t}fork(){return this.stack.push({chunks:this.chunks,buf:this.buf}),this.chunks=[],this.buf=[],this}join(){let e=this.finish(),t=this.stack.pop();if(!t)throw new Error("invalid state, fork stack empty");return this.chunks=t.chunks,this.buf=t.buf,this.uint32(e.byteLength),this.raw(e)}tag(e,t){return this.uint32((e<<3|t)>>>0)}raw(e){return this.buf.length&&(this.chunks.push(new Uint8Array(this.buf)),this.buf=[]),this.chunks.push(e),this}uint32(e){for(ni(e);e>127;)this.buf.push(e&127|128),e=e>>>7;return this.buf.push(e),this}int32(e){return _n(e),La(e,this.buf),this}bool(e){return this.buf.push(e?1:0),this}bytes(e){return this.uint32(e.byteLength),this.raw(e)}string(e){let t=this.textEncoder.encode(e);return this.uint32(t.byteLength),this.raw(t)}float(e){ur(e);let t=new Uint8Array(4);return new DataView(t.buffer).setFloat32(0,e,!0),this.raw(t)}double(e){let t=new Uint8Array(8);return new DataView(t.buffer).setFloat64(0,e,!0),this.raw(t)}fixed32(e){ni(e);let t=new Uint8Array(4);return new DataView(t.buffer).setUint32(0,e,!0),this.raw(t)}sfixed32(e){_n(e);let t=new Uint8Array(4);return new DataView(t.buffer).setInt32(0,e,!0),this.raw(t)}sint32(e){return _n(e),e=(e<<1^e>>31)>>>0,La(e,this.buf),this}sfixed64(e){let t=new Uint8Array(8),n=new DataView(t.buffer),r=ne.from(e);return n.setInt32(0,r.lo,!0),n.setInt32(4,r.hi,!0),this.raw(t)}fixed64(e){let t=new Uint8Array(8),n=new DataView(t.buffer),r=de.from(e);return n.setInt32(0,r.lo,!0),n.setInt32(4,r.hi,!0),this.raw(t)}int64(e){let t=ne.from(e);return lr(t.lo,t.hi,this.buf),this}sint64(e){let t=ne.from(e),n=t.hi>>31,r=t.lo<<1^n,o=(t.hi<<1|t.lo>>>31)^n;return lr(r,o,this.buf),this}uint64(e){let t=de.from(e);return lr(t.lo,t.hi,this.buf),this}}const qa={emitDefaultValues:!1,enumAsInteger:!1,useProtoFieldName:!1,prettySpaces:0},Ka={ignoreUnknownFields:!1};function ih(i){return i?Object.assign(Object.assign({},Ka),i):Ka}function rh(i){return i?Object.assign(Object.assign({},qa),i):qa}function oh(i,e){var t,n;let r=Object.assign(Object.assign({},i),e);return r.typeRegistry=[...(t=i?.typeRegistry)!==null&&t!==void 0?t:[],...(n=e?.typeRegistry)!==null&&n!==void 0?n:[]],r}const za=Symbol.for("protobuf-ts/message-type");function fr(i){let e=!1;const t=[];for(let n=0;n<i.length;n++){let r=i.charAt(n);r=="_"?e=!0:/\d/.test(r)?(t.push(r),e=!0):e?(t.push(r.toUpperCase()),e=!1):n==0?t.push(r.toLowerCase()):t.push(r)}return t.join("")}var w;(function(i){i[i.DOUBLE=1]="DOUBLE",i[i.FLOAT=2]="FLOAT",i[i.INT64=3]="INT64",i[i.UINT64=4]="UINT64",i[i.INT32=5]="INT32",i[i.FIXED64=6]="FIXED64",i[i.FIXED32=7]="FIXED32",i[i.BOOL=8]="BOOL",i[i.STRING=9]="STRING",i[i.BYTES=12]="BYTES",i[i.UINT32=13]="UINT32",i[i.SFIXED32=15]="SFIXED32",i[i.SFIXED64=16]="SFIXED64",i[i.SINT32=17]="SINT32",i[i.SINT64=18]="SINT64"})(w||(w={}));var qe;(function(i){i[i.BIGINT=0]="BIGINT",i[i.STRING=1]="STRING",i[i.NUMBER=2]="NUMBER"})(qe||(qe={}));var ii;(function(i){i[i.NO=0]="NO",i[i.PACKED=1]="PACKED",i[i.UNPACKED=2]="UNPACKED"})(ii||(ii={}));function ah(i){var e,t,n,r;return i.localName=(e=i.localName)!==null&&e!==void 0?e:fr(i.name),i.jsonName=(t=i.jsonName)!==null&&t!==void 0?t:fr(i.name),i.repeat=(n=i.repeat)!==null&&n!==void 0?n:ii.NO,i.opt=(r=i.opt)!==null&&r!==void 0?r:i.repeat||i.oneof?!1:i.kind=="message",i}function sh(i){if(typeof i!="object"||i===null||!i.hasOwnProperty("oneofKind"))return!1;switch(typeof i.oneofKind){case"string":return i[i.oneofKind]===void 0?!1:Object.keys(i).length==2;case"undefined":return Object.keys(i).length==1;default:return!1}}class lh{constructor(e){var t;this.fields=(t=e.fields)!==null&&t!==void 0?t:[]}prepare(){if(this.data)return;const e=[],t=[],n=[];for(let r of this.fields)if(r.oneof)n.includes(r.oneof)||(n.push(r.oneof),e.push(r.oneof),t.push(r.oneof));else switch(t.push(r.localName),r.kind){case"scalar":case"enum":(!r.opt||r.repeat)&&e.push(r.localName);break;case"message":r.repeat&&e.push(r.localName);break;case"map":e.push(r.localName);break}this.data={req:e,known:t,oneofs:Object.values(n)}}is(e,t,n=!1){if(t<0)return!0;if(e==null||typeof e!="object")return!1;this.prepare();let r=Object.keys(e),o=this.data;if(r.length<o.req.length||o.req.some(c=>!r.includes(c))||!n&&r.some(c=>!o.known.includes(c)))return!1;if(t<1)return!0;for(const c of o.oneofs){const s=e[c];if(!sh(s))return!1;if(s.oneofKind===void 0)continue;const l=this.fields.find(a=>a.localName===s.oneofKind);if(!l||!this.field(s[s.oneofKind],l,n,t))return!1}for(const c of this.fields)if(c.oneof===void 0&&!this.field(e[c.localName],c,n,t))return!1;return!0}field(e,t,n,r){let o=t.repeat;switch(t.kind){case"scalar":return e===void 0?t.opt:o?this.scalars(e,t.T,r,t.L):this.scalar(e,t.T,t.L);case"enum":return e===void 0?t.opt:o?this.scalars(e,w.INT32,r):this.scalar(e,w.INT32);case"message":return e===void 0?!0:o?this.messages(e,t.T(),n,r):this.message(e,t.T(),n,r);case"map":if(typeof e!="object"||e===null)return!1;if(r<2)return!0;if(!this.mapKeys(e,t.K,r))return!1;switch(t.V.kind){case"scalar":return this.scalars(Object.values(e),t.V.T,r,t.V.L);case"enum":return this.scalars(Object.values(e),w.INT32,r);case"message":return this.messages(Object.values(e),t.V.T(),n,r)}break}return!0}message(e,t,n,r){return n?t.isAssignable(e,r):t.is(e,r)}messages(e,t,n,r){if(!Array.isArray(e))return!1;if(r<2)return!0;if(n){for(let o=0;o<e.length&&o<r;o++)if(!t.isAssignable(e[o],r-1))return!1}else for(let o=0;o<e.length&&o<r;o++)if(!t.is(e[o],r-1))return!1;return!0}scalar(e,t,n){let r=typeof e;switch(t){case w.UINT64:case w.FIXED64:case w.INT64:case w.SFIXED64:case w.SINT64:switch(n){case qe.BIGINT:return r=="bigint";case qe.NUMBER:return r=="number"&&!isNaN(e);default:return r=="string"}case w.BOOL:return r=="boolean";case w.STRING:return r=="string";case w.BYTES:return e instanceof Uint8Array;case w.DOUBLE:case w.FLOAT:return r=="number"&&!isNaN(e);default:return r=="number"&&Number.isInteger(e)}}scalars(e,t,n,r){if(!Array.isArray(e))return!1;if(n<2)return!0;if(Array.isArray(e)){for(let o=0;o<e.length&&o<n;o++)if(!this.scalar(e[o],t,r))return!1}return!0}mapKeys(e,t,n){let r=Object.keys(e);switch(t){case w.INT32:case w.FIXED32:case w.SFIXED32:case w.SINT32:case w.UINT32:return this.scalars(r.slice(0,n).map(o=>parseInt(o)),t,n);case w.BOOL:return this.scalars(r.slice(0,n).map(o=>o=="true"?!0:o=="false"?!1:o),t,n);default:return this.scalars(r,t,n,qe.STRING)}}}function Pe(i,e){switch(e){case qe.BIGINT:return i.toBigInt();case qe.NUMBER:return i.toNumber();default:return i.toString()}}class ch{constructor(e){this.info=e}prepare(){var e;if(this.fMap===void 0){this.fMap={};const t=(e=this.info.fields)!==null&&e!==void 0?e:[];for(const n of t)this.fMap[n.name]=n,this.fMap[n.jsonName]=n,this.fMap[n.localName]=n}}assert(e,t,n){if(!e){let r=Pa(n);throw(r=="number"||r=="boolean")&&(r=n.toString()),new Error(`Cannot parse JSON ${r} for ${this.info.typeName}#${t}`)}}read(e,t,n){this.prepare();const r=[];for(const[o,c]of Object.entries(e)){const s=this.fMap[o];if(!s){if(!n.ignoreUnknownFields)throw new Error(`Found unknown field while reading ${this.info.typeName} from JSON format. JSON key: ${o}`);continue}const l=s.localName;let a;if(s.oneof){if(c===null&&(s.kind!=="enum"||s.T()[0]!=="google.protobuf.NullValue"))continue;if(r.includes(s.oneof))throw new Error(`Multiple members of the oneof group "${s.oneof}" of ${this.info.typeName} are present in JSON.`);r.push(s.oneof),a=t[s.oneof]={oneofKind:l}}else a=t;if(s.kind=="map"){if(c===null)continue;this.assert(Mf(c),s.name,c);const u=a[l];for(const[d,m]of Object.entries(c)){this.assert(m!==null,s.name+" map value",null);let g;switch(s.V.kind){case"message":g=s.V.T().internalJsonRead(m,n);break;case"enum":if(g=this.enum(s.V.T(),m,s.name,n.ignoreUnknownFields),g===!1)continue;break;case"scalar":g=this.scalar(m,s.V.T,s.V.L,s.name);break}this.assert(g!==void 0,s.name+" map value",m);let N=d;s.K==w.BOOL&&(N=N=="true"?!0:N=="false"?!1:N),N=this.scalar(N,s.K,qe.STRING,s.name).toString(),u[N]=g}}else if(s.repeat){if(c===null)continue;this.assert(Array.isArray(c),s.name,c);const u=a[l];for(const d of c){this.assert(d!==null,s.name,null);let m;switch(s.kind){case"message":m=s.T().internalJsonRead(d,n);break;case"enum":if(m=this.enum(s.T(),d,s.name,n.ignoreUnknownFields),m===!1)continue;break;case"scalar":m=this.scalar(d,s.T,s.L,s.name);break}this.assert(m!==void 0,s.name,c),u.push(m)}}else switch(s.kind){case"message":if(c===null&&s.T().typeName!="google.protobuf.Value"){this.assert(s.oneof===void 0,s.name+" (oneof member)",null);continue}a[l]=s.T().internalJsonRead(c,n,a[l]);break;case"enum":let u=this.enum(s.T(),c,s.name,n.ignoreUnknownFields);if(u===!1)continue;a[l]=u;break;case"scalar":a[l]=this.scalar(c,s.T,s.L,s.name);break}}}enum(e,t,n,r){if(e[0]=="google.protobuf.NullValue"&&P(t===null||t==="NULL_VALUE",`Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} only accepts null.`),t===null)return 0;switch(typeof t){case"number":return P(Number.isInteger(t),`Unable to parse field ${this.info.typeName}#${n}, enum can only be integral number, got ${t}.`),t;case"string":let o=t;e[2]&&t.substring(0,e[2].length)===e[2]&&(o=t.substring(e[2].length));let c=e[1][o];return typeof c>"u"&&r?!1:(P(typeof c=="number",`Unable to parse field ${this.info.typeName}#${n}, enum ${e[0]} has no value for "${t}".`),c)}P(!1,`Unable to parse field ${this.info.typeName}#${n}, cannot parse enum value from ${typeof t}".`)}scalar(e,t,n,r){let o;try{switch(t){case w.DOUBLE:case w.FLOAT:if(e===null)return 0;if(e==="NaN")return Number.NaN;if(e==="Infinity")return Number.POSITIVE_INFINITY;if(e==="-Infinity")return Number.NEGATIVE_INFINITY;if(e===""){o="empty string";break}if(typeof e=="string"&&e.trim().length!==e.length){o="extra whitespace";break}if(typeof e!="string"&&typeof e!="number")break;let c=Number(e);if(Number.isNaN(c)){o="not a number";break}if(!Number.isFinite(c)){o="too large or small";break}return t==w.FLOAT&&ur(c),c;case w.INT32:case w.FIXED32:case w.SFIXED32:case w.SINT32:case w.UINT32:if(e===null)return 0;let s;if(typeof e=="number"?s=e:e===""?o="empty string":typeof e=="string"&&(e.trim().length!==e.length?o="extra whitespace":s=Number(e)),s===void 0)break;return t==w.UINT32?ni(s):_n(s),s;case w.INT64:case w.SFIXED64:case w.SINT64:if(e===null)return Pe(ne.ZERO,n);if(typeof e!="number"&&typeof e!="string")break;return Pe(ne.from(e),n);case w.FIXED64:case w.UINT64:if(e===null)return Pe(de.ZERO,n);if(typeof e!="number"&&typeof e!="string")break;return Pe(de.from(e),n);case w.BOOL:if(e===null)return!1;if(typeof e!="boolean")break;return e;case w.STRING:if(e===null)return"";if(typeof e!="string"){o="extra whitespace";break}try{encodeURIComponent(e)}catch(l){l="invalid UTF8";break}return e;case w.BYTES:if(e===null||e==="")return new Uint8Array(0);if(typeof e!="string")break;return Aa(e)}}catch(c){o=c.message}this.assert(!1,r+(o?" - "+o:""),e)}}class uh{constructor(e){var t;this.fields=(t=e.fields)!==null&&t!==void 0?t:[]}write(e,t){const n={},r=e;for(const o of this.fields){if(!o.oneof){let a=this.field(o,r[o.localName],t);a!==void 0&&(n[t.useProtoFieldName?o.name:o.jsonName]=a);continue}const c=r[o.oneof];if(c.oneofKind!==o.localName)continue;const s=o.kind=="scalar"||o.kind=="enum"?Object.assign(Object.assign({},t),{emitDefaultValues:!0}):t;let l=this.field(o,c[o.localName],s);P(l!==void 0),n[t.useProtoFieldName?o.name:o.jsonName]=l}return n}field(e,t,n){let r;if(e.kind=="map"){P(typeof t=="object"&&t!==null);const o={};switch(e.V.kind){case"scalar":for(const[l,a]of Object.entries(t)){const u=this.scalar(e.V.T,a,e.name,!1,!0);P(u!==void 0),o[l.toString()]=u}break;case"message":const c=e.V.T();for(const[l,a]of Object.entries(t)){const u=this.message(c,a,e.name,n);P(u!==void 0),o[l.toString()]=u}break;case"enum":const s=e.V.T();for(const[l,a]of Object.entries(t)){P(a===void 0||typeof a=="number");const u=this.enum(s,a,e.name,!1,!0,n.enumAsInteger);P(u!==void 0),o[l.toString()]=u}break}(n.emitDefaultValues||Object.keys(o).length>0)&&(r=o)}else if(e.repeat){P(Array.isArray(t));const o=[];switch(e.kind){case"scalar":for(let l=0;l<t.length;l++){const a=this.scalar(e.T,t[l],e.name,e.opt,!0);P(a!==void 0),o.push(a)}break;case"enum":const c=e.T();for(let l=0;l<t.length;l++){P(t[l]===void 0||typeof t[l]=="number");const a=this.enum(c,t[l],e.name,e.opt,!0,n.enumAsInteger);P(a!==void 0),o.push(a)}break;case"message":const s=e.T();for(let l=0;l<t.length;l++){const a=this.message(s,t[l],e.name,n);P(a!==void 0),o.push(a)}break}(n.emitDefaultValues||o.length>0||n.emitDefaultValues)&&(r=o)}else switch(e.kind){case"scalar":r=this.scalar(e.T,t,e.name,e.opt,n.emitDefaultValues);break;case"enum":r=this.enum(e.T(),t,e.name,e.opt,n.emitDefaultValues,n.enumAsInteger);break;case"message":r=this.message(e.T(),t,e.name,n);break}return r}enum(e,t,n,r,o,c){if(e[0]=="google.protobuf.NullValue")return!o&&!r?void 0:null;if(t===void 0){P(r);return}if(!(t===0&&!o&&!r))return P(typeof t=="number"),P(Number.isInteger(t)),c||!e[1].hasOwnProperty(t)?t:e[2]?e[2]+e[1][t]:e[1][t]}message(e,t,n,r){return t===void 0?r.emitDefaultValues?null:void 0:e.internalJsonWrite(t,r)}scalar(e,t,n,r,o){if(t===void 0){P(r);return}const c=o||r;switch(e){case w.INT32:case w.SFIXED32:case w.SINT32:return t===0?c?0:void 0:(_n(t),t);case w.FIXED32:case w.UINT32:return t===0?c?0:void 0:(ni(t),t);case w.FLOAT:ur(t);case w.DOUBLE:return t===0?c?0:void 0:(P(typeof t=="number"),Number.isNaN(t)?"NaN":t===Number.POSITIVE_INFINITY?"Infinity":t===Number.NEGATIVE_INFINITY?"-Infinity":t);case w.STRING:return t===""?c?"":void 0:(P(typeof t=="string"),t);case w.BOOL:return t===!1?c?!1:void 0:(P(typeof t=="boolean"),t);case w.UINT64:case w.FIXED64:P(typeof t=="number"||typeof t=="string"||typeof t=="bigint");let s=de.from(t);return s.isZero()&&!c?void 0:s.toString();case w.INT64:case w.SFIXED64:case w.SINT64:P(typeof t=="number"||typeof t=="string"||typeof t=="bigint");let l=ne.from(t);return l.isZero()&&!c?void 0:l.toString();case w.BYTES:return P(t instanceof Uint8Array),t.byteLength?ja(t):c?"":void 0}}}function hr(i,e=qe.STRING){switch(i){case w.BOOL:return!1;case w.UINT64:case w.FIXED64:return Pe(de.ZERO,e);case w.INT64:case w.SFIXED64:case w.SINT64:return Pe(ne.ZERO,e);case w.DOUBLE:case w.FLOAT:return 0;case w.BYTES:return new Uint8Array(0);case w.STRING:return"";default:return 0}}class fh{constructor(e){this.info=e}prepare(){var e;if(!this.fieldNoToField){const t=(e=this.info.fields)!==null&&e!==void 0?e:[];this.fieldNoToField=new Map(t.map(n=>[n.no,n]))}}read(e,t,n,r){this.prepare();const o=r===void 0?e.len:e.pos+r;for(;e.pos<o;){const[c,s]=e.tag(),l=this.fieldNoToField.get(c);if(!l){let m=n.readUnknownField;if(m=="throw")throw new Error(`Unknown field ${c} (wire type ${s}) for ${this.info.typeName}`);let g=e.skip(s);m!==!1&&(m===!0?h.onRead:m)(this.info.typeName,t,c,s,g);continue}let a=t,u=l.repeat,d=l.localName;switch(l.oneof&&(a=a[l.oneof],a.oneofKind!==d&&(a=t[l.oneof]={oneofKind:d})),l.kind){case"scalar":case"enum":let m=l.kind=="enum"?w.INT32:l.T,g=l.kind=="scalar"?l.L:void 0;if(u){let _=a[d];if(s==f.LengthDelimited&&m!=w.STRING&&m!=w.BYTES){let j=e.uint32()+e.pos;for(;e.pos<j;)_.push(this.scalar(e,m,g))}else _.push(this.scalar(e,m,g))}else a[d]=this.scalar(e,m,g);break;case"message":if(u){let _=a[d],j=l.T().internalBinaryRead(e,e.uint32(),n);_.push(j)}else a[d]=l.T().internalBinaryRead(e,e.uint32(),n,a[d]);break;case"map":let[N,O]=this.mapEntry(l,e,n);a[d][N]=O;break}}}mapEntry(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:e.K==w.BOOL?c=t.bool().toString():c=this.scalar(t,e.K,qe.STRING);break;case 2:switch(e.V.kind){case"scalar":s=this.scalar(t,e.V.T,e.V.L);break;case"enum":s=t.int32();break;case"message":s=e.V.T().internalBinaryRead(t,t.uint32(),n);break}break;default:throw new Error(`Unknown field ${l} (wire type ${a}) in map entry for ${this.info.typeName}#${e.name}`)}}if(c===void 0){let l=hr(e.K);c=e.K==w.BOOL?l.toString():l}if(s===void 0)switch(e.V.kind){case"scalar":s=hr(e.V.T,e.V.L);break;case"enum":s=0;break;case"message":s=e.V.T().create();break}return[c,s]}scalar(e,t,n){switch(t){case w.INT32:return e.int32();case w.STRING:return e.string();case w.BOOL:return e.bool();case w.DOUBLE:return e.double();case w.FLOAT:return e.float();case w.INT64:return Pe(e.int64(),n);case w.UINT64:return Pe(e.uint64(),n);case w.FIXED64:return Pe(e.fixed64(),n);case w.FIXED32:return e.fixed32();case w.BYTES:return e.bytes();case w.UINT32:return e.uint32();case w.SFIXED32:return e.sfixed32();case w.SFIXED64:return Pe(e.sfixed64(),n);case w.SINT32:return e.sint32();case w.SINT64:return Pe(e.sint64(),n)}}}class hh{constructor(e){this.info=e}prepare(){if(!this.fields){const e=this.info.fields?this.info.fields.concat():[];this.fields=e.sort((t,n)=>t.no-n.no)}}write(e,t,n){this.prepare();for(const o of this.fields){let c,s,l=o.repeat,a=o.localName;if(o.oneof){const u=e[o.oneof];if(u.oneofKind!==a)continue;c=u[a],s=!0}else c=e[a],s=!1;switch(o.kind){case"scalar":case"enum":let u=o.kind=="enum"?w.INT32:o.T;if(l)if(P(Array.isArray(c)),l==ii.PACKED)this.packed(t,u,o.no,c);else for(const d of c)this.scalar(t,u,o.no,d,!0);else c===void 0?P(o.opt):this.scalar(t,u,o.no,c,s||o.opt);break;case"message":if(l){P(Array.isArray(c));for(const d of c)this.message(t,n,o.T(),o.no,d)}else this.message(t,n,o.T(),o.no,c);break;case"map":P(typeof c=="object"&&c!==null);for(const[d,m]of Object.entries(c))this.mapEntry(t,n,o,d,m);break}}let r=n.writeUnknownFields;r!==!1&&(r===!0?h.onWrite:r)(this.info.typeName,e,t)}mapEntry(e,t,n,r,o){e.tag(n.no,f.LengthDelimited),e.fork();let c=r;switch(n.K){case w.INT32:case w.FIXED32:case w.UINT32:case w.SFIXED32:case w.SINT32:c=Number.parseInt(r);break;case w.BOOL:P(r=="true"||r=="false"),c=r=="true";break}switch(this.scalar(e,n.K,1,c,!0),n.V.kind){case"scalar":this.scalar(e,n.V.T,2,o,!0);break;case"enum":this.scalar(e,w.INT32,2,o,!0);break;case"message":this.message(e,t,n.V.T(),2,o);break}e.join()}message(e,t,n,r,o){o!==void 0&&(n.internalBinaryWrite(o,e.tag(r,f.LengthDelimited).fork(),t),e.join())}scalar(e,t,n,r,o){let[c,s,l]=this.scalarInfo(t,r);(!l||o)&&(e.tag(n,c),e[s](r))}packed(e,t,n,r){if(!r.length)return;P(t!==w.BYTES&&t!==w.STRING),e.tag(n,f.LengthDelimited),e.fork();let[,o]=this.scalarInfo(t);for(let c=0;c<r.length;c++)e[o](r[c]);e.join()}scalarInfo(e,t){let n=f.Varint,r,o=t===void 0,c=t===0;switch(e){case w.INT32:r="int32";break;case w.STRING:c=o||!t.length,n=f.LengthDelimited,r="string";break;case w.BOOL:c=t===!1,r="bool";break;case w.UINT32:r="uint32";break;case w.DOUBLE:n=f.Bit64,r="double";break;case w.FLOAT:n=f.Bit32,r="float";break;case w.INT64:c=o||ne.from(t).isZero(),r="int64";break;case w.UINT64:c=o||de.from(t).isZero(),r="uint64";break;case w.FIXED64:c=o||de.from(t).isZero(),n=f.Bit64,r="fixed64";break;case w.BYTES:c=o||!t.byteLength,n=f.LengthDelimited,r="bytes";break;case w.FIXED32:n=f.Bit32,r="fixed32";break;case w.SFIXED32:n=f.Bit32,r="sfixed32";break;case w.SFIXED64:c=o||ne.from(t).isZero(),n=f.Bit64,r="sfixed64";break;case w.SINT32:r="sint32";break;case w.SINT64:c=o||ne.from(t).isZero(),r="sint64";break}return[n,r,o||c]}}function ph(i){const e=i.messagePrototype?Object.create(i.messagePrototype):Object.defineProperty({},za,{value:i});for(let t of i.fields){let n=t.localName;if(!t.opt)if(t.oneof)e[t.oneof]={oneofKind:void 0};else if(t.repeat)e[n]=[];else switch(t.kind){case"scalar":e[n]=hr(t.T,t.L);break;case"enum":e[n]=0;break;case"map":e[n]={};break}}return e}function y(i,e,t){let n,r=t,o;for(let c of i.fields){let s=c.localName;if(c.oneof){const l=r[c.oneof];if(l?.oneofKind==null)continue;if(n=l[s],o=e[c.oneof],o.oneofKind=l.oneofKind,n==null){delete o[s];continue}}else if(n=r[s],o=e,n==null)continue;switch(c.repeat&&(o[s].length=n.length),c.kind){case"scalar":case"enum":if(c.repeat)for(let a=0;a<n.length;a++)o[s][a]=n[a];else o[s]=n;break;case"message":let l=c.T();if(c.repeat)for(let a=0;a<n.length;a++)o[s][a]=l.create(n[a]);else o[s]===void 0?o[s]=l.create(n):l.mergePartial(o[s],n);break;case"map":switch(c.V.kind){case"scalar":case"enum":Object.assign(o[s],n);break;case"message":let a=c.V.T();for(let u of Object.keys(n))o[s][u]=a.create(n[u]);break}break}}}function dh(i,e,t){if(e===t)return!0;if(!e||!t)return!1;for(let n of i.fields){let r=n.localName,o=n.oneof?e[n.oneof][r]:e[r],c=n.oneof?t[n.oneof][r]:t[r];switch(n.kind){case"enum":case"scalar":let s=n.kind=="enum"?w.INT32:n.T;if(!(n.repeat?Xa(s,o,c):Ga(s,o,c)))return!1;break;case"map":if(!(n.V.kind=="message"?Ja(n.V.T(),ri(o),ri(c)):Xa(n.V.kind=="enum"?w.INT32:n.V.T,ri(o),ri(c))))return!1;break;case"message":let l=n.T();if(!(n.repeat?Ja(l,o,c):l.equals(o,c)))return!1;break}}return!0}const ri=Object.values;function Ga(i,e,t){if(e===t)return!0;if(i!==w.BYTES)return!1;let n=e,r=t;if(n.length!==r.length)return!1;for(let o=0;o<n.length;o++)if(n[o]!=r[o])return!1;return!0}function Xa(i,e,t){if(e.length!==t.length)return!1;for(let n=0;n<e.length;n++)if(!Ga(i,e[n],t[n]))return!1;return!0}function Ja(i,e,t){if(e.length!==t.length)return!1;for(let n=0;n<e.length;n++)if(!i.equals(e[n],t[n]))return!1;return!0}class b{constructor(e,t,n){this.defaultCheckDepth=16,this.typeName=e,this.fields=t.map(ah),this.options=n??{},this.messagePrototype=Object.defineProperty({},za,{value:this}),this.refTypeCheck=new lh(this),this.refJsonReader=new ch(this),this.refJsonWriter=new uh(this),this.refBinReader=new fh(this),this.refBinWriter=new hh(this)}create(e){let t=ph(this);return e!==void 0&&y(this,t,e),t}clone(e){let t=this.create();return y(this,t,e),t}equals(e,t){return dh(this,e,t)}is(e,t=this.defaultCheckDepth){return this.refTypeCheck.is(e,t,!1)}isAssignable(e,t=this.defaultCheckDepth){return this.refTypeCheck.is(e,t,!0)}mergePartial(e,t){y(this,e,t)}fromBinary(e,t){let n=Gf(t);return this.internalBinaryRead(n.readerFactory(e),e.byteLength,n)}fromJson(e,t){return this.internalJsonRead(e,ih(t))}fromJsonString(e,t){let n=JSON.parse(e);return this.fromJson(n,t)}toJson(e,t){return this.internalJsonWrite(e,rh(t))}toJsonString(e,t){var n;let r=this.toJson(e,t);return JSON.stringify(r,null,(n=t?.prettySpaces)!==null&&n!==void 0?n:0)}toBinary(e,t){let n=th(t);return this.internalBinaryWrite(e,n.writerFactory(),n).finish()}internalJsonRead(e,t,n){if(e!==null&&typeof e=="object"&&!Array.isArray(e)){let r=n??this.create();return this.refJsonReader.read(e,r,t),r}throw new Error(`Unable to parse message ${this.typeName} from JSON ${Pa(e)}.`)}internalJsonWrite(e,t){return this.refJsonWriter.write(e,t)}internalBinaryWrite(e,t,n){return this.refBinWriter.write(e,t,n),t}internalBinaryRead(e,t,n,r){let o=r??this.create();return this.refBinReader.read(e,o,n,t),o}}var mh={0:"Invalid value for configuration 'enforceActions', expected 'never', 'always' or 'observed'",1:function(e,t){return"Cannot apply '"+e+"' to '"+t.toString()+"': Field not found."},5:"'keys()' can only be used on observable objects, arrays, sets and maps",6:"'values()' can only be used on observable objects, arrays, sets and maps",7:"'entries()' can only be used on observable objects, arrays and maps",8:"'set()' can only be used on observable objects, arrays and maps",9:"'remove()' can only be used on observable objects, arrays and maps",10:"'has()' can only be used on observable objects, arrays and maps",11:"'get()' can only be used on observable objects, arrays and maps",12:"Invalid annotation",13:"Dynamic observable objects cannot be frozen. If you're passing observables to 3rd party component/function that calls Object.freeze, pass copy instead: toJS(observable)",14:"Intercept handlers should return nothing or a change object",15:"Observable arrays cannot be frozen. If you're passing observables to 3rd party component/function that calls Object.freeze, pass copy instead: toJS(observable)",16:"Modification exception: the internal structure of an observable array was changed.",17:function(e,t){return"[mobx.array] Index out of bounds, "+e+" is larger than "+t},18:"mobx.map requires Map polyfill for the current browser. Check babel-polyfill or core-js/es6/map.js",19:function(e){return"Cannot initialize from classes that inherit from Map: "+e.constructor.name},20:function(e){return"Cannot initialize map from "+e},21:function(e){return"Cannot convert to map from '"+e+"'"},22:"mobx.set requires Set polyfill for the current browser. Check babel-polyfill or core-js/es6/set.js",23:"It is not possible to get index atoms from arrays",24:function(e){return"Cannot obtain administration from "+e},25:function(e,t){return"the entry '"+e+"' does not exist in the observable map '"+t+"'"},26:"please specify a property",27:function(e,t){return"no observable property '"+e.toString()+"' found on the observable object '"+t+"'"},28:function(e){return"Cannot obtain atom from "+e},29:"Expecting some object",30:"invalid action stack. did you forget to finish an action?",31:"missing option for computed: get",32:function(e,t){return"Cycle detected in computation "+e+": "+t},33:function(e){return"The setter of computed value '"+e+"' is trying to update itself. Did you intend to update an _observable_ value, instead of the computed property?"},34:function(e){return"[ComputedValue '"+e+"'] It is not possible to assign a new value to a computed value."},35:"There are multiple, different versions of MobX active. Make sure MobX is loaded only once or use `configure({ isolateGlobalState: true })`",36:"isolateGlobalState should be called before MobX is running any reactions",37:function(e){return"[mobx] `observableArray."+e+"()` mutates the array in-place, which is not allowed inside a derivation. Use `array.slice()."+e+"()` instead"},38:"'ownKeys()' can only be used on observable objects",39:"'defineProperty()' can only be used on observable objects"},yh=process.env.NODE_ENV!=="production"?mh:{};function B(i){for(var e=arguments.length,t=new Array(e>1?e-1:0),n=1;n<e;n++)t[n-1]=arguments[n];if(process.env.NODE_ENV!=="production"){var r=typeof i=="string"?i:yh[i];throw typeof r=="function"&&(r=r.apply(null,t)),new Error("[MobX] "+r)}throw new Error(typeof i=="number"?"[MobX] minified error nr: "+i+(t.length?" "+t.map(String).join(","):"")+". Find the full error at: https://github.com/mobxjs/mobx/blob/main/packages/mobx/src/errors.ts":"[MobX] "+i)}var bh={};function Ha(){return typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:bh}var Ya=Object.assign,oi=Object.getOwnPropertyDescriptor,Ke=Object.defineProperty,Rn=Object.prototype,ai=[];Object.freeze(ai);var pr={};Object.freeze(pr);var gh=typeof Proxy<"u",vh=Object.toString();function Qa(){gh||B(process.env.NODE_ENV!=="production"?"`Proxy` objects are not available in the current environment. Please configure MobX to enable a fallback implementation.`":"Proxy not available")}function Nn(i){process.env.NODE_ENV!=="production"&&T.verifyProxies&&B("MobX is currently configured to be able to run in ES5 mode, but in ES5 MobX won't be able to "+i)}function Re(){return++T.mobxGuid}function dr(i){var e=!1;return function(){if(!e)return e=!0,i.apply(this,arguments)}}var Xt=function(){};function ie(i){return typeof i=="function"}function Ut(i){var e=typeof i;switch(e){case"string":case"symbol":case"number":return!0}return!1}function si(i){return i!==null&&typeof i=="object"}function Ae(i){if(!si(i))return!1;var e=Object.getPrototypeOf(i);if(e==null)return!0;var t=Object.hasOwnProperty.call(e,"constructor")&&e.constructor;return typeof t=="function"&&t.toString()===vh}function Za(i){var e=i?.constructor;return e?e.name==="GeneratorFunction"||e.displayName==="GeneratorFunction":!1}function mr(i,e,t){Ke(i,e,{enumerable:!1,writable:!0,configurable:!0,value:t})}function es(i,e,t){Ke(i,e,{enumerable:!1,writable:!1,configurable:!0,value:t})}function bt(i,e){var t="isMobX"+i;return e.prototype[t]=!0,function(n){return si(n)&&n[t]===!0}}function Jt(i){return i instanceof Map}function $n(i){return i instanceof Set}var ts=typeof Object.getOwnPropertySymbols<"u";function wh(i){var e=Object.keys(i);if(!ts)return e;var t=Object.getOwnPropertySymbols(i);return t.length?[].concat(e,t.filter(function(n){return Rn.propertyIsEnumerable.call(i,n)})):e}var yr=typeof Reflect<"u"&&Reflect.ownKeys?Reflect.ownKeys:ts?function(i){return Object.getOwnPropertyNames(i).concat(Object.getOwnPropertySymbols(i))}:Object.getOwnPropertyNames;function br(i){return typeof i=="string"?i:typeof i=="symbol"?i.toString():new String(i).toString()}function ns(i){return i===null?null:typeof i=="object"?""+i:i}function je(i,e){return Rn.hasOwnProperty.call(i,e)}var kh=Object.getOwnPropertyDescriptors||function(e){var t={};return yr(e).forEach(function(n){t[n]=oi(e,n)}),t};function is(i,e){for(var t=0;t<e.length;t++){var n=e[t];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(i,Rh(n.key),n)}}function gr(i,e,t){return e&&is(i.prototype,e),t&&is(i,t),Object.defineProperty(i,"prototype",{writable:!1}),i}function Pt(){return Pt=Object.assign?Object.assign.bind():function(i){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var n in t)Object.prototype.hasOwnProperty.call(t,n)&&(i[n]=t[n])}return i},Pt.apply(this,arguments)}function rs(i,e){i.prototype=Object.create(e.prototype),i.prototype.constructor=i,vr(i,e)}function vr(i,e){return vr=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(n,r){return n.__proto__=r,n},vr(i,e)}function li(i){if(i===void 0)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return i}function Th(i,e){if(i){if(typeof i=="string")return os(i,e);var t=Object.prototype.toString.call(i).slice(8,-1);if(t==="Object"&&i.constructor&&(t=i.constructor.name),t==="Map"||t==="Set")return Array.from(i);if(t==="Arguments"||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t))return os(i,e)}}function os(i,e){(e==null||e>i.length)&&(e=i.length);for(var t=0,n=new Array(e);t<e;t++)n[t]=i[t];return n}function Ht(i,e){var t=typeof Symbol<"u"&&i[Symbol.iterator]||i["@@iterator"];if(t)return(t=t.call(i)).next.bind(t);if(Array.isArray(i)||(t=Th(i))||e&&i&&typeof i.length=="number"){t&&(i=t);var n=0;return function(){return n>=i.length?{done:!0}:{done:!1,value:i[n++]}}}throw new TypeError(`Invalid attempt to iterate non-iterable instance.
-In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)}function _h(i,e){if(typeof i!="object"||i===null)return i;var t=i[Symbol.toPrimitive];if(t!==void 0){var n=t.call(i,e||"default");if(typeof n!="object")return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return(e==="string"?String:Number)(i)}function Rh(i){var e=_h(i,"string");return typeof e=="symbol"?e:String(e)}var ot=Symbol("mobx-stored-annotations");function ze(i){function e(t,n){On(t,n,i)}return Object.assign(e,i)}function On(i,e,t){if(je(i,ot)||mr(i,ot,Pt({},i[ot])),process.env.NODE_ENV!=="production"&&ui(t)&&!je(i[ot],e)){var n=i.constructor.name+".prototype."+e.toString();B("'"+n+"' is decorated with 'override', but no such decorated member was found on prototype.")}Nh(i,t,e),ui(t)||(i[ot][e]=t)}function Nh(i,e,t){if(process.env.NODE_ENV!=="production"&&!ui(e)&&je(i[ot],t)){var n=i.constructor.name+".prototype."+t.toString(),r=i[ot][t].annotationType_,o=e.annotationType_;B("Cannot apply '@"+o+"' to '"+n+"':"+(`
-The field is already decorated with '@`+r+"'.")+`
-Re-decorating fields is not allowed.
-Use '@override' decorator for methods overridden by subclass.`)}}var U=Symbol("mobx administration"),En=function(){function i(t){t===void 0&&(t=process.env.NODE_ENV!=="production"?"Atom@"+Re():"Atom"),this.name_=void 0,this.isPendingUnobservation_=!1,this.isBeingObserved_=!1,this.observers_=new Set,this.diffValue_=0,this.lastAccessedBy_=0,this.lowestObserverState_=C.NOT_TRACKING_,this.onBOL=void 0,this.onBUOL=void 0,this.name_=t}var e=i.prototype;return e.onBO=function(){this.onBOL&&this.onBOL.forEach(function(n){return n()})},e.onBUO=function(){this.onBUOL&&this.onBUOL.forEach(function(n){return n()})},e.reportObserved=function(){return Bs(this)},e.reportChanged=function(){$e(),Is(this),T.stateVersion=T.stateVersion<Number.MAX_SAFE_INTEGER?T.stateVersion+1:Number.MIN_SAFE_INTEGER,Oe()},e.toString=function(){return this.name_},i}(),wr=bt("Atom",En);function as(i,e,t){e===void 0&&(e=Xt),t===void 0&&(t=Xt);var n=new En(i);return e!==Xt&&Up(n,e),t!==Xt&&Ws(n,t),n}function $h(i,e){return i===e}function Oh(i,e){return Pr(i,e)}function Eh(i,e){return Pr(i,e,1)}function Bh(i,e){return Object.is?Object.is(i,e):i===e?i!==0||1/i===1/e:i!==i&&e!==e}var at={identity:$h,structural:Oh,default:Bh,shallow:Eh};function Yt(i,e,t){return nn(i)?i:Array.isArray(i)?ae.array(i,{name:t}):Ae(i)?ae.object(i,void 0,{name:t}):Jt(i)?ae.map(i,{name:t}):$n(i)?ae.set(i,{name:t}):typeof i=="function"&&!wi(i)&&!ki(i)?Za(i)?An(i):Pn(t,i):i}function Ih(i,e,t){if(i==null||Ft(i)||on(i)||Ge(i)||Ct(i))return i;if(Array.isArray(i))return ae.array(i,{name:t,deep:!1});if(Ae(i))return ae.object(i,void 0,{name:t,deep:!1});if(Jt(i))return ae.map(i,{name:t,deep:!1});if($n(i))return ae.set(i,{name:t,deep:!1});process.env.NODE_ENV!=="production"&&B("The shallow modifier / decorator can only used in combination with arrays, objects, maps and sets")}function ci(i){return i}function Sh(i,e){return process.env.NODE_ENV!=="production"&&nn(i)&&B("observable.struct should not be used with observable values"),Pr(i,e)?e:i}var Dh="override";function ui(i){return i.annotationType_===Dh}function Bn(i,e){return{annotationType_:i,options_:e,make_:Uh,extend_:Ph}}function Uh(i,e,t,n){var r;if((r=this.options_)!=null&&r.bound)return this.extend_(i,e,t,!1)===null?0:1;if(n===i.target_)return this.extend_(i,e,t,!1)===null?0:2;if(wi(t.value))return 1;var o=ss(i,this,e,t,!1);return Ke(n,e,o),2}function Ph(i,e,t,n){var r=ss(i,this,e,t);return i.defineProperty_(e,r,n)}function Ah(i,e,t,n){var r=e.annotationType_,o=n.value;process.env.NODE_ENV!=="production"&&!ie(o)&&B("Cannot apply '"+r+"' to '"+i.name_+"."+t.toString()+"':"+(`
-'`+r+"' can only be used on properties with a function value."))}function ss(i,e,t,n,r){var o,c,s,l,a,u,d;r===void 0&&(r=T.safeDescriptors),Ah(i,e,t,n);var m=n.value;if((o=e.options_)!=null&&o.bound){var g;m=m.bind((g=i.proxy_)!=null?g:i.target_)}return{value:Qt((c=(s=e.options_)==null?void 0:s.name)!=null?c:t.toString(),m,(l=(a=e.options_)==null?void 0:a.autoAction)!=null?l:!1,(u=e.options_)!=null&&u.bound?(d=i.proxy_)!=null?d:i.target_:void 0),configurable:r?i.isPlainObject_:!0,enumerable:!1,writable:!r}}function ls(i,e){return{annotationType_:i,options_:e,make_:jh,extend_:xh}}function jh(i,e,t,n){var r;if(n===i.target_)return this.extend_(i,e,t,!1)===null?0:2;if((r=this.options_)!=null&&r.bound&&(!je(i.target_,e)||!ki(i.target_[e]))&&this.extend_(i,e,t,!1)===null)return 0;if(ki(t.value))return 1;var o=cs(i,this,e,t,!1,!1);return Ke(n,e,o),2}function xh(i,e,t,n){var r,o=cs(i,this,e,t,(r=this.options_)==null?void 0:r.bound);return i.defineProperty_(e,o,n)}function Lh(i,e,t,n){var r=e.annotationType_,o=n.value;process.env.NODE_ENV!=="production"&&!ie(o)&&B("Cannot apply '"+r+"' to '"+i.name_+"."+t.toString()+"':"+(`
-'`+r+"' can only be used on properties with a generator function value."))}function cs(i,e,t,n,r,o){o===void 0&&(o=T.safeDescriptors),Lh(i,e,t,n);var c=n.value;if(ki(c)||(c=An(c)),r){var s;c=c.bind((s=i.proxy_)!=null?s:i.target_),c.isMobXFlow=!0}return{value:c,configurable:o?i.isPlainObject_:!0,enumerable:!1,writable:!o}}function kr(i,e){return{annotationType_:i,options_:e,make_:Ch,extend_:Fh}}function Ch(i,e,t){return this.extend_(i,e,t,!1)===null?0:1}function Fh(i,e,t,n){return Wh(i,this,e,t),i.defineComputedProperty_(e,Pt({},this.options_,{get:t.get,set:t.set}),n)}function Wh(i,e,t,n){var r=e.annotationType_,o=n.get;process.env.NODE_ENV!=="production"&&!o&&B("Cannot apply '"+r+"' to '"+i.name_+"."+t.toString()+"':"+(`
-'`+r+"' can only be used on getter(+setter) properties."))}function fi(i,e){return{annotationType_:i,options_:e,make_:Mh,extend_:Vh}}function Mh(i,e,t){return this.extend_(i,e,t,!1)===null?0:1}function Vh(i,e,t,n){var r,o;return qh(i,this,e,t),i.defineObservableProperty_(e,t.value,(r=(o=this.options_)==null?void 0:o.enhancer)!=null?r:Yt,n)}function qh(i,e,t,n){var r=e.annotationType_;process.env.NODE_ENV!=="production"&&!("value"in n)&&B("Cannot apply '"+r+"' to '"+i.name_+"."+t.toString()+"':"+(`
-'`+r+"' cannot be used on getter/setter properties"))}var Kh="true",zh=us();function us(i){return{annotationType_:Kh,options_:i,make_:Gh,extend_:Xh}}function Gh(i,e,t,n){var r,o;if(t.get)return di.make_(i,e,t,n);if(t.set){var c=Qt(e.toString(),t.set);return n===i.target_?i.defineProperty_(e,{configurable:T.safeDescriptors?i.isPlainObject_:!0,set:c})===null?0:2:(Ke(n,e,{configurable:!0,set:c}),2)}if(n!==i.target_&&typeof t.value=="function"){var s;if(Za(t.value)){var l,a=(l=this.options_)!=null&&l.autoBind?An.bound:An;return a.make_(i,e,t,n)}var u=(s=this.options_)!=null&&s.autoBind?Pn.bound:Pn;return u.make_(i,e,t,n)}var d=((r=this.options_)==null?void 0:r.deep)===!1?ae.ref:ae;if(typeof t.value=="function"&&(o=this.options_)!=null&&o.autoBind){var m;t.value=t.value.bind((m=i.proxy_)!=null?m:i.target_)}return d.make_(i,e,t,n)}function Xh(i,e,t,n){var r,o;if(t.get)return di.extend_(i,e,t,n);if(t.set)return i.defineProperty_(e,{configurable:T.safeDescriptors?i.isPlainObject_:!0,set:Qt(e.toString(),t.set)},n);if(typeof t.value=="function"&&(r=this.options_)!=null&&r.autoBind){var c;t.value=t.value.bind((c=i.proxy_)!=null?c:i.target_)}var s=((o=this.options_)==null?void 0:o.deep)===!1?ae.ref:ae;return s.extend_(i,e,t,n)}var Jh="observable",Hh="observable.ref",Yh="observable.shallow",Qh="observable.struct",fs={deep:!0,name:void 0,defaultDecorator:void 0,proxy:!0};Object.freeze(fs);function hi(i){return i||fs}var hs=fi(Jh),Zh=fi(Hh,{enhancer:ci}),ep=fi(Yh,{enhancer:Ih}),tp=fi(Qh,{enhancer:Sh}),ps=ze(hs);function pi(i){return i.deep===!0?Yt:i.deep===!1?ci:ip(i.defaultDecorator)}function np(i){var e;return i?(e=i.defaultDecorator)!=null?e:us(i):void 0}function ip(i){var e,t;return i&&(e=(t=i.options_)==null?void 0:t.enhancer)!=null?e:Yt}function ds(i,e,t){if(Ut(e)){On(i,e,hs);return}return nn(i)?i:Ae(i)?ae.object(i,e,t):Array.isArray(i)?ae.array(i,e):Jt(i)?ae.map(i,e):$n(i)?ae.set(i,e):typeof i=="object"&&i!==null?i:ae.box(i,e)}Ya(ds,ps);var rp={box:function(e,t){var n=hi(t);return new At(e,pi(n),n.name,!0,n.equals)},array:function(e,t){var n=hi(t);return(T.useProxies===!1||n.proxy===!1?nd:Gp)(e,pi(n),n.name)},map:function(e,t){var n=hi(t);return new Qs(e,pi(n),n.name)},set:function(e,t){var n=hi(t);return new tl(e,pi(n),n.name)},object:function(e,t,n){return Pp(T.useProxies===!1||n?.proxy===!1?Ir({},n):qp({},n),e,t)},ref:ze(Zh),shallow:ze(ep),deep:ps,struct:ze(tp)},ae=Ya(ds,rp),ms="computed",op="computed.struct",ys=kr(ms),ap=kr(op,{equals:at.structural}),di=function(e,t){if(Ut(t))return On(e,t,ys);if(Ae(e))return ze(kr(ms,e));process.env.NODE_ENV!=="production"&&(ie(e)||B("First argument to `computed` should be an expression."),ie(t)&&B("A setter as second argument is no longer supported, use `{ set: fn }` option instead"));var n=Ae(t)?t:{};return n.get=e,n.name||(n.name=e.name||""),new Zt(n)};Object.assign(di,ys),di.struct=ze(ap);var bs,gs,mi=0,sp=1,lp=(bs=(gs=oi(function(){},"name"))==null?void 0:gs.configurable)!=null?bs:!1,vs={value:"action",configurable:!0,writable:!1,enumerable:!1};function Qt(i,e,t,n){t===void 0&&(t=!1),process.env.NODE_ENV!=="production"&&(ie(e)||B("`action` can only be invoked on functions"),(typeof i!="string"||!i)&&B("actions should have valid names, got: '"+i+"'"));function r(){return ws(i,t,e,n||this,arguments)}return r.isMobxAction=!0,lp&&(vs.value=i,Ke(r,"name",vs)),r}function ws(i,e,t,n,r){var o=cp(i,e,n,r);try{return t.apply(n,r)}catch(c){throw o.error_=c,c}finally{up(o)}}function cp(i,e,t,n){var r=process.env.NODE_ENV!=="production"&&he()&&!!i,o=0;if(process.env.NODE_ENV!=="production"&&r){o=Date.now();var c=n?Array.from(n):ai;be({type:Or,name:i,object:t,arguments:c})}var s=T.trackingDerivation,l=!e||!s;$e();var a=T.allowStateChanges;l&&(tn(),a=In(!0));var u=Rr(!0),d={runAsAction_:l,prevDerivation_:s,prevAllowStateChanges_:a,prevAllowStateReads_:u,notifySpy_:r,startTime_:o,actionId_:sp++,parentActionId_:mi};return mi=d.actionId_,d}function up(i){mi!==i.actionId_&&B(30),mi=i.parentActionId_,i.error_!==void 0&&(T.suppressReactionErrors=!0),Sn(i.prevAllowStateChanges_),Un(i.prevAllowStateReads_),Oe(),i.runAsAction_&&gt(i.prevDerivation_),process.env.NODE_ENV!=="production"&&i.notifySpy_&&ge({time:Date.now()-i.startTime_}),T.suppressReactionErrors=!1}function ks(i,e){var t=In(i);try{return e()}finally{Sn(t)}}function In(i){var e=T.allowStateChanges;return T.allowStateChanges=i,e}function Sn(i){T.allowStateChanges=i}var Ts,fp="create";Ts=Symbol.toPrimitive;var At=function(i){rs(e,i);function e(n,r,o,c,s){var l;return o===void 0&&(o=process.env.NODE_ENV!=="production"?"ObservableValue@"+Re():"ObservableValue"),c===void 0&&(c=!0),s===void 0&&(s=at.default),l=i.call(this,o)||this,l.enhancer=void 0,l.name_=void 0,l.equals=void 0,l.hasUnreportedChange_=!1,l.interceptors_=void 0,l.changeListeners_=void 0,l.value_=void 0,l.dehancer=void 0,l.enhancer=r,l.name_=o,l.equals=s,l.value_=r(n,void 0,o),process.env.NODE_ENV!=="production"&&c&&he()&&jt({type:fp,object:li(l),observableKind:"value",debugObjectName:l.name_,newValue:""+l.value_}),l}var t=e.prototype;return t.dehanceValue=function(r){return this.dehancer!==void 0?this.dehancer(r):r},t.set=function(r){var o=this.value_;if(r=this.prepareNewValue_(r),r!==T.UNCHANGED){var c=he();process.env.NODE_ENV!=="production"&&c&&be({type:Ce,object:this,observableKind:"value",debugObjectName:this.name_,newValue:r,oldValue:o}),this.setNewValue_(r),process.env.NODE_ENV!=="production"&&c&&ge()}},t.prepareNewValue_=function(r){if(en(this),Ee(this)){var o=Be(this,{object:this,type:Ce,newValue:r});if(!o)return T.UNCHANGED;r=o.newValue}return r=this.enhancer(r,this.value_,this.name_),this.equals(this.value_,r)?T.UNCHANGED:r},t.setNewValue_=function(r){var o=this.value_;this.value_=r,this.reportChanged(),xe(this)&&Le(this,{type:Ce,object:this,newValue:r,oldValue:o})},t.get=function(){return this.reportObserved(),this.dehanceValue(this.value_)},t.intercept_=function(r){return jn(this,r)},t.observe_=function(r,o){return o&&r({observableKind:"value",debugObjectName:this.name_,object:this,type:Ce,newValue:this.value_,oldValue:void 0}),xn(this,r)},t.raw=function(){return this.value_},t.toJSON=function(){return this.get()},t.toString=function(){return this.name_+"["+this.value_+"]"},t.valueOf=function(){return ns(this.get())},t[Ts]=function(){return this.valueOf()},e}(En),hp=bt("ObservableValue",At),_s;_s=Symbol.toPrimitive;var Zt=function(){function i(t){this.dependenciesState_=C.NOT_TRACKING_,this.observing_=[],this.newObserving_=null,this.isBeingObserved_=!1,this.isPendingUnobservation_=!1,this.observers_=new Set,this.diffValue_=0,this.runId_=0,this.lastAccessedBy_=0,this.lowestObserverState_=C.UP_TO_DATE_,this.unboundDepsCount_=0,this.value_=new yi(null),this.name_=void 0,this.triggeredBy_=void 0,this.isComputing_=!1,this.isRunningSetter_=!1,this.derivation=void 0,this.setter_=void 0,this.isTracing_=Ne.NONE,this.scope_=void 0,this.equals_=void 0,this.requiresReaction_=void 0,this.keepAlive_=void 0,this.onBOL=void 0,this.onBUOL=void 0,t.get||B(31),this.derivation=t.get,this.name_=t.name||(process.env.NODE_ENV!=="production"?"ComputedValue@"+Re():"ComputedValue"),t.set&&(this.setter_=Qt(process.env.NODE_ENV!=="production"?this.name_+"-setter":"ComputedValue-setter",t.set)),this.equals_=t.equals||(t.compareStructural||t.struct?at.structural:at.default),this.scope_=t.context,this.requiresReaction_=t.requiresReaction,this.keepAlive_=!!t.keepAlive}var e=i.prototype;return e.onBecomeStale_=function(){gp(this)},e.onBO=function(){this.onBOL&&this.onBOL.forEach(function(n){return n()})},e.onBUO=function(){this.onBUOL&&this.onBUOL.forEach(function(n){return n()})},e.get=function(){if(this.isComputing_&&B(32,this.name_,this.derivation),T.inBatch===0&&this.observers_.size===0&&!this.keepAlive_)Tr(this)&&(this.warnAboutUntrackedRead_(),$e(),this.value_=this.computeValue_(!1),Oe());else if(Bs(this),Tr(this)){var n=T.trackingContext;this.keepAlive_&&!n&&(T.trackingContext=this),this.trackAndCompute()&&bp(this),T.trackingContext=n}var r=this.value_;if(bi(r))throw r.cause;return r},e.set=function(n){if(this.setter_){this.isRunningSetter_&&B(33,this.name_),this.isRunningSetter_=!0;try{this.setter_.call(this.scope_,n)}finally{this.isRunningSetter_=!1}}else B(34,this.name_)},e.trackAndCompute=function(){var n=this.value_,r=this.dependenciesState_===C.NOT_TRACKING_,o=this.computeValue_(!0),c=r||bi(n)||bi(o)||!this.equals_(n,o);return c&&(this.value_=o,process.env.NODE_ENV!=="production"&&he()&&jt({observableKind:"computed",debugObjectName:this.name_,object:this.scope_,type:"update",oldValue:n,newValue:o})),c},e.computeValue_=function(n){this.isComputing_=!0;var r=In(!1),o;if(n)o=Rs(this,this.derivation,this.scope_);else if(T.disableErrorBoundaries===!0)o=this.derivation.call(this.scope_);else try{o=this.derivation.call(this.scope_)}catch(c){o=new yi(c)}return Sn(r),this.isComputing_=!1,o},e.suspend_=function(){this.keepAlive_||(_r(this),this.value_=void 0,process.env.NODE_ENV!=="production"&&this.isTracing_!==Ne.NONE&&console.log("[mobx.trace] Computed value '"+this.name_+"' was suspended and it will recompute on the next access."))},e.observe_=function(n,r){var o=this,c=!0,s=void 0;return Op(function(){var l=o.get();if(!c||r){var a=tn();n({observableKind:"computed",debugObjectName:o.name_,type:Ce,object:o,newValue:l,oldValue:s}),gt(a)}c=!1,s=l})},e.warnAboutUntrackedRead_=function(){process.env.NODE_ENV!=="production"&&(this.isTracing_!==Ne.NONE&&console.log("[mobx.trace] Computed value '"+this.name_+"' is being read outside a reactive context. Doing a full recompute."),(typeof this.requiresReaction_=="boolean"?this.requiresReaction_:T.computedRequiresReaction)&&console.warn("[mobx] Computed value '"+this.name_+"' is being read outside a reactive context. Doing a full recompute."))},e.toString=function(){return this.name_+"["+this.derivation.toString()+"]"},e.valueOf=function(){return ns(this.get())},e[_s]=function(){return this.valueOf()},i}(),Dn=bt("ComputedValue",Zt),C;(function(i){i[i.NOT_TRACKING_=-1]="NOT_TRACKING_",i[i.UP_TO_DATE_=0]="UP_TO_DATE_",i[i.POSSIBLY_STALE_=1]="POSSIBLY_STALE_",i[i.STALE_=2]="STALE_"})(C||(C={}));var Ne;(function(i){i[i.NONE=0]="NONE",i[i.LOG=1]="LOG",i[i.BREAK=2]="BREAK"})(Ne||(Ne={}));var yi=function(e){this.cause=void 0,this.cause=e};function bi(i){return i instanceof yi}function Tr(i){switch(i.dependenciesState_){case C.UP_TO_DATE_:return!1;case C.NOT_TRACKING_:case C.STALE_:return!0;case C.POSSIBLY_STALE_:{for(var e=Rr(!0),t=tn(),n=i.observing_,r=n.length,o=0;o<r;o++){var c=n[o];if(Dn(c)){if(T.disableErrorBoundaries)c.get();else try{c.get()}catch{return gt(t),Un(e),!0}if(i.dependenciesState_===C.STALE_)return gt(t),Un(e),!0}}return $s(i),gt(t),Un(e),!1}}}function en(i){if(process.env.NODE_ENV!=="production"){var e=i.observers_.size>0;!T.allowStateChanges&&(e||T.enforceActions==="always")&&console.warn("[MobX] "+(T.enforceActions?"Since strict-mode is enabled, changing (observed) observable values without using an action is not allowed. Tried to modify: ":"Side effects like changing state are not allowed at this point. Are you trying to modify state from, for example, a computed value or the render function of a React component? You can wrap side effects in 'runInAction' (or decorate functions with 'action') if needed. Tried to modify: ")+i.name_)}}function pp(i){process.env.NODE_ENV!=="production"&&!T.allowStateReads&&T.observableRequiresReaction&&console.warn("[mobx] Observable '"+i.name_+"' being read outside a reactive context.")}function Rs(i,e,t){var n=Rr(!0);$s(i),i.newObserving_=new Array(i.observing_.length+100),i.unboundDepsCount_=0,i.runId_=++T.runId;var r=T.trackingDerivation;T.trackingDerivation=i,T.inBatch++;var o;if(T.disableErrorBoundaries===!0)o=e.call(t);else try{o=e.call(t)}catch(c){o=new yi(c)}return T.inBatch--,T.trackingDerivation=r,mp(i),dp(i),Un(n),o}function dp(i){process.env.NODE_ENV!=="production"&&i.observing_.length===0&&(typeof i.requiresObservable_=="boolean"?i.requiresObservable_:T.reactionRequiresObservable)&&console.warn("[mobx] Derivation '"+i.name_+"' is created/updated without reading any observable value.")}function mp(i){for(var e=i.observing_,t=i.observing_=i.newObserving_,n=C.UP_TO_DATE_,r=0,o=i.unboundDepsCount_,c=0;c<o;c++){var s=t[c];s.diffValue_===0&&(s.diffValue_=1,r!==c&&(t[r]=s),r++),s.dependenciesState_>n&&(n=s.dependenciesState_)}for(t.length=r,i.newObserving_=null,o=e.length;o--;){var l=e[o];l.diffValue_===0&&Os(l,i),l.diffValue_=0}for(;r--;){var a=t[r];a.diffValue_===1&&(a.diffValue_=0,yp(a,i))}n!==C.UP_TO_DATE_&&(i.dependenciesState_=n,i.onBecomeStale_())}function _r(i){var e=i.observing_;i.observing_=[];for(var t=e.length;t--;)Os(e[t],i);i.dependenciesState_=C.NOT_TRACKING_}function Ns(i){var e=tn();try{return i()}finally{gt(e)}}function tn(){var i=T.trackingDerivation;return T.trackingDerivation=null,i}function gt(i){T.trackingDerivation=i}function Rr(i){var e=T.allowStateReads;return T.allowStateReads=i,e}function Un(i){T.allowStateReads=i}function $s(i){if(i.dependenciesState_!==C.UP_TO_DATE_){i.dependenciesState_=C.UP_TO_DATE_;for(var e=i.observing_,t=e.length;t--;)e[t].lowestObserverState_=C.UP_TO_DATE_}}var Nr=function(){this.version=6,this.UNCHANGED={},this.trackingDerivation=null,this.trackingContext=null,this.runId=0,this.mobxGuid=0,this.inBatch=0,this.pendingUnobservations=[],this.pendingReactions=[],this.isRunningReactions=!1,this.allowStateChanges=!1,this.allowStateReads=!0,this.enforceActions=!0,this.spyListeners=[],this.globalReactionErrorHandlers=[],this.computedRequiresReaction=!1,this.reactionRequiresObservable=!1,this.observableRequiresReaction=!1,this.disableErrorBoundaries=!1,this.suppressReactionErrors=!1,this.useProxies=!0,this.verifyProxies=!1,this.safeDescriptors=!0,this.stateVersion=Number.MIN_SAFE_INTEGER},$r=!0,T=function(){var i=Ha();return i.__mobxInstanceCount>0&&!i.__mobxGlobals&&($r=!1),i.__mobxGlobals&&i.__mobxGlobals.version!==new Nr().version&&($r=!1),$r?i.__mobxGlobals?(i.__mobxInstanceCount+=1,i.__mobxGlobals.UNCHANGED||(i.__mobxGlobals.UNCHANGED={}),i.__mobxGlobals):(i.__mobxInstanceCount=1,i.__mobxGlobals=new Nr):(setTimeout(function(){B(35)},1),new Nr)}();function yp(i,e){i.observers_.add(e),i.lowestObserverState_>e.dependenciesState_&&(i.lowestObserverState_=e.dependenciesState_)}function Os(i,e){i.observers_.delete(e),i.observers_.size===0&&Es(i)}function Es(i){i.isPendingUnobservation_===!1&&(i.isPendingUnobservation_=!0,T.pendingUnobservations.push(i))}function $e(){T.inBatch++}function Oe(){if(--T.inBatch===0){Ps();for(var i=T.pendingUnobservations,e=0;e<i.length;e++){var t=i[e];t.isPendingUnobservation_=!1,t.observers_.size===0&&(t.isBeingObserved_&&(t.isBeingObserved_=!1,t.onBUO()),t instanceof Zt&&t.suspend_())}T.pendingUnobservations=[]}}function Bs(i){pp(i);var e=T.trackingDerivation;return e!==null?(e.runId_!==i.lastAccessedBy_&&(i.lastAccessedBy_=e.runId_,e.newObserving_[e.unboundDepsCount_++]=i,!i.isBeingObserved_&&T.trackingContext&&(i.isBeingObserved_=!0,i.onBO())),i.isBeingObserved_):(i.observers_.size===0&&T.inBatch>0&&Es(i),!1)}function Is(i){i.lowestObserverState_!==C.STALE_&&(i.lowestObserverState_=C.STALE_,i.observers_.forEach(function(e){e.dependenciesState_===C.UP_TO_DATE_&&(process.env.NODE_ENV!=="production"&&e.isTracing_!==Ne.NONE&&Ss(e,i),e.onBecomeStale_()),e.dependenciesState_=C.STALE_}))}function bp(i){i.lowestObserverState_!==C.STALE_&&(i.lowestObserverState_=C.STALE_,i.observers_.forEach(function(e){e.dependenciesState_===C.POSSIBLY_STALE_?(e.dependenciesState_=C.STALE_,process.env.NODE_ENV!=="production"&&e.isTracing_!==Ne.NONE&&Ss(e,i)):e.dependenciesState_===C.UP_TO_DATE_&&(i.lowestObserverState_=C.UP_TO_DATE_)}))}function gp(i){i.lowestObserverState_===C.UP_TO_DATE_&&(i.lowestObserverState_=C.POSSIBLY_STALE_,i.observers_.forEach(function(e){e.dependenciesState_===C.UP_TO_DATE_&&(e.dependenciesState_=C.POSSIBLY_STALE_,e.onBecomeStale_())}))}function Ss(i,e){if(console.log("[mobx.trace] '"+i.name_+"' is invalidated due to a change in: '"+e.name_+"'"),i.isTracing_===Ne.BREAK){var t=[];Ds(Ap(i),t,1),new Function(`debugger;
-/*
-Tracing '`+i.name_+`'
+var room = function ($, m, f, a, ee, u, g) {
+  "use strict";
+  let Ke = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.OptionalMap", [{no: 1, name: "value", kind: "map", K: 9, V: {kind: "scalar", T: 9}}])
+    }
 
-You are entering this break point because derivation '`+i.name_+"' is being traced and '"+e.name_+`' is now forcing it to update.
-Just follow the stacktrace you should now see in the devtools to see precisely what piece of your code is causing this update
-The stackframe you are looking for is at least ~6-8 stack-frames up.
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.value = {}, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
 
-`+(i instanceof Zt?i.derivation.toString().replace(/[*]\//g,"/"):"")+`
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            this.binaryReadMap1(n.value, e, o);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
 
-The dependencies for this derivation are:
+    binaryReadMap1(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.OptionalMap.value")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
 
-`+t.join(`
-`)+`
-*/
-    `)()}}function Ds(i,e,t){if(e.length>=1e3){e.push("(and many more)");return}e.push(""+"	".repeat(t-1)+i.name),i.dependencies&&i.dependencies.forEach(function(n){return Ds(n,e,t+1)})}var gi=function(){function i(t,n,r,o){t===void 0&&(t=process.env.NODE_ENV!=="production"?"Reaction@"+Re():"Reaction"),this.name_=void 0,this.onInvalidate_=void 0,this.errorHandler_=void 0,this.requiresObservable_=void 0,this.observing_=[],this.newObserving_=[],this.dependenciesState_=C.NOT_TRACKING_,this.diffValue_=0,this.runId_=0,this.unboundDepsCount_=0,this.isDisposed_=!1,this.isScheduled_=!1,this.isTrackPending_=!1,this.isRunning_=!1,this.isTracing_=Ne.NONE,this.name_=t,this.onInvalidate_=n,this.errorHandler_=r,this.requiresObservable_=o}var e=i.prototype;return e.onBecomeStale_=function(){this.schedule_()},e.schedule_=function(){this.isScheduled_||(this.isScheduled_=!0,T.pendingReactions.push(this),Ps())},e.isScheduled=function(){return this.isScheduled_},e.runReaction_=function(){if(!this.isDisposed_){$e(),this.isScheduled_=!1;var n=T.trackingContext;if(T.trackingContext=this,Tr(this)){this.isTrackPending_=!0;try{this.onInvalidate_(),process.env.NODE_ENV!=="production"&&this.isTrackPending_&&he()&&jt({name:this.name_,type:"scheduled-reaction"})}catch(r){this.reportExceptionInDerivation_(r)}}T.trackingContext=n,Oe()}},e.track=function(n){if(!this.isDisposed_){$e();var r=he(),o;process.env.NODE_ENV!=="production"&&r&&(o=Date.now(),be({name:this.name_,type:"reaction"})),this.isRunning_=!0;var c=T.trackingContext;T.trackingContext=this;var s=Rs(this,n,void 0);T.trackingContext=c,this.isRunning_=!1,this.isTrackPending_=!1,this.isDisposed_&&_r(this),bi(s)&&this.reportExceptionInDerivation_(s.cause),process.env.NODE_ENV!=="production"&&r&&ge({time:Date.now()-o}),Oe()}},e.reportExceptionInDerivation_=function(n){var r=this;if(this.errorHandler_){this.errorHandler_(n,this);return}if(T.disableErrorBoundaries)throw n;var o=process.env.NODE_ENV!=="production"?"[mobx] Encountered an uncaught exception that was thrown by a reaction or observer component, in: '"+this+"'":"[mobx] uncaught error in '"+this+"'";T.suppressReactionErrors?process.env.NODE_ENV!=="production"&&console.warn("[mobx] (error in reaction '"+this.name_+"' suppressed, fix error of causing action below)"):console.error(o,n),process.env.NODE_ENV!=="production"&&he()&&jt({type:"error",name:this.name_,message:o,error:""+n}),T.globalReactionErrorHandlers.forEach(function(c){return c(n,r)})},e.dispose=function(){this.isDisposed_||(this.isDisposed_=!0,this.isRunning_||($e(),_r(this),Oe()))},e.getDisposer_=function(){var n=this.dispose.bind(this);return n[U]=this,n},e.toString=function(){return"Reaction["+this.name_+"]"},e.trace=function(n){n===void 0&&(n=!1),Wp(this,n)},i}(),Us=100,vp=function(e){return e()};function Ps(){T.inBatch>0||T.isRunningReactions||vp(wp)}function wp(){T.isRunningReactions=!0;for(var i=T.pendingReactions,e=0;i.length>0;){++e===Us&&(console.error(process.env.NODE_ENV!=="production"?"Reaction doesn't converge to a stable state after "+Us+" iterations."+(" Probably there is a cycle in the reactive function: "+i[0]):"[mobx] cycle in reaction: "+i[0]),i.splice(0));for(var t=i.splice(0),n=0,r=t.length;n<r;n++)t[n].runReaction_()}T.isRunningReactions=!1}var vi=bt("Reaction",gi);function he(){return process.env.NODE_ENV!=="production"&&!!T.spyListeners.length}function jt(i){if(process.env.NODE_ENV!=="production"&&T.spyListeners.length)for(var e=T.spyListeners,t=0,n=e.length;t<n;t++)e[t](i)}function be(i){if(process.env.NODE_ENV!=="production"){var e=Pt({},i,{spyReportStart:!0});jt(e)}}var kp={type:"report-end",spyReportEnd:!0};function ge(i){process.env.NODE_ENV!=="production"&&jt(i?Pt({},i,{type:"report-end",spyReportEnd:!0}):kp)}function Tp(i){return process.env.NODE_ENV==="production"?(console.warn("[mobx.spy] Is a no-op in production builds"),function(){}):(T.spyListeners.push(i),dr(function(){T.spyListeners=T.spyListeners.filter(function(e){return e!==i})}))}var Or="action",_p="action.bound",As="autoAction",Rp="autoAction.bound",js="<unnamed action>",xs=Bn(Or),Np=Bn(_p,{bound:!0}),Ls=Bn(As,{autoAction:!0}),$p=Bn(Rp,{autoAction:!0,bound:!0});function Cs(i){var e=function(n,r){if(ie(n))return Qt(n.name||js,n,i);if(ie(r))return Qt(n,r,i);if(Ut(r))return On(n,r,i?Ls:xs);if(Ut(n))return ze(Bn(i?As:Or,{name:n,autoAction:i}));process.env.NODE_ENV!=="production"&&B("Invalid arguments for `action`")};return e}var xt=Cs(!1);Object.assign(xt,xs);var Pn=Cs(!0);Object.assign(Pn,Ls),xt.bound=ze(Np),Pn.bound=ze($p);function G(i){return ws(i.name||js,!1,i,this,void 0)}function wi(i){return ie(i)&&i.isMobxAction===!0}function Op(i,e){var t,n;e===void 0&&(e=pr),process.env.NODE_ENV!=="production"&&(ie(i)||B("Autorun expects a function as first argument"),wi(i)&&B("Autorun does not accept actions since actions are untrackable"));var r=(t=(n=e)==null?void 0:n.name)!=null?t:process.env.NODE_ENV!=="production"?i.name||"Autorun@"+Re():"Autorun",o=!e.scheduler&&!e.delay,c;if(o)c=new gi(r,function(){this.track(a)},e.onError,e.requiresObservable);else{var s=Fs(e),l=!1;c=new gi(r,function(){l||(l=!0,s(function(){l=!1,c.isDisposed_||c.track(a)}))},e.onError,e.requiresObservable)}function a(){i(c)}return c.schedule_(),c.getDisposer_()}var Ep=function(e){return e()};function Fs(i){return i.scheduler?i.scheduler:i.delay?function(e){return setTimeout(e,i.delay)}:Ep}function Bp(i,e,t){var n;t===void 0&&(t=pr),process.env.NODE_ENV!=="production"&&((!ie(i)||!ie(e))&&B("First and second argument to reaction should be functions"),Ae(t)||B("Third argument of reactions should be an object"));var r=(n=t.name)!=null?n:process.env.NODE_ENV!=="production"?"Reaction@"+Re():"Reaction",o=xt(r,t.onError?Ip(t.onError,e):e),c=!t.scheduler&&!t.delay,s=Fs(t),l=!0,a=!1,u,d,m=t.compareStructural?at.structural:t.equals||at.default,g=new gi(r,function(){l||c?N():a||(a=!0,s(N))},t.onError,t.requiresObservable);function N(){if(a=!1,!g.isDisposed_){var O=!1;g.track(function(){var _=ks(!1,function(){return i(g)});O=l||!m(u,_),d=u,u=_}),(l&&t.fireImmediately||!l&&O)&&o(u,d,g),l=!1}}return g.schedule_(),g.getDisposer_()}function Ip(i,e){return function(){try{return e.apply(this,arguments)}catch(t){i.call(this,t)}}}var Sp="onBO",Dp="onBUO";function Up(i,e,t){return Ms(Sp,i,e,t)}function Ws(i,e,t){return Ms(Dp,i,e,t)}function Ms(i,e,t,n){var r=typeof n=="function"?kt(e,t):kt(e),o=ie(n)?n:t,c=i+"L";return r[c]?r[c].add(o):r[c]=new Set([o]),function(){var s=r[c];s&&(s.delete(o),s.size===0&&delete r[c])}}function Pp(i,e,t,n){process.env.NODE_ENV!=="production"&&(arguments.length>4&&B("'extendObservable' expected 2-4 arguments"),typeof i!="object"&&B("'extendObservable' expects an object as first argument"),Ge(i)&&B("'extendObservable' should not be used on maps, use map.merge instead"),Ae(e)||B("'extendObservable' only accepts plain objects as second argument"),(nn(e)||nn(t))&&B("Extending an object with another observable (object) is not supported"));var r=kh(e),o=Ir(i,n)[U];$e();try{yr(r).forEach(function(c){o.extend_(c,r[c],t&&c in t?t[c]:!0)})}finally{Oe()}return i}function Ap(i,e){return Vs(kt(i,e))}function Vs(i){var e={name:i.name_};return i.observing_&&i.observing_.length>0&&(e.dependencies=jp(i.observing_).map(Vs)),e}function jp(i){return Array.from(new Set(i))}var xp=0;function qs(){this.message="FLOW_CANCELLED"}qs.prototype=Object.create(Error.prototype);var Ks=ls("flow"),Lp=ls("flow.bound",{bound:!0}),An=Object.assign(function(e,t){if(Ut(t))return On(e,t,Ks);process.env.NODE_ENV!=="production"&&arguments.length!==1&&B("Flow expects single argument with generator function");var n=e,r=n.name||"<unnamed flow>",o=function(){var s=this,l=arguments,a=++xp,u=xt(r+" - runid: "+a+" - init",n).apply(s,l),d,m=void 0,g=new Promise(function(N,O){var _=0;d=O;function j(R){m=void 0;var E;try{E=xt(r+" - runid: "+a+" - yield "+_++,u.next).call(u,R)}catch(S){return O(S)}D(E)}function I(R){m=void 0;var E;try{E=xt(r+" - runid: "+a+" - yield "+_++,u.throw).call(u,R)}catch(S){return O(S)}D(E)}function D(R){if(ie(R?.then)){R.then(D,O);return}return R.done?N(R.value):(m=Promise.resolve(R.value),m.then(j,I))}j(void 0)});return g.cancel=xt(r+" - runid: "+a+" - cancel",function(){try{m&&zs(m);var N=u.return(void 0),O=Promise.resolve(N.value);O.then(Xt,Xt),zs(O),d(new qs)}catch(_){d(_)}}),g};return o.isMobXFlow=!0,o},Ks);An.bound=ze(Lp);function zs(i){ie(i.cancel)&&i.cancel()}function ki(i){return i?.isMobXFlow===!0}function Cp(i,e){return i?e!==void 0?process.env.NODE_ENV!=="production"&&(Ge(i)||on(i))?B("isObservable(object, propertyName) is not supported for arrays and maps. Use map.has or array.length instead."):Ft(i)?i[U].values_.has(e):!1:Ft(i)||!!i[U]||wr(i)||vi(i)||Dn(i):!1}function nn(i){return process.env.NODE_ENV!=="production"&&arguments.length!==1&&B("isObservable expects only 1 argument. Use isObservableProp to inspect the observability of a property"),Cp(i)}function Fp(i){if(Ft(i))return i[U].ownKeys_();B(38)}function Ti(i,e,t){return i.set(e,t),t}function rn(i,e){if(i==null||typeof i!="object"||i instanceof Date||!nn(i))return i;if(hp(i)||Dn(i))return rn(i.get(),e);if(e.has(i))return e.get(i);if(on(i)){var t=Ti(e,i,new Array(i.length));return i.forEach(function(c,s){t[s]=rn(c,e)}),t}if(Ct(i)){var n=Ti(e,i,new Set);return i.forEach(function(c){n.add(rn(c,e))}),n}if(Ge(i)){var r=Ti(e,i,new Map);return i.forEach(function(c,s){r.set(s,rn(c,e))}),r}else{var o=Ti(e,i,{});return Fp(i).forEach(function(c){Rn.propertyIsEnumerable.call(i,c)&&(o[c]=rn(i[c],e))}),o}}function Gs(i,e){return process.env.NODE_ENV!=="production"&&e&&B("toJS no longer supports options"),rn(i,new Map)}function Wp(){process.env.NODE_ENV==="production"&&B("trace() is not available in production builds");for(var i=!1,e=arguments.length,t=new Array(e),n=0;n<e;n++)t[n]=arguments[n];typeof t[t.length-1]=="boolean"&&(i=t.pop());var r=Mp(t);if(!r)return B("'trace(break?)' can only be used inside a tracked computed value or a Reaction. Consider passing in the computed value or reaction explicitly");r.isTracing_===Ne.NONE&&console.log("[mobx.trace] '"+r.name_+"' tracing enabled"),r.isTracing_=i?Ne.BREAK:Ne.LOG}function Mp(i){switch(i.length){case 0:return T.trackingDerivation;case 1:return kt(i[0]);case 2:return kt(i[0],i[1])}}function st(i,e){e===void 0&&(e=void 0),$e();try{return i.apply(e)}finally{Oe()}}function Lt(i){return i[U]}var Vp={has:function(e,t){return process.env.NODE_ENV!=="production"&&T.trackingDerivation&&Nn("detect new properties using the 'in' operator. Use 'has' from 'mobx' instead."),Lt(e).has_(t)},get:function(e,t){return Lt(e).get_(t)},set:function(e,t,n){var r;return Ut(t)?(process.env.NODE_ENV!=="production"&&!Lt(e).values_.has(t)&&Nn("add a new observable property through direct assignment. Use 'set' from 'mobx' instead."),(r=Lt(e).set_(t,n,!0))!=null?r:!0):!1},deleteProperty:function(e,t){var n;return process.env.NODE_ENV!=="production"&&Nn("delete properties from an observable object. Use 'remove' from 'mobx' instead."),Ut(t)?(n=Lt(e).delete_(t,!0))!=null?n:!0:!1},defineProperty:function(e,t,n){var r;return process.env.NODE_ENV!=="production"&&Nn("define property on an observable object. Use 'defineProperty' from 'mobx' instead."),(r=Lt(e).defineProperty_(t,n))!=null?r:!0},ownKeys:function(e){return process.env.NODE_ENV!=="production"&&T.trackingDerivation&&Nn("iterate keys to detect added / removed properties. Use 'keys' from 'mobx' instead."),Lt(e).ownKeys_()},preventExtensions:function(e){B(13)}};function qp(i,e){var t,n;return Qa(),i=Ir(i,e),(n=(t=i[U]).proxy_)!=null?n:t.proxy_=new Proxy(i,Vp)}function Ee(i){return i.interceptors_!==void 0&&i.interceptors_.length>0}function jn(i,e){var t=i.interceptors_||(i.interceptors_=[]);return t.push(e),dr(function(){var n=t.indexOf(e);n!==-1&&t.splice(n,1)})}function Be(i,e){var t=tn();try{for(var n=[].concat(i.interceptors_||[]),r=0,o=n.length;r<o&&(e=n[r](e),e&&!e.type&&B(14),!!e);r++);return e}finally{gt(t)}}function xe(i){return i.changeListeners_!==void 0&&i.changeListeners_.length>0}function xn(i,e){var t=i.changeListeners_||(i.changeListeners_=[]);return t.push(e),dr(function(){var n=t.indexOf(e);n!==-1&&t.splice(n,1)})}function Le(i,e){var t=tn(),n=i.changeListeners_;if(n){n=n.slice();for(var r=0,o=n.length;r<o;r++)n[r](e);gt(t)}}var Xs="splice",Ce="update",Kp=1e4,zp={get:function(e,t){var n=e[U];return t===U?n:t==="length"?n.getArrayLength_():typeof t=="string"&&!isNaN(t)?n.get_(parseInt(t)):je(_i,t)?_i[t]:e[t]},set:function(e,t,n){var r=e[U];return t==="length"&&r.setArrayLength_(n),typeof t=="symbol"||isNaN(t)?e[t]=n:r.set_(parseInt(t),n),!0},preventExtensions:function(){B(15)}},Er=function(){function i(t,n,r,o){t===void 0&&(t=process.env.NODE_ENV!=="production"?"ObservableArray@"+Re():"ObservableArray"),this.owned_=void 0,this.legacyMode_=void 0,this.atom_=void 0,this.values_=[],this.interceptors_=void 0,this.changeListeners_=void 0,this.enhancer_=void 0,this.dehancer=void 0,this.proxy_=void 0,this.lastKnownLength_=0,this.owned_=r,this.legacyMode_=o,this.atom_=new En(t),this.enhancer_=function(c,s){return n(c,s,process.env.NODE_ENV!=="production"?t+"[..]":"ObservableArray[..]")}}var e=i.prototype;return e.dehanceValue_=function(n){return this.dehancer!==void 0?this.dehancer(n):n},e.dehanceValues_=function(n){return this.dehancer!==void 0&&n.length>0?n.map(this.dehancer):n},e.intercept_=function(n){return jn(this,n)},e.observe_=function(n,r){return r===void 0&&(r=!1),r&&n({observableKind:"array",object:this.proxy_,debugObjectName:this.atom_.name_,type:"splice",index:0,added:this.values_.slice(),addedCount:this.values_.length,removed:[],removedCount:0}),xn(this,n)},e.getArrayLength_=function(){return this.atom_.reportObserved(),this.values_.length},e.setArrayLength_=function(n){(typeof n!="number"||isNaN(n)||n<0)&&B("Out of range: "+n);var r=this.values_.length;if(n!==r)if(n>r){for(var o=new Array(n-r),c=0;c<n-r;c++)o[c]=void 0;this.spliceWithArray_(r,0,o)}else this.spliceWithArray_(n,r-n)},e.updateArrayLength_=function(n,r){n!==this.lastKnownLength_&&B(16),this.lastKnownLength_+=r,this.legacyMode_&&r>0&&cl(n+r+1)},e.spliceWithArray_=function(n,r,o){var c=this;en(this.atom_);var s=this.values_.length;if(n===void 0?n=0:n>s?n=s:n<0&&(n=Math.max(0,s+n)),arguments.length===1?r=s-n:r==null?r=0:r=Math.max(0,Math.min(r,s-n)),o===void 0&&(o=ai),Ee(this)){var l=Be(this,{object:this.proxy_,type:Xs,index:n,removedCount:r,added:o});if(!l)return ai;r=l.removedCount,o=l.added}if(o=o.length===0?o:o.map(function(d){return c.enhancer_(d,void 0)}),this.legacyMode_||process.env.NODE_ENV!=="production"){var a=o.length-r;this.updateArrayLength_(s,a)}var u=this.spliceItemsIntoValues_(n,r,o);return(r!==0||o.length!==0)&&this.notifyArraySplice_(n,o,u),this.dehanceValues_(u)},e.spliceItemsIntoValues_=function(n,r,o){if(o.length<Kp){var c;return(c=this.values_).splice.apply(c,[n,r].concat(o))}else{var s=this.values_.slice(n,n+r),l=this.values_.slice(n+r);this.values_.length+=o.length-r;for(var a=0;a<o.length;a++)this.values_[n+a]=o[a];for(var u=0;u<l.length;u++)this.values_[n+o.length+u]=l[u];return s}},e.notifyArrayChildUpdate_=function(n,r,o){var c=!this.owned_&&he(),s=xe(this),l=s||c?{observableKind:"array",object:this.proxy_,type:Ce,debugObjectName:this.atom_.name_,index:n,newValue:r,oldValue:o}:null;process.env.NODE_ENV!=="production"&&c&&be(l),this.atom_.reportChanged(),s&&Le(this,l),process.env.NODE_ENV!=="production"&&c&&ge()},e.notifyArraySplice_=function(n,r,o){var c=!this.owned_&&he(),s=xe(this),l=s||c?{observableKind:"array",object:this.proxy_,debugObjectName:this.atom_.name_,type:Xs,index:n,removed:o,added:r,removedCount:o.length,addedCount:r.length}:null;process.env.NODE_ENV!=="production"&&c&&be(l),this.atom_.reportChanged(),s&&Le(this,l),process.env.NODE_ENV!=="production"&&c&&ge()},e.get_=function(n){if(this.legacyMode_&&n>=this.values_.length){console.warn(process.env.NODE_ENV!=="production"?"[mobx.array] Attempt to read an array index ("+n+") that is out of bounds ("+this.values_.length+"). Please check length first. Out of bound indices will not be tracked by MobX":"[mobx] Out of bounds read: "+n);return}return this.atom_.reportObserved(),this.dehanceValue_(this.values_[n])},e.set_=function(n,r){var o=this.values_;if(this.legacyMode_&&n>o.length&&B(17,n,o.length),n<o.length){en(this.atom_);var c=o[n];if(Ee(this)){var s=Be(this,{type:Ce,object:this.proxy_,index:n,newValue:r});if(!s)return;r=s.newValue}r=this.enhancer_(r,c);var l=r!==c;l&&(o[n]=r,this.notifyArrayChildUpdate_(n,r,c))}else{for(var a=new Array(n+1-o.length),u=0;u<a.length-1;u++)a[u]=void 0;a[a.length-1]=r,this.spliceWithArray_(o.length,0,a)}},i}();function Gp(i,e,t,n){t===void 0&&(t=process.env.NODE_ENV!=="production"?"ObservableArray@"+Re():"ObservableArray"),n===void 0&&(n=!1),Qa();var r=new Er(t,e,n,!1);es(r.values_,U,r);var o=new Proxy(r.values_,zp);if(r.proxy_=o,i&&i.length){var c=In(!0);r.spliceWithArray_(0,0,i),Sn(c)}return o}var _i={clear:function(){return this.splice(0)},replace:function(e){var t=this[U];return t.spliceWithArray_(0,t.values_.length,e)},toJSON:function(){return this.slice()},splice:function(e,t){for(var n=arguments.length,r=new Array(n>2?n-2:0),o=2;o<n;o++)r[o-2]=arguments[o];var c=this[U];switch(arguments.length){case 0:return[];case 1:return c.spliceWithArray_(e);case 2:return c.spliceWithArray_(e,t)}return c.spliceWithArray_(e,t,r)},spliceWithArray:function(e,t,n){return this[U].spliceWithArray_(e,t,n)},push:function(){for(var e=this[U],t=arguments.length,n=new Array(t),r=0;r<t;r++)n[r]=arguments[r];return e.spliceWithArray_(e.values_.length,0,n),e.values_.length},pop:function(){return this.splice(Math.max(this[U].values_.length-1,0),1)[0]},shift:function(){return this.splice(0,1)[0]},unshift:function(){for(var e=this[U],t=arguments.length,n=new Array(t),r=0;r<t;r++)n[r]=arguments[r];return e.spliceWithArray_(0,0,n),e.values_.length},reverse:function(){return T.trackingDerivation&&B(37,"reverse"),this.replace(this.slice().reverse()),this},sort:function(){T.trackingDerivation&&B(37,"sort");var e=this.slice();return e.sort.apply(e,arguments),this.replace(e),this},remove:function(e){var t=this[U],n=t.dehanceValues_(t.values_).indexOf(e);return n>-1?(this.splice(n,1),!0):!1}};re("concat",lt),re("flat",lt),re("includes",lt),re("indexOf",lt),re("join",lt),re("lastIndexOf",lt),re("slice",lt),re("toString",lt),re("toLocaleString",lt),re("every",vt),re("filter",vt),re("find",vt),re("findIndex",vt),re("flatMap",vt),re("forEach",vt),re("map",vt),re("some",vt),re("reduce",Js),re("reduceRight",Js);function re(i,e){typeof Array.prototype[i]=="function"&&(_i[i]=e(i))}function lt(i){return function(){var e=this[U];e.atom_.reportObserved();var t=e.dehanceValues_(e.values_);return t[i].apply(t,arguments)}}function vt(i){return function(e,t){var n=this,r=this[U];r.atom_.reportObserved();var o=r.dehanceValues_(r.values_);return o[i](function(c,s){return e.call(t,c,s,n)})}}function Js(i){return function(){var e=this,t=this[U];t.atom_.reportObserved();var n=t.dehanceValues_(t.values_),r=arguments[0];return arguments[0]=function(o,c,s){return r(o,c,s,e)},n[i].apply(n,arguments)}}var Xp=bt("ObservableArrayAdministration",Er);function on(i){return si(i)&&Xp(i[U])}var Hs,Ys,Jp={},wt="add",Ri="delete";Hs=Symbol.iterator,Ys=Symbol.toStringTag;var Qs=function(){function i(t,n,r){var o=this;n===void 0&&(n=Yt),r===void 0&&(r=process.env.NODE_ENV!=="production"?"ObservableMap@"+Re():"ObservableMap"),this.enhancer_=void 0,this.name_=void 0,this[U]=Jp,this.data_=void 0,this.hasMap_=void 0,this.keysAtom_=void 0,this.interceptors_=void 0,this.changeListeners_=void 0,this.dehancer=void 0,this.enhancer_=n,this.name_=r,ie(Map)||B(18),this.keysAtom_=as(process.env.NODE_ENV!=="production"?this.name_+".keys()":"ObservableMap.keys()"),this.data_=new Map,this.hasMap_=new Map,ks(!0,function(){o.merge(t)})}var e=i.prototype;return e.has_=function(n){return this.data_.has(n)},e.has=function(n){var r=this;if(!T.trackingDerivation)return this.has_(n);var o=this.hasMap_.get(n);if(!o){var c=o=new At(this.has_(n),ci,process.env.NODE_ENV!=="production"?this.name_+"."+br(n)+"?":"ObservableMap.key?",!1);this.hasMap_.set(n,c),Ws(c,function(){return r.hasMap_.delete(n)})}return o.get()},e.set=function(n,r){var o=this.has_(n);if(Ee(this)){var c=Be(this,{type:o?Ce:wt,object:this,newValue:r,name:n});if(!c)return this;r=c.newValue}return o?this.updateValue_(n,r):this.addValue_(n,r),this},e.delete=function(n){var r=this;if(en(this.keysAtom_),Ee(this)){var o=Be(this,{type:Ri,object:this,name:n});if(!o)return!1}if(this.has_(n)){var c=he(),s=xe(this),l=s||c?{observableKind:"map",debugObjectName:this.name_,type:Ri,object:this,oldValue:this.data_.get(n).value_,name:n}:null;return process.env.NODE_ENV!=="production"&&c&&be(l),st(function(){var a;r.keysAtom_.reportChanged(),(a=r.hasMap_.get(n))==null||a.setNewValue_(!1);var u=r.data_.get(n);u.setNewValue_(void 0),r.data_.delete(n)}),s&&Le(this,l),process.env.NODE_ENV!=="production"&&c&&ge(),!0}return!1},e.updateValue_=function(n,r){var o=this.data_.get(n);if(r=o.prepareNewValue_(r),r!==T.UNCHANGED){var c=he(),s=xe(this),l=s||c?{observableKind:"map",debugObjectName:this.name_,type:Ce,object:this,oldValue:o.value_,name:n,newValue:r}:null;process.env.NODE_ENV!=="production"&&c&&be(l),o.setNewValue_(r),s&&Le(this,l),process.env.NODE_ENV!=="production"&&c&&ge()}},e.addValue_=function(n,r){var o=this;en(this.keysAtom_),st(function(){var a,u=new At(r,o.enhancer_,process.env.NODE_ENV!=="production"?o.name_+"."+br(n):"ObservableMap.key",!1);o.data_.set(n,u),r=u.value_,(a=o.hasMap_.get(n))==null||a.setNewValue_(!0),o.keysAtom_.reportChanged()});var c=he(),s=xe(this),l=s||c?{observableKind:"map",debugObjectName:this.name_,type:wt,object:this,name:n,newValue:r}:null;process.env.NODE_ENV!=="production"&&c&&be(l),s&&Le(this,l),process.env.NODE_ENV!=="production"&&c&&ge()},e.get=function(n){return this.has(n)?this.dehanceValue_(this.data_.get(n).get()):this.dehanceValue_(void 0)},e.dehanceValue_=function(n){return this.dehancer!==void 0?this.dehancer(n):n},e.keys=function(){return this.keysAtom_.reportObserved(),this.data_.keys()},e.values=function(){var n=this,r=this.keys();return Ln({next:function(){var c=r.next(),s=c.done,l=c.value;return{done:s,value:s?void 0:n.get(l)}}})},e.entries=function(){var n=this,r=this.keys();return Ln({next:function(){var c=r.next(),s=c.done,l=c.value;return{done:s,value:s?void 0:[l,n.get(l)]}}})},e[Hs]=function(){return this.entries()},e.forEach=function(n,r){for(var o=Ht(this),c;!(c=o()).done;){var s=c.value,l=s[0],a=s[1];n.call(r,a,l,this)}},e.merge=function(n){var r=this;return Ge(n)&&(n=new Map(n)),st(function(){Ae(n)?wh(n).forEach(function(o){return r.set(o,n[o])}):Array.isArray(n)?n.forEach(function(o){var c=o[0],s=o[1];return r.set(c,s)}):Jt(n)?(n.constructor!==Map&&B(19,n),n.forEach(function(o,c){return r.set(c,o)})):n!=null&&B(20,n)}),this},e.clear=function(){var n=this;st(function(){Ns(function(){for(var r=Ht(n.keys()),o;!(o=r()).done;){var c=o.value;n.delete(c)}})})},e.replace=function(n){var r=this;return st(function(){for(var o=Hp(n),c=new Map,s=!1,l=Ht(r.data_.keys()),a;!(a=l()).done;){var u=a.value;if(!o.has(u)){var d=r.delete(u);if(d)s=!0;else{var m=r.data_.get(u);c.set(u,m)}}}for(var g=Ht(o.entries()),N;!(N=g()).done;){var O=N.value,_=O[0],j=O[1],I=r.data_.has(_);if(r.set(_,j),r.data_.has(_)){var D=r.data_.get(_);c.set(_,D),I||(s=!0)}}if(!s)if(r.data_.size!==c.size)r.keysAtom_.reportChanged();else for(var R=r.data_.keys(),E=c.keys(),S=R.next(),L=E.next();!S.done;){if(S.value!==L.value){r.keysAtom_.reportChanged();break}S=R.next(),L=E.next()}r.data_=c}),this},e.toString=function(){return"[object ObservableMap]"},e.toJSON=function(){return Array.from(this)},e.observe_=function(n,r){return process.env.NODE_ENV!=="production"&&r===!0&&B("`observe` doesn't support fireImmediately=true in combination with maps."),xn(this,n)},e.intercept_=function(n){return jn(this,n)},gr(i,[{key:"size",get:function(){return this.keysAtom_.reportObserved(),this.data_.size}},{key:Ys,get:function(){return"Map"}}]),i}(),Ge=bt("ObservableMap",Qs);function Hp(i){if(Jt(i)||Ge(i))return i;if(Array.isArray(i))return new Map(i);if(Ae(i)){var e=new Map;for(var t in i)e.set(t,i[t]);return e}else return B(21,i)}var Zs,el,Yp={};Zs=Symbol.iterator,el=Symbol.toStringTag;var tl=function(){function i(t,n,r){n===void 0&&(n=Yt),r===void 0&&(r=process.env.NODE_ENV!=="production"?"ObservableSet@"+Re():"ObservableSet"),this.name_=void 0,this[U]=Yp,this.data_=new Set,this.atom_=void 0,this.changeListeners_=void 0,this.interceptors_=void 0,this.dehancer=void 0,this.enhancer_=void 0,this.name_=r,ie(Set)||B(22),this.atom_=as(this.name_),this.enhancer_=function(o,c){return n(o,c,r)},t&&this.replace(t)}var e=i.prototype;return e.dehanceValue_=function(n){return this.dehancer!==void 0?this.dehancer(n):n},e.clear=function(){var n=this;st(function(){Ns(function(){for(var r=Ht(n.data_.values()),o;!(o=r()).done;){var c=o.value;n.delete(c)}})})},e.forEach=function(n,r){for(var o=Ht(this),c;!(c=o()).done;){var s=c.value;n.call(r,s,s,this)}},e.add=function(n){var r=this;if(en(this.atom_),Ee(this)){var o=Be(this,{type:wt,object:this,newValue:n});if(!o)return this}if(!this.has(n)){st(function(){r.data_.add(r.enhancer_(n,void 0)),r.atom_.reportChanged()});var c=process.env.NODE_ENV!=="production"&&he(),s=xe(this),l=s||c?{observableKind:"set",debugObjectName:this.name_,type:wt,object:this,newValue:n}:null;c&&process.env.NODE_ENV!=="production"&&be(l),s&&Le(this,l),c&&process.env.NODE_ENV!=="production"&&ge()}return this},e.delete=function(n){var r=this;if(Ee(this)){var o=Be(this,{type:Ri,object:this,oldValue:n});if(!o)return!1}if(this.has(n)){var c=process.env.NODE_ENV!=="production"&&he(),s=xe(this),l=s||c?{observableKind:"set",debugObjectName:this.name_,type:Ri,object:this,oldValue:n}:null;return c&&process.env.NODE_ENV!=="production"&&be(l),st(function(){r.atom_.reportChanged(),r.data_.delete(n)}),s&&Le(this,l),c&&process.env.NODE_ENV!=="production"&&ge(),!0}return!1},e.has=function(n){return this.atom_.reportObserved(),this.data_.has(this.dehanceValue_(n))},e.entries=function(){var n=0,r=Array.from(this.keys()),o=Array.from(this.values());return Ln({next:function(){var s=n;return n+=1,s<o.length?{value:[r[s],o[s]],done:!1}:{done:!0}}})},e.keys=function(){return this.values()},e.values=function(){this.atom_.reportObserved();var n=this,r=0,o=Array.from(this.data_.values());return Ln({next:function(){return r<o.length?{value:n.dehanceValue_(o[r++]),done:!1}:{done:!0}}})},e.replace=function(n){var r=this;return Ct(n)&&(n=new Set(n)),st(function(){Array.isArray(n)?(r.clear(),n.forEach(function(o){return r.add(o)})):$n(n)?(r.clear(),n.forEach(function(o){return r.add(o)})):n!=null&&B("Cannot initialize set from "+n)}),this},e.observe_=function(n,r){return process.env.NODE_ENV!=="production"&&r===!0&&B("`observe` doesn't support fireImmediately=true in combination with sets."),xn(this,n)},e.intercept_=function(n){return jn(this,n)},e.toJSON=function(){return Array.from(this)},e.toString=function(){return"[object ObservableSet]"},e[Zs]=function(){return this.values()},gr(i,[{key:"size",get:function(){return this.atom_.reportObserved(),this.data_.size}},{key:el,get:function(){return"Set"}}]),i}(),Ct=bt("ObservableSet",tl),nl=Object.create(null),il="remove",Br=function(){function i(t,n,r,o){n===void 0&&(n=new Map),o===void 0&&(o=zh),this.target_=void 0,this.values_=void 0,this.name_=void 0,this.defaultAnnotation_=void 0,this.keysAtom_=void 0,this.changeListeners_=void 0,this.interceptors_=void 0,this.proxy_=void 0,this.isPlainObject_=void 0,this.appliedAnnotations_=void 0,this.pendingKeys_=void 0,this.target_=t,this.values_=n,this.name_=r,this.defaultAnnotation_=o,this.keysAtom_=new En(process.env.NODE_ENV!=="production"?this.name_+".keys":"ObservableObject.keys"),this.isPlainObject_=Ae(this.target_),process.env.NODE_ENV!=="production"&&!hl(this.defaultAnnotation_)&&B("defaultAnnotation must be valid annotation"),process.env.NODE_ENV!=="production"&&(this.appliedAnnotations_={})}var e=i.prototype;return e.getObservablePropValue_=function(n){return this.values_.get(n).get()},e.setObservablePropValue_=function(n,r){var o=this.values_.get(n);if(o instanceof Zt)return o.set(r),!0;if(Ee(this)){var c=Be(this,{type:Ce,object:this.proxy_||this.target_,name:n,newValue:r});if(!c)return null;r=c.newValue}if(r=o.prepareNewValue_(r),r!==T.UNCHANGED){var s=xe(this),l=process.env.NODE_ENV!=="production"&&he(),a=s||l?{type:Ce,observableKind:"object",debugObjectName:this.name_,object:this.proxy_||this.target_,oldValue:o.value_,name:n,newValue:r}:null;process.env.NODE_ENV!=="production"&&l&&be(a),o.setNewValue_(r),s&&Le(this,a),process.env.NODE_ENV!=="production"&&l&&ge()}return!0},e.get_=function(n){return T.trackingDerivation&&!je(this.target_,n)&&this.has_(n),this.target_[n]},e.set_=function(n,r,o){return o===void 0&&(o=!1),je(this.target_,n)?this.values_.has(n)?this.setObservablePropValue_(n,r):o?Reflect.set(this.target_,n,r):(this.target_[n]=r,!0):this.extend_(n,{value:r,enumerable:!0,writable:!0,configurable:!0},this.defaultAnnotation_,o)},e.has_=function(n){if(!T.trackingDerivation)return n in this.target_;this.pendingKeys_||(this.pendingKeys_=new Map);var r=this.pendingKeys_.get(n);return r||(r=new At(n in this.target_,ci,process.env.NODE_ENV!=="production"?this.name_+"."+br(n)+"?":"ObservableObject.key?",!1),this.pendingKeys_.set(n,r)),r.get()},e.make_=function(n,r){if(r===!0&&(r=this.defaultAnnotation_),r!==!1){if(al(this,r,n),!(n in this.target_)){var o;if((o=this.target_[ot])!=null&&o[n])return;B(1,r.annotationType_,this.name_+"."+n.toString())}for(var c=this.target_;c&&c!==Rn;){var s=oi(c,n);if(s){var l=r.make_(this,n,s,c);if(l===0)return;if(l===1)break}c=Object.getPrototypeOf(c)}ol(this,r,n)}},e.extend_=function(n,r,o,c){if(c===void 0&&(c=!1),o===!0&&(o=this.defaultAnnotation_),o===!1)return this.defineProperty_(n,r,c);al(this,o,n);var s=o.extend_(this,n,r,c);return s&&ol(this,o,n),s},e.defineProperty_=function(n,r,o){o===void 0&&(o=!1);try{$e();var c=this.delete_(n);if(!c)return c;if(Ee(this)){var s=Be(this,{object:this.proxy_||this.target_,name:n,type:wt,newValue:r.value});if(!s)return null;var l=s.newValue;r.value!==l&&(r=Pt({},r,{value:l}))}if(o){if(!Reflect.defineProperty(this.target_,n,r))return!1}else Ke(this.target_,n,r);this.notifyPropertyAddition_(n,r.value)}finally{Oe()}return!0},e.defineObservableProperty_=function(n,r,o,c){c===void 0&&(c=!1);try{$e();var s=this.delete_(n);if(!s)return s;if(Ee(this)){var l=Be(this,{object:this.proxy_||this.target_,name:n,type:wt,newValue:r});if(!l)return null;r=l.newValue}var a=rl(n),u={configurable:T.safeDescriptors?this.isPlainObject_:!0,enumerable:!0,get:a.get,set:a.set};if(c){if(!Reflect.defineProperty(this.target_,n,u))return!1}else Ke(this.target_,n,u);var d=new At(r,o,process.env.NODE_ENV!=="production"?this.name_+"."+n.toString():"ObservableObject.key",!1);this.values_.set(n,d),this.notifyPropertyAddition_(n,d.value_)}finally{Oe()}return!0},e.defineComputedProperty_=function(n,r,o){o===void 0&&(o=!1);try{$e();var c=this.delete_(n);if(!c)return c;if(Ee(this)){var s=Be(this,{object:this.proxy_||this.target_,name:n,type:wt,newValue:void 0});if(!s)return null}r.name||(r.name=process.env.NODE_ENV!=="production"?this.name_+"."+n.toString():"ObservableObject.key"),r.context=this.proxy_||this.target_;var l=rl(n),a={configurable:T.safeDescriptors?this.isPlainObject_:!0,enumerable:!1,get:l.get,set:l.set};if(o){if(!Reflect.defineProperty(this.target_,n,a))return!1}else Ke(this.target_,n,a);this.values_.set(n,new Zt(r)),this.notifyPropertyAddition_(n,void 0)}finally{Oe()}return!0},e.delete_=function(n,r){if(r===void 0&&(r=!1),!je(this.target_,n))return!0;if(Ee(this)){var o=Be(this,{object:this.proxy_||this.target_,name:n,type:il});if(!o)return null}try{var c,s;$e();var l=xe(this),a=process.env.NODE_ENV!=="production"&&he(),u=this.values_.get(n),d=void 0;if(!u&&(l||a)){var m;d=(m=oi(this.target_,n))==null?void 0:m.value}if(r){if(!Reflect.deleteProperty(this.target_,n))return!1}else delete this.target_[n];if(process.env.NODE_ENV!=="production"&&delete this.appliedAnnotations_[n],u&&(this.values_.delete(n),u instanceof At&&(d=u.value_),Is(u)),this.keysAtom_.reportChanged(),(c=this.pendingKeys_)==null||(s=c.get(n))==null||s.set(n in this.target_),l||a){var g={type:il,observableKind:"object",object:this.proxy_||this.target_,debugObjectName:this.name_,oldValue:d,name:n};process.env.NODE_ENV!=="production"&&a&&be(g),l&&Le(this,g),process.env.NODE_ENV!=="production"&&a&&ge()}}finally{Oe()}return!0},e.observe_=function(n,r){return process.env.NODE_ENV!=="production"&&r===!0&&B("`observe` doesn't support the fire immediately property for observable objects."),xn(this,n)},e.intercept_=function(n){return jn(this,n)},e.notifyPropertyAddition_=function(n,r){var o,c,s=xe(this),l=process.env.NODE_ENV!=="production"&&he();if(s||l){var a=s||l?{type:wt,observableKind:"object",debugObjectName:this.name_,object:this.proxy_||this.target_,name:n,newValue:r}:null;process.env.NODE_ENV!=="production"&&l&&be(a),s&&Le(this,a),process.env.NODE_ENV!=="production"&&l&&ge()}(o=this.pendingKeys_)==null||(c=o.get(n))==null||c.set(!0),this.keysAtom_.reportChanged()},e.ownKeys_=function(){return this.keysAtom_.reportObserved(),yr(this.target_)},e.keys_=function(){return this.keysAtom_.reportObserved(),Object.keys(this.target_)},i}();function Ir(i,e){var t;if(process.env.NODE_ENV!=="production"&&e&&Ft(i)&&B("Options can't be provided for already observable objects."),je(i,U))return process.env.NODE_ENV!=="production"&&!(Ur(i)instanceof Br)&&B("Cannot convert '"+Ni(i)+`' into observable object:
-The target is already observable of different type.
-Extending builtins is not supported.`),i;process.env.NODE_ENV!=="production"&&!Object.isExtensible(i)&&B("Cannot make the designated object observable; it is not extensible");var n=(t=e?.name)!=null?t:process.env.NODE_ENV!=="production"?(Ae(i)?"ObservableObject":i.constructor.name)+"@"+Re():"ObservableObject",r=new Br(i,new Map,String(n),np(e));return mr(i,U,r),i}var Qp=bt("ObservableObjectAdministration",Br);function rl(i){return nl[i]||(nl[i]={get:function(){return this[U].getObservablePropValue_(i)},set:function(t){return this[U].setObservablePropValue_(i,t)}})}function Ft(i){return si(i)?Qp(i[U]):!1}function ol(i,e,t){var n;process.env.NODE_ENV!=="production"&&(i.appliedAnnotations_[t]=e),(n=i.target_[ot])==null||delete n[t]}function al(i,e,t){if(process.env.NODE_ENV!=="production"&&!hl(e)&&B("Cannot annotate '"+i.name_+"."+t.toString()+"': Invalid annotation."),process.env.NODE_ENV!=="production"&&!ui(e)&&je(i.appliedAnnotations_,t)){var n=i.name_+"."+t.toString(),r=i.appliedAnnotations_[t].annotationType_,o=e.annotationType_;B("Cannot apply '"+o+"' to '"+n+"':"+(`
-The field is already annotated with '`+r+"'.")+`
-Re-annotating fields is not allowed.
-Use 'override' annotation for methods overridden by subclass.`)}}var Zp=ll(0),Sr=0,sl=function(){};function ed(i,e){Object.setPrototypeOf?Object.setPrototypeOf(i.prototype,e):i.prototype.__proto__!==void 0?i.prototype.__proto__=e:i.prototype=e}ed(sl,Array.prototype);var Dr=function(i,e,t){rs(n,i);function n(o,c,s,l){var a;s===void 0&&(s=process.env.NODE_ENV!=="production"?"ObservableArray@"+Re():"ObservableArray"),l===void 0&&(l=!1),a=i.call(this)||this;var u=new Er(s,c,l,!0);if(u.proxy_=li(a),es(li(a),U,u),o&&o.length){var d=In(!0);a.spliceWithArray(0,0,o),Sn(d)}return Object.defineProperty(li(a),"0",Zp),a}var r=n.prototype;return r.concat=function(){this[U].atom_.reportObserved();for(var c=arguments.length,s=new Array(c),l=0;l<c;l++)s[l]=arguments[l];return Array.prototype.concat.apply(this.slice(),s.map(function(a){return on(a)?a.slice():a}))},r[t]=function(){var o=this,c=0;return Ln({next:function(){return c<o.length?{value:o[c++],done:!1}:{done:!0,value:void 0}}})},gr(n,[{key:"length",get:function(){return this[U].getArrayLength_()},set:function(c){this[U].setArrayLength_(c)}},{key:e,get:function(){return"Array"}}]),n}(sl,Symbol.toStringTag,Symbol.iterator);Object.entries(_i).forEach(function(i){var e=i[0],t=i[1];e!=="concat"&&mr(Dr.prototype,e,t)});function ll(i){return{enumerable:!1,configurable:!0,get:function(){return this[U].get_(i)},set:function(t){this[U].set_(i,t)}}}function td(i){Ke(Dr.prototype,""+i,ll(i))}function cl(i){if(i>Sr){for(var e=Sr;e<i+100;e++)td(e);Sr=i}}cl(1e3);function nd(i,e,t){return new Dr(i,e,t)}function kt(i,e){if(typeof i=="object"&&i!==null){if(on(i))return e!==void 0&&B(23),i[U].atom_;if(Ct(i))return i.atom_;if(Ge(i)){if(e===void 0)return i.keysAtom_;var t=i.data_.get(e)||i.hasMap_.get(e);return t||B(25,e,Ni(i)),t}if(Ft(i)){if(!e)return B(26);var n=i[U].values_.get(e);return n||B(27,e,Ni(i)),n}if(wr(i)||Dn(i)||vi(i))return i}else if(ie(i)&&vi(i[U]))return i[U];B(28)}function Ur(i,e){if(i||B(29),e!==void 0)return Ur(kt(i,e));if(wr(i)||Dn(i)||vi(i)||Ge(i)||Ct(i))return i;if(i[U])return i[U];B(24,i)}function Ni(i,e){var t;if(e!==void 0)t=kt(i,e);else{if(wi(i))return i.name;Ft(i)||Ge(i)||Ct(i)?t=Ur(i):t=kt(i)}return t.name_}var ul=Rn.toString;function Pr(i,e,t){return t===void 0&&(t=-1),Ar(i,e,t)}function Ar(i,e,t,n,r){if(i===e)return i!==0||1/i===1/e;if(i==null||e==null)return!1;if(i!==i)return e!==e;var o=typeof i;if(o!=="function"&&o!=="object"&&typeof e!="object")return!1;var c=ul.call(i);if(c!==ul.call(e))return!1;switch(c){case"[object RegExp]":case"[object String]":return""+i==""+e;case"[object Number]":return+i!=+i?+e!=+e:+i==0?1/+i===1/e:+i==+e;case"[object Date]":case"[object Boolean]":return+i==+e;case"[object Symbol]":return typeof Symbol<"u"&&Symbol.valueOf.call(i)===Symbol.valueOf.call(e);case"[object Map]":case"[object Set]":t>=0&&t++;break}i=fl(i),e=fl(e);var s=c==="[object Array]";if(!s){if(typeof i!="object"||typeof e!="object")return!1;var l=i.constructor,a=e.constructor;if(l!==a&&!(ie(l)&&l instanceof l&&ie(a)&&a instanceof a)&&"constructor"in i&&"constructor"in e)return!1}if(t===0)return!1;t<0&&(t=-1),n=n||[],r=r||[];for(var u=n.length;u--;)if(n[u]===i)return r[u]===e;if(n.push(i),r.push(e),s){if(u=i.length,u!==e.length)return!1;for(;u--;)if(!Ar(i[u],e[u],t-1,n,r))return!1}else{var d=Object.keys(i),m;if(u=d.length,Object.keys(e).length!==u)return!1;for(;u--;)if(m=d[u],!(je(e,m)&&Ar(i[m],e[m],t-1,n,r)))return!1}return n.pop(),r.pop(),!0}function fl(i){return on(i)?i.slice():Jt(i)||Ge(i)||$n(i)||Ct(i)?Array.from(i.entries()):i}function Ln(i){return i[Symbol.iterator]=id,i}function id(){return this}function hl(i){return i instanceof Object&&typeof i.annotationType_=="string"&&ie(i.make_)&&ie(i.extend_)}["Symbol","Map","Set"].forEach(function(i){var e=Ha();typeof e[i]>"u"&&B("MobX requires global '"+i+"' to be available or polyfilled")}),typeof __MOBX_DEVTOOLS_GLOBAL_HOOK__=="object"&&__MOBX_DEVTOOLS_GLOBAL_HOOK__.injectMobx({spy:Tp,extras:{getDebugName:Ni},$mobx:U});var rd=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{};function od(i){return i&&i.__esModule&&Object.prototype.hasOwnProperty.call(i,"default")?i.default:i}var jr={exports:{}};jr.exports,function(i){(function(e){var t,n,r,o,c,s,l,a,u,d,m,g,N,O,_,j,I;t={},n={},[{n:"equal",f:D,s:"equal {e}"},{n:"undefined",f:R,s:"be undefined"},{n:"null",f:E,s:"be null"},{n:"assigned",f:S,s:"be assigned"},{n:"primitive",f:L,s:"be primitive type"},{n:"contains",f:Du,s:"contain {e}"},{n:"in",f:FT,s:"be in {e}"},{n:"containsKey",f:Uu,s:"contain key {e}"},{n:"keyIn",f:WT,s:"be key in {e}"},{n:"zero",f:F,s:"be 0"},{n:"one",f:kT,s:"be 1"},{n:"infinity",f:TT,s:"be infinity"},{n:"number",f:Kt,s:"be Number"},{n:"integer",f:Yo,s:"be integer"},{n:"float",f:_T,s:"be non-integer number"},{n:"even",f:RT,s:"be even number"},{n:"odd",f:NT,s:"be odd number"},{n:"greater",f:Qo,s:"be greater than {e}"},{n:"less",f:Zo,s:"be less than {e}"},{n:"between",f:$T,s:"be between {e} and {e2}"},{n:"greaterOrEqual",f:Ou,s:"be greater than or equal to {e}"},{n:"lessOrEqual",f:Eu,s:"be less than or equal to {e}"},{n:"inRange",f:OT,s:"be in the range {e} to {e2}"},{n:"positive",f:ET,s:"be positive number"},{n:"negative",f:BT,s:"be negative number"},{n:"string",f:Kn,s:"be String"},{n:"emptyString",f:IT,s:"be empty string"},{n:"nonEmptyString",f:Bu,s:"be non-empty string"},{n:"match",f:ST,s:"match {e}"},{n:"boolean",f:DT,s:"be Boolean"},{n:"object",f:Nt,s:"be Object"},{n:"emptyObject",f:UT,s:"be empty object"},{n:"nonEmptyObject",f:PT,s:"be non-empty object"},{n:"instanceStrict",f:gn,s:"be instanceof {t}"},{n:"thenable",f:AT,s:"be promise-like"},{n:"instance",f:jT,s:"be {t}"},{n:"like",f:Iu,s:"be like {e}"},{n:"identical",f:ta,s:"be identical to {e}"},{n:"array",f:xT,s:"be Array"},{n:"emptyArray",f:LT,s:"be empty array"},{n:"nonEmptyArray",f:CT,s:"be non-empty array"},{n:"arrayLike",f:na,s:"be array-like"},{n:"iterable",f:Su,s:"be iterable"},{n:"date",f:VT,s:"be valid Date"},{n:"function",f:$t,s:"be Function"},{n:"hasLength",f:MT,s:"have length {e}"},{n:"throws",f:qT,s:"throw"}].map(function(p){var v=p.n;t[v]="assert failed: expected {a} to "+p.s,n[v]=p.f}),r={map:Pu,all:KT,any:zT},l=["array","arrayLike","iterable","object"],a=Object.prototype.hasOwnProperty,u=Object.prototype.toString,d=Object.keys,m=Array.prototype.slice,g=Array.isArray,N=Number.NEGATIVE_INFINITY,O=Number.POSITIVE_INFINITY,_=typeof Symbol=="function",j=typeof Map=="function",I=typeof Set=="function",r=ju(r,n),o=oa(vn,xu),c=oa(Lu,Cu),s=oa(GT,XT),o.not=zn(vn,c,"not "),o.maybe=zn(vn,s,"maybe "),l.forEach(HT),Wu(o,vn),Wu(c,Lu),l.forEach(YT),QT(ju(r,{assert:o,not:c,maybe:s}));function D(p,v){return p===v}function R(p){return p===void 0}function E(p){return p===null}function S(p){return p!=null}function L(p){var v;switch(p){case null:case void 0:case!1:case!0:return!0}return v=typeof p,v==="string"||v==="number"||_&&v==="symbol"}function F(p){return p===0}function kT(p){return p===1}function TT(p){return p===N||p===O}function Kt(p){return typeof p=="number"&&p>N&&p<O}function Yo(p){return typeof p=="number"&&p%1===0}function _T(p){return Kt(p)&&p%1!==0}function RT(p){return typeof p=="number"&&p%2===0}function NT(p){return Yo(p)&&p%2!==0}function Qo(p,v){return Kt(p)&&p>v}function Zo(p,v){return Kt(p)&&p<v}function $T(p,v,k){return v<k?Qo(p,v)&&p<k:Zo(p,v)&&p>k}function Ou(p,v){return Kt(p)&&p>=v}function Eu(p,v){return Kt(p)&&p<=v}function OT(p,v,k){return v<k?Ou(p,v)&&p<=k:Eu(p,v)&&p>=k}function ET(p){return Qo(p,0)}function BT(p){return Zo(p,0)}function Kn(p){return typeof p=="string"}function IT(p){return p===""}function Bu(p){return Kn(p)&&p!==""}function ST(p,v){return Kn(p)&&!!p.match(v)}function DT(p){return p===!1||p===!0}function Nt(p){return u.call(p)==="[object Object]"}function UT(p){return Nt(p)&&!ea(p,function(){return!0})}function ea(p,v){for(var k in p)if(a.call(p,k)&&v(k,p[k]))return!0;return!1}function PT(p){return Nt(p)&&ea(p,function(){return!0})}function AT(p){return S(p)&&$t(p.then)}function gn(p,v){try{return p instanceof v}catch{return!1}}function jT(p,v){try{return gn(p,v)||p.constructor.name===v.name||u.call(p)==="[object "+v.name+"]"}catch{return!1}}function Iu(p,v){var k;if(!S(p)||!S(v))return p===v;for(k in v)if(a.call(v,k)&&(!a.call(p,k)||typeof p[k]!=typeof v[k]||Nt(p[k])&&!Iu(p[k],v[k])))return!1;return!0}function ta(p,v){var k;if(!S(p)||!S(v))return p===v;for(k in v)if(a.call(v,k)&&(!a.call(p,k)||p[k]!==v[k]||Nt(p[k])&&!ta(p[k],v[k])))return!1;for(k in p)if(a.call(p,k)&&(!a.call(v,k)||v[k]!==p[k]||Nt(v[k])&&!ta(v[k],p[k])))return!1;return!0}function xT(p){return g(p)}function LT(p){return g(p)&&p.length===0}function CT(p){return g(p)&&p.length>0}function na(p){return S(p)&&p.length>=0}function Su(p){return _?S(p)&&$t(p[Symbol.iterator]):na(p)}function Du(p,v){var k,X;if(!S(p))return!1;if(I&&gn(p,Set))return p.has(v);if(Kn(p))return p.indexOf(v)!==-1;if(_&&p[Symbol.iterator]&&$t(p.values)){k=p.values();do if(X=k.next(),X.value===v)return!0;while(!X.done);return!1}return ea(p,function(te,pe){return pe===v})}function FT(p,v){return Du(v,p)}function Uu(p,v){return S(p)?j&&gn(p,Map)?p.has(v):Su(p)&&!Kt(+v)?!1:!!p[v]:!1}function WT(p,v){return Uu(v,p)}function MT(p,v){return S(p)&&p.length===v}function VT(p){return gn(p,Date)&&Yo(p.getTime())}function $t(p){return typeof p=="function"}function qT(p){if(!$t(p))return!1;try{p()}catch{return!0}return!1}function Pu(p,v){var k;if(g(p)?k=[]:k={},$t(v))Hi(p,function(te,pe){k[te]=v(pe)});else{g(v)||o.object(v);var X=d(p||{});Hi(v,function(te,pe){X.some(function(Se,wn){return Se===te?(X.splice(wn,1),!0):!1}),$t(pe)?c.assigned(p)?k[te]=!!pe.m:k[te]=pe(p[te]):k[te]=Pu(p[te],pe)})}return k}function Hi(p,v){for(var k in p)a.call(p,k)&&v(k,p[k])}function KT(p){return g(p)?Au(p,!1):(o.object(p),ia(p,!1))}function Au(p,v){var k;for(k=0;k<p.length;k+=1)if(p[k]===v)return v;return!v}function ia(p,v){var k,X;for(k in p)if(a.call(p,k)&&(X=p[k],Nt(X)&&ia(X,v)===v||X===v))return v;return!v}function zT(p){return g(p)?Au(p,!0):(o.object(p),ia(p,!0))}function ju(p,v){return Hi(v,function(k,X){p[k]=X}),p}function vn(p,v){return function(){var k=arguments,X=p.l||p.length,te=k[X],pe=k[X+1];return xu(p.apply(null,k),Bu(te)?te:v.replace("{a}",ra(k[0])).replace("{e}",ra(k[1])).replace("{e2}",ra(k[2])).replace("{t}",function(){var Se=k[1];return Se&&Se.name?Se.name:Se}),$t(pe)?pe:TypeError),k[0]}}function ra(p){return function(){return Kn(p)?'"'+p.replace(/\\/g,"\\\\").replace(/"/g,'\\"')+'"':p&&p!==!0&&p.constructor&&!gn(p,RegExp)&&typeof p!="number"?p.constructor.name:p}}function xu(p,v,k){if(p)return p;throw new(k||Error)(v||"assert failed")}function Lu(p){var v=function(){return Cu(p.apply(null,arguments))};return v.l=p.length,v}function Cu(p){return!p}function GT(p){var v=function(){return c.assigned(arguments[0])?!0:p.apply(null,arguments)};return v.l=p.length,v.m=!0,v}function XT(p){return S(p)?p:!0}function Fu(p,v,k){var X=function(){var te,pe;if(te=arguments[0],p==="maybe"&&c.assigned(te))return!0;if(!v(te))return!1;te=JT(v,te),pe=m.call(arguments,1);try{te.forEach(function(Se){if((p!=="maybe"||S(Se))&&!k.apply(null,[Se].concat(pe)))throw 0})}catch{return!1}return!0};return X.l=k.length,X}function JT(p,v){switch(p){case na:return m.call(v);case Nt:return d(v).map(function(k){return v[k]});default:return v}}function oa(p,v){return Yi([p,n,v,""])}function Yi(p){var v,k,X,te;return v=p.shift(),k=p.pop(),X=p.pop(),te=p.pop(),Hi(te,function(pe,Se){var wn=t[pe];wn&&k&&(wn=wn.replace("to",k+"to")),Object.defineProperty(X,pe,{configurable:!1,enumerable:!0,writable:!1,value:v.apply(null,p.concat(Se,wn))})}),X}function zn(p,v,k){return Yi([p,v,{},k])}function HT(p){n[p].of=Yi([Fu.bind(null,null),n[p],n,{},""])}function Wu(p,v){l.forEach(function(k){p[k].of=zn(v,n[k].of)})}function YT(p){s[p].of=Yi([Fu.bind(null,"maybe"),n[p],n,{},""]),o.maybe[p].of=zn(vn,s[p].of),o.not[p].of=zn(vn,c[p].of)}function QT(p){i!==null&&i.exports?i.exports=p:e.check=p}})(rd)}(jr);var ad=jr.exports;const pl=od(ad);class H{constructor(e,t){this.customComparer=t,this.createListenerGetter=(n,r)=>o=>Bp(()=>Gs(n()),(c,s)=>{o(c,s)},{equals:this.customComparer?this.customComparer:at.default,fireImmediately:r}),this.valProxy=()=>e(),this.val=()=>Gs(e()),this.onChange=this.createListenerGetter(e,!1),this.onAutoChange=this.createListenerGetter(e,!0)}static asObservable(e,t){const n=pl.boolean(e)?t:e;return(pl.boolean(e)?e:!1)?new oe(o=>n.onAutoChange(s=>{o.next(s)})):new oe(o=>n.onChange(s=>{o.next(s)}))}}var $i=(i=>(i[i.LOW=0]="LOW",i[i.NORMAL=1]="NORMAL",i[i.HIGH=2]="HIGH",i))($i||{});const xr=class{constructor(){this.logs$=new q,this.onLog=i=>{const e=this.logs$.subscribe(i);return e.unsubscribe.bind(e)},xr.createdLoggers.push(this)}debug(...i){this.logs$.next({priority:$i.LOW,message:i})}info(...i){this.logs$.next({priority:$i.NORMAL,message:i})}warn(...i){this.logs$.next({priority:$i.HIGH,message:i})}};let Lr=xr;Lr.createdLoggers=[],Lr.onAllLogs=i=>{const e=[];return xr.createdLoggers.forEach(t=>{e.push(t.onLog(i))}),()=>{e.forEach(t=>{t()})}};class Oi extends Error{constructor(){super("Instance has been destroyed and can no longer be used"),this.name="InstanceDestroyed",Object.setPrototypeOf(this,Oi.prototype)}}class Y extends Error{constructor(e){super(e),this.name="ActionCallError",Object.setPrototypeOf(this,Y.prototype)}}class sd{constructor(e){this.logger=new Lr,this.unlisteners=new Map,e.beforeSuper?.(this),this.name=e.name,this.config=e.config,this.initialState=e.initialState,this.statePriority=e.statePriority,this.state=ae(e.initialState),this.data=new e.data(this),this.events=new e.events(this),this.actions=new e.actions(this),this.plugins=(e.plugins||[]).reduce((t,n)=>{const r=new n(this),o=this.state;return o.plugins===void 0&&(o.plugins={}),o.plugins[r.name]=r.state,{...t,[r.name]:r}},{})}destroy(){this.unlisteners.forEach(e=>{e instanceof mt?e.unsubscribe():e()}),this.unlisteners.clear();for(const e in this.plugins)this.plugins[e].destroy();for(const e of Object.getOwnPropertyNames(Object.getPrototypeOf(this)))typeof this[e]=="function"&&(this[e]=()=>{throw new Oi});for(const e of Object.getOwnPropertyNames(Object.getPrototypeOf(this.actions)))typeof this.actions[e]=="function"&&(this.actions[e]=()=>{throw new Oi})}}class ld{constructor(e){if(this.parent=e,!e.data)throw new Error(`${e.name}.data is not defined.`);if(!e.events)throw new Error(`${e.name}.events is not defined.`)}}class cd{constructor(e){if(this.parent=e,this.onError$=new q,this.onError=Gt(this.onError$),!e.data)throw new Error(`${e.name}.data is not defined.`)}}class ud{constructor(e){this.parent=e,this._fullState=new H(()=>this.parent.state)}}function fd(i,e){var t,n,r;let o=i;return o.service=e,o.localName=(t=o.localName)!==null&&t!==void 0?t:fr(o.name),o.serverStreaming=!!o.serverStreaming,o.clientStreaming=!!o.clientStreaming,o.options=(n=o.options)!==null&&n!==void 0?n:{},o.idempotency=(r=o.idempotency)!==null&&r!==void 0?r:void 0,o}class Tt{constructor(e,t,n){this.typeName=e,this.methods=t.map(r=>fd(r,this)),this.options=n??{}}}class W extends Error{constructor(e,t="UNKNOWN",n){super(e),this.name="RpcError",Object.setPrototypeOf(this,new.target.prototype),this.code=t,this.meta=n??{}}toString(){const e=[this.name+": "+this.message];this.code&&(e.push(""),e.push("Code: "+this.code)),this.serviceName&&this.methodName&&e.push("Method: "+this.serviceName+"/"+this.methodName);let t=Object.entries(this.meta);if(t.length){e.push(""),e.push("Meta:");for(let[n,r]of t)e.push(`  ${n}: ${r}`)}return e.join(`
-`)}}function hd(i,e){if(!e)return i;let t={};Ei(i,t),Ei(e,t);for(let n of Object.keys(e)){let r=e[n];switch(n){case"jsonOptions":t.jsonOptions=oh(i.jsonOptions,t.jsonOptions);break;case"binaryOptions":t.binaryOptions=Vf(i.binaryOptions,t.binaryOptions);break;case"meta":t.meta={},Ei(i.meta,t.meta),Ei(e.meta,t.meta);break;case"interceptors":t.interceptors=i.interceptors?i.interceptors.concat(r):r.concat();break}}return t}function Ei(i,e){if(!i)return;let t=e;for(let[n,r]of Object.entries(i))r instanceof Date?t[n]=new Date(r.getTime()):Array.isArray(r)?t[n]=r.concat():t[n]=r}var Ie;(function(i){i[i.PENDING=0]="PENDING",i[i.REJECTED=1]="REJECTED",i[i.RESOLVED=2]="RESOLVED"})(Ie||(Ie={}));class _t{constructor(e=!0){this._state=Ie.PENDING,this._promise=new Promise((t,n)=>{this._resolve=t,this._reject=n}),e&&this._promise.catch(t=>{})}get state(){return this._state}get promise(){return this._promise}resolve(e){if(this.state!==Ie.PENDING)throw new Error(`cannot resolve ${Ie[this.state].toLowerCase()}`);this._resolve(e),this._state=Ie.RESOLVED}reject(e){if(this.state!==Ie.PENDING)throw new Error(`cannot reject ${Ie[this.state].toLowerCase()}`);this._reject(e),this._state=Ie.REJECTED}resolvePending(e){this._state===Ie.PENDING&&this.resolve(e)}rejectPending(e){this._state===Ie.PENDING&&this.reject(e)}}class pd{constructor(){this._lis={nxt:[],msg:[],err:[],cmp:[]},this._closed=!1}onNext(e){return this.addLis(e,this._lis.nxt)}onMessage(e){return this.addLis(e,this._lis.msg)}onError(e){return this.addLis(e,this._lis.err)}onComplete(e){return this.addLis(e,this._lis.cmp)}addLis(e,t){return t.push(e),()=>{let n=t.indexOf(e);n>=0&&t.splice(n,1)}}clearLis(){for(let e of Object.values(this._lis))e.splice(0,e.length)}get closed(){return this._closed!==!1}notifyNext(e,t,n){P((e?1:0)+(t?1:0)+(n?1:0)<=1,"only one emission at a time"),e&&this.notifyMessage(e),t&&this.notifyError(t),n&&this.notifyComplete()}notifyMessage(e){P(!this.closed,"stream is closed"),this.pushIt({value:e,done:!1}),this._lis.msg.forEach(t=>t(e)),this._lis.nxt.forEach(t=>t(e,void 0,!1))}notifyError(e){P(!this.closed,"stream is closed"),this._closed=e,this.pushIt(e),this._lis.err.forEach(t=>t(e)),this._lis.nxt.forEach(t=>t(void 0,e,!1)),this.clearLis()}notifyComplete(){P(!this.closed,"stream is closed"),this._closed=!0,this.pushIt({value:null,done:!0}),this._lis.cmp.forEach(e=>e()),this._lis.nxt.forEach(e=>e(void 0,void 0,!0)),this.clearLis()}[Symbol.asyncIterator](){return this._itState||(this._itState={q:[]}),this._closed===!0?this.pushIt({value:null,done:!0}):this._closed!==!1&&this.pushIt(this._closed),{next:()=>{let e=this._itState;P(e,"bad state"),P(!e.p,"iterator contract broken");let t=e.q.shift();return t?"value"in t?Promise.resolve(t):Promise.reject(t):(e.p=new _t,e.p.promise)}}}pushIt(e){let t=this._itState;if(t)if(t.p){const n=t.p;P(n.state==Ie.PENDING,"iterator contract broken"),"value"in e?n.resolve(e):n.reject(e),delete t.p}else t.q.push(e)}}var dd=globalThis&&globalThis.__awaiter||function(i,e,t,n){function r(o){return o instanceof t?o:new t(function(c){c(o)})}return new(t||(t=Promise))(function(o,c){function s(u){try{a(n.next(u))}catch(d){c(d)}}function l(u){try{a(n.throw(u))}catch(d){c(d)}}function a(u){u.done?o(u.value):r(u.value).then(s,l)}a((n=n.apply(i,e||[])).next())})};class md{constructor(e,t,n,r,o,c,s){this.method=e,this.requestHeaders=t,this.request=n,this.headers=r,this.response=o,this.status=c,this.trailers=s}then(e,t){return this.promiseFinished().then(n=>e?Promise.resolve(e(n)):n,n=>t?Promise.resolve(t(n)):Promise.reject(n))}promiseFinished(){return dd(this,void 0,void 0,function*(){let[e,t,n,r]=yield Promise.all([this.headers,this.response,this.status,this.trailers]);return{method:this.method,requestHeaders:this.requestHeaders,request:this.request,headers:e,response:t,status:n,trailers:r}})}}var yd=globalThis&&globalThis.__awaiter||function(i,e,t,n){function r(o){return o instanceof t?o:new t(function(c){c(o)})}return new(t||(t=Promise))(function(o,c){function s(u){try{a(n.next(u))}catch(d){c(d)}}function l(u){try{a(n.throw(u))}catch(d){c(d)}}function a(u){u.done?o(u.value):r(u.value).then(s,l)}a((n=n.apply(i,e||[])).next())})};class bd{constructor(e,t,n,r,o,c,s){this.method=e,this.requestHeaders=t,this.request=n,this.headers=r,this.responses=o,this.status=c,this.trailers=s}then(e,t){return this.promiseFinished().then(n=>e?Promise.resolve(e(n)):n,n=>t?Promise.resolve(t(n)):Promise.reject(n))}promiseFinished(){return yd(this,void 0,void 0,function*(){let[e,t,n]=yield Promise.all([this.headers,this.status,this.trailers]);return{method:this.method,requestHeaders:this.requestHeaders,request:this.request,headers:e,status:t,trailers:n}})}}function Q(i,e,t,n,r){var o,c,s,l;if(i=="unary"){let a=(u,d,m)=>e.unary(u,d,m);for(const u of((o=n.interceptors)!==null&&o!==void 0?o:[]).filter(d=>d.interceptUnary).reverse()){const d=a;a=(m,g,N)=>u.interceptUnary(d,m,g,N)}return a(t,r,n)}if(i=="serverStreaming"){let a=(u,d,m)=>e.serverStreaming(u,d,m);for(const u of((c=n.interceptors)!==null&&c!==void 0?c:[]).filter(d=>d.interceptServerStreaming).reverse()){const d=a;a=(m,g,N)=>u.interceptServerStreaming(d,m,g,N)}return a(t,r,n)}if(i=="clientStreaming"){let a=(u,d)=>e.clientStreaming(u,d);for(const u of((s=n.interceptors)!==null&&s!==void 0?s:[]).filter(d=>d.interceptClientStreaming).reverse()){const d=a;a=(m,g)=>u.interceptClientStreaming(d,m,g)}return a(t,n)}if(i=="duplex"){let a=(u,d)=>e.duplex(u,d);for(const u of((l=n.interceptors)!==null&&l!==void 0?l:[]).filter(d=>d.interceptDuplex).reverse()){const d=a;a=(m,g)=>u.interceptDuplex(d,m,g)}return a(t,n)}Jf(i)}var $;(function(i){i[i.OK=0]="OK",i[i.CANCELLED=1]="CANCELLED",i[i.UNKNOWN=2]="UNKNOWN",i[i.INVALID_ARGUMENT=3]="INVALID_ARGUMENT",i[i.DEADLINE_EXCEEDED=4]="DEADLINE_EXCEEDED",i[i.NOT_FOUND=5]="NOT_FOUND",i[i.ALREADY_EXISTS=6]="ALREADY_EXISTS",i[i.PERMISSION_DENIED=7]="PERMISSION_DENIED",i[i.UNAUTHENTICATED=16]="UNAUTHENTICATED",i[i.RESOURCE_EXHAUSTED=8]="RESOURCE_EXHAUSTED",i[i.FAILED_PRECONDITION=9]="FAILED_PRECONDITION",i[i.ABORTED=10]="ABORTED",i[i.OUT_OF_RANGE=11]="OUT_OF_RANGE",i[i.UNIMPLEMENTED=12]="UNIMPLEMENTED",i[i.INTERNAL=13]="INTERNAL",i[i.UNAVAILABLE=14]="UNAVAILABLE",i[i.DATA_LOSS=15]="DATA_LOSS"})($||($={}));var gd=globalThis&&globalThis.__awaiter||function(i,e,t,n){function r(o){return o instanceof t?o:new t(function(c){c(o)})}return new(t||(t=Promise))(function(o,c){function s(u){try{a(n.next(u))}catch(d){c(d)}}function l(u){try{a(n.throw(u))}catch(d){c(d)}}function a(u){u.done?o(u.value):r(u.value).then(s,l)}a((n=n.apply(i,e||[])).next())})};function dl(i,e,t,n,r){if(n)for(let[o,c]of Object.entries(n))if(typeof c=="string")i.append(o,c);else for(let s of c)i.append(o,s);if(i.set("Content-Type",e==="text"?"application/grpc-web-text":"application/grpc-web+proto"),e=="text"&&i.set("Accept","application/grpc-web-text"),i.set("X-Grpc-Web","1"),r&&i.set("X-User-Agent",r),typeof t=="number"){if(t<=0)throw new W(`timeout ${t} ms exceeded`,$[$.DEADLINE_EXCEEDED]);i.set("grpc-timeout",`${t}m`)}else if(t){const o=t.getTime(),c=Date.now();if(o<=c)throw new W(`deadline ${t} exceeded`,$[$.DEADLINE_EXCEEDED]);i.set("grpc-timeout",`${o-c}m`)}return i}function ml(i,e){let t=new Uint8Array(5+i.length);t[0]=Fe.DATA;for(let n=i.length,r=4;r>0;r--)t[r]=n%256,n>>>=8;return t.set(i,5),e==="binary"?t:ja(t)}function Cr(i,e,t){if(arguments.length===1){let l=i,a;try{a=l.type}catch{}switch(a){case"error":case"opaque":case"opaqueredirect":throw new W(`fetch response type ${l.type}`,$[$.UNKNOWN])}return Cr(Td(l.headers),l.status,l.statusText)}let n=i,r=e>=200&&e<300,o=wl(n),[c,s]=vl(n);return(c===void 0||c===$.OK)&&!r&&(c=_d(e),s=t),[c,s,o]}function yl(i){let e=kd(i),[t,n]=vl(e),r=wl(e);return[t??$.OK,n,r]}var Fe;(function(i){i[i.DATA=0]="DATA",i[i.TRAILER=128]="TRAILER"})(Fe||(Fe={}));function bl(i,e,t){return gd(this,void 0,void 0,function*(){let n,r="",o=new Uint8Array(0),c=wd(e);if(vd(i)){let s=i.getReader();n={next:()=>s.read()}}else n=i[Symbol.asyncIterator]();for(;;){let s=yield n.next();if(s.value!==void 0){if(c==="text"){for(let a=0;a<s.value.length;a++)r+=String.fromCharCode(s.value[a]);let l=r.length-r.length%4;if(l===0)continue;o=gl(o,Aa(r.substring(0,l))),r=r.substring(l)}else o=gl(o,s.value);for(;o.length>=5&&o[0]===Fe.DATA;){let l=0;for(let a=1;a<5;a++)l=(l<<8)+o[a];if(o.length-5>=l)t(Fe.DATA,o.subarray(5,5+l)),o=o.subarray(5+l);else break}}if(s.done){if(o.length===0)break;if(o[0]!==Fe.TRAILER||o.length<5)throw new W("premature EOF",$[$.DATA_LOSS]);t(Fe.TRAILER,o.subarray(5));break}}})}const vd=i=>typeof i.getReader=="function";function gl(i,e){let t=new Uint8Array(i.length+e.length);return t.set(i),t.set(e,i.length),t}function wd(i){switch(i){case"application/grpc-web-text":case"application/grpc-web-text+proto":return"text";case"application/grpc-web":case"application/grpc-web+proto":return"binary";case void 0:case null:throw new W("missing response content type",$[$.INTERNAL]);default:throw new W("unexpected response content type: "+i,$[$.INTERNAL])}}function vl(i){let e,t,n=i["grpc-message"];if(n!==void 0){if(Array.isArray(n))return[$.INTERNAL,"invalid grpc-web message"];t=n}let r=i["grpc-status"];if(r!==void 0){if(Array.isArray(r))return[$.INTERNAL,"invalid grpc-web status"];if(e=parseInt(r,10),$[e]===void 0)return[$.INTERNAL,"invalid grpc-web status"]}return[e,t]}function wl(i){let e={};for(let[t,n]of Object.entries(i))switch(t){case"grpc-message":case"grpc-status":case"content-type":break;default:e[t]=n}return e}function kd(i){let e={};for(let t of String.fromCharCode.apply(String,i).trim().split(`\r
-`)){if(t=="")continue;let[n,...r]=t.split(":");const o=r.join(":").trim();n=n.trim();let c=e[n];typeof c=="string"?e[n]=[c,o]:Array.isArray(c)?c.push(o):e[n]=o}return e}function Td(i){let e={};return i.forEach((t,n)=>{let r=e[n];typeof r=="string"?e[n]=[r,t]:Array.isArray(r)?r.push(t):e[n]=t}),e}function _d(i){switch(i){case 200:return $.OK;case 400:return $.INVALID_ARGUMENT;case 401:return $.UNAUTHENTICATED;case 403:return $.PERMISSION_DENIED;case 404:return $.NOT_FOUND;case 409:return $.ABORTED;case 412:return $.FAILED_PRECONDITION;case 429:return $.RESOURCE_EXHAUSTED;case 499:return $.CANCELLED;case 500:return $.UNKNOWN;case 501:return $.UNIMPLEMENTED;case 503:return $.UNAVAILABLE;case 504:return $.DEADLINE_EXCEEDED;default:return $.UNKNOWN}}class Rd{constructor(e){this.defaultOptions=e}mergeOptions(e){return hd(this.defaultOptions,e)}makeUrl(e,t){let n=t.baseUrl;return n.endsWith("/")&&(n=n.substring(0,n.length-1)),`${n}/${e.service.typeName}/${e.name}`}clientStreaming(e){const t=new W("Client streaming is not supported by grpc-web",$[$.UNIMPLEMENTED]);throw t.methodName=e.name,t.serviceName=e.service.typeName,t}duplex(e){const t=new W("Duplex streaming is not supported by grpc-web",$[$.UNIMPLEMENTED]);throw t.methodName=e.name,t.serviceName=e.service.typeName,t}serverStreaming(e,t,n){var r,o,c,s;let l=n,a=(r=l.format)!==null&&r!==void 0?r:"text",u=(o=l.fetchInit)!==null&&o!==void 0?o:{},d=this.makeUrl(e,l),m=e.I.toBinary(t,l.binaryOptions),g=new _t,N=new pd,O=!0,_,j=new _t,I,D=new _t;return globalThis.fetch(d,Object.assign(Object.assign({},u),{method:"POST",headers:dl(new globalThis.Headers,a,l.timeout,l.meta),body:ml(m,a),signal:(c=n.abort)!==null&&c!==void 0?c:null})).then(R=>{let[E,S,L]=Cr(R);if(g.resolve(L),E!=null&&E!==$.OK)throw new W(S??$[E],$[E],L);return E!=null&&(_={code:$[E],detail:S??$[E]}),R}).then(R=>{if(!R.body)throw new W("missing response body",$[$.INTERNAL]);return bl(R.body,R.headers.get("content-type"),(E,S)=>{switch(E){case Fe.DATA:N.notifyMessage(e.O.fromBinary(S,l.binaryOptions)),O=!1;break;case Fe.TRAILER:let L,F;[L,F,I]=yl(S),_={code:$[L],detail:F??$[L]};break}})}).then(()=>{if(!I&&!O)throw new W("missing trailers",$[$.DATA_LOSS]);if(!_)throw new W("missing status",$[$.INTERNAL]);if(_.code!=="OK")throw new W(_.detail,_.code,I);N.notifyComplete(),j.resolve(_),D.resolve(I||{})}).catch(R=>{let E;R instanceof W?E=R:R instanceof Error&&R.name==="AbortError"?E=new W(R.message,$[$.CANCELLED]):E=new W(R instanceof Error?R.message:""+R,$[$.INTERNAL]),E.methodName=e.name,E.serviceName=e.service.typeName,g.rejectPending(E),N.notifyError(E),j.rejectPending(E),D.rejectPending(E)}),new bd(e,(s=l.meta)!==null&&s!==void 0?s:{},t,g.promise,N,j.promise,D.promise)}unary(e,t,n){var r,o,c,s;let l=n,a=(r=l.format)!==null&&r!==void 0?r:"text",u=(o=l.fetchInit)!==null&&o!==void 0?o:{},d=this.makeUrl(e,l),m=e.I.toBinary(t,l.binaryOptions),g=new _t,N,O=new _t,_,j=new _t,I,D=new _t;return globalThis.fetch(d,Object.assign(Object.assign({},u),{method:"POST",headers:dl(new globalThis.Headers,a,l.timeout,l.meta),body:ml(m,a),signal:(c=n.abort)!==null&&c!==void 0?c:null})).then(R=>{let[E,S,L]=Cr(R);if(g.resolve(L),E!=null&&E!==$.OK)throw new W(S??$[E],$[E],L);return E!=null&&(_={code:$[E],detail:S??$[E]}),R}).then(R=>{if(!R.body)throw new W("missing response body",$[$.INTERNAL]);return bl(R.body,R.headers.get("content-type"),(E,S)=>{switch(E){case Fe.DATA:if(N)throw new W("unary call received 2nd message",$[$.DATA_LOSS]);N=e.O.fromBinary(S,l.binaryOptions);break;case Fe.TRAILER:let L,F;[L,F,I]=yl(S),_={code:$[L],detail:F??$[L]};break}})}).then(()=>{if(!I&&N)throw new W("missing trailers",$[$.DATA_LOSS]);if(!_)throw new W("missing status",$[$.INTERNAL]);if(!N&&_.code==="OK")throw new W("expected error status",$[$.DATA_LOSS]);if(!N)throw new W(_.detail,_.code,I);if(O.resolve(N),_.code!=="OK")throw new W(_.detail,_.code,I);j.resolve(_),D.resolve(I||{})}).catch(R=>{let E;R instanceof W?E=R:R instanceof Error&&R.name==="AbortError"?E=new W(R.message,$[$.CANCELLED]):E=new W(R instanceof Error?R.message:""+R,$[$.INTERNAL]),E.methodName=e.name,E.serviceName=e.service.typeName,g.rejectPending(E),O.rejectPending(E),j.rejectPending(E),D.rejectPending(E)}),new md(e,(s=l.meta)!==null&&s!==void 0?s:{},t,g.promise,O.promise,j.promise,D.promise)}}let Fr=class{constructor(e,t,n){this.tokenGetter=n,this.globalOperators=[Nd()];const r={interceptUnary(c,s,l,a){return a.meta=a.meta??{},a.meta.Authorization="Bearer "+n.val(),c(s,l,a)}},o=new Rd({baseUrl:e,interceptors:[r]});this.service=new t(o)}sendRequest(e,t,n=!0){const r=[...this.serviceOperators??[],...this.globalOperators??[]],o=t||{},c=()=>e.bind(this.service)(o),s=Lf(()=>Ue(c())).pipe(Ve(a=>a.then()),K(a=>a.response));return n?s.pipe(...r):s}};function Nd(){const t=["UNKNOWN","INTERNAL"];return Ju(Wf({count:2,delay:n=>n instanceof W&&t.includes(n.code)?Ua(1e3):Tf(()=>n),resetOnSuccess:!0}))}class $d{constructor(e){this.unlisteners=new Map,this.name=e.name,this.transport=e.transport,this.events=new e.events(this),this.actions=new e.actions(this)}destroy(){this.unlisteners.forEach(e=>{e instanceof mt?e.unsubscribe():e()}),this.unlisteners.clear()}}class Od{constructor(e){if(this.parent=e,!e.events)throw new Error(`${e.name}.events is not defined.`)}}class Ed{constructor(e){this.parent=e,this.onError$=new q,this.onError=Gt(this.onError$)}}let Bd=class extends b{constructor(){super("room.rooms.public.server.v1.OptionalMap",[{no:1,name:"value",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:this.binaryReadMap1(o.value,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap1(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.OptionalMap.value")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){for(let o of globalThis.Object.keys(e.value))t.tag(1,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.value[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Wr=new Bd;class Id extends b{constructor(){super("room.rooms.public.server.v1.OptionalInt64",[{no:1,name:"value",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.value=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.value!==0n&&t.tag(1,f.Varint).int64(e.value);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Mr=new Id;var an=(i=>(i[i.Unknown=0]="Unknown",i[i.Enter=1]="Enter",i))(an||{}),kl=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(kl||{});let Sd=class extends b{constructor(){super("room.restrictions.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>se}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(se.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)se.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Vr=new Sd;let Dd=class extends b{constructor(){super("room.restrictions.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["room.restrictions.public.server.v1.Order",kl]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>qr}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=qr.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&qr.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ct=new Dd;let Ud=class extends b{constructor(){super("room.restrictions.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const sn=new Ud;let Pd=class extends b{constructor(){super("room.restrictions.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"user_ids",kind:"scalar",repeat:2,T:9},{no:3,name:"room_ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.userIds=[],t.roomIds=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.userIds.push(e.string());break;case 3:o.roomIds.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.userIds.length;o++)t.tag(2,f.LengthDelimited).string(e.userIds[o]);for(let o=0;o<e.roomIds.length;o++)t.tag(3,f.LengthDelimited).string(e.roomIds[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const qr=new Pd;let Ad=class extends b{constructor(){super("room.restrictions.public.server.v1.Restriction",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"room_id",kind:"scalar",T:9},{no:4,name:"kind",kind:"enum",T:()=>["room.restrictions.public.server.v1.Kind",an]},{no:5,name:"reason",kind:"scalar",T:9},{no:6,name:"create_time",kind:"scalar",T:3,L:0},{no:7,name:"expire_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.roomId="",t.kind=0,t.reason="",t.createTime=0n,t.expireTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.roomId=e.string();break;case 4:o.kind=e.int32();break;case 5:o.reason=e.string();break;case 6:o.createTime=e.int64().toBigInt();break;case 7:o.expireTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(3,f.LengthDelimited).string(e.roomId),e.kind!==0&&t.tag(4,f.Varint).int32(e.kind),e.reason!==""&&t.tag(5,f.LengthDelimited).string(e.reason),e.createTime!==0n&&t.tag(6,f.Varint).int64(e.createTime),e.expireTime!==0n&&t.tag(7,f.Varint).int64(e.expireTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const se=new Ad;var Kr=(i=>(i[i.Unknown=0]="Unknown",i[i.Receive=1]="Receive",i[i.Transmit=2]="Transmit",i))(Kr||{}),zr=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(zr||{}),Bi=(i=>(i[i.Unknown=0]="Unknown",i[i.Connecting=1]="Connecting",i[i.Connected=2]="Connected",i[i.Reconnecting=3]="Reconnecting",i))(Bi||{});const jd=Object.freeze(Object.defineProperty({__proto__:null,Kind:Kr,Order:zr,Status:Bi},Symbol.toStringTag,{value:"Module"}));let xd=class extends b{constructor(){super("room.connections.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>ve}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(ve.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)ve.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ii=new xd;let Ld=class extends b{constructor(){super("room.connections.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["room.connections.public.server.v1.Order",zr]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>Si}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=Si.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&Si.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Xe=new Ld;let Cd=class extends b{constructor(){super("room.connections.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"user_ids",kind:"scalar",repeat:2,T:9},{no:3,name:"room_ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.userIds=[],t.roomIds=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.userIds.push(e.string());break;case 3:o.roomIds.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.userIds.length;o++)t.tag(2,f.LengthDelimited).string(e.userIds[o]);for(let o=0;o<e.roomIds.length;o++)t.tag(3,f.LengthDelimited).string(e.roomIds[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Si=new Cd;let Fd=class extends b{constructor(){super("room.connections.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Je=new Fd;class Wd extends b{constructor(){super("room.connections.public.server.v1.Connection",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"room_id",kind:"scalar",T:9},{no:4,name:"kind",kind:"enum",T:()=>["room.connections.public.server.v1.Kind",Kr]},{no:5,name:"status",kind:"enum",T:()=>["room.connections.public.server.v1.Status",Bi]},{no:6,name:"create_time",kind:"scalar",T:3,L:0},{no:7,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.roomId="",t.kind=0,t.status=0,t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.roomId=e.string();break;case 4:o.kind=e.int32();break;case 5:o.status=e.int32();break;case 6:o.createTime=e.int64().toBigInt();break;case 7:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(3,f.LengthDelimited).string(e.roomId),e.kind!==0&&t.tag(4,f.Varint).int32(e.kind),e.status!==0&&t.tag(5,f.Varint).int32(e.status),e.createTime!==0n&&t.tag(6,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(7,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ve=new Wd,Md=Object.freeze(Object.defineProperty({__proto__:null,Chunk:Ii,Condition:Si,Connection:ve,Query:Xe,Timeframe:Je},Symbol.toStringTag,{value:"Module"}));var Di=(i=>(i[i.Unknown=0]="Unknown",i[i.Audio=1]="Audio",i[i.Video=2]="Video",i))(Di||{}),Gr=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(Gr||{}),Cn=(i=>(i[i.Unknown=0]="Unknown",i[i.Enabled=1]="Enabled",i[i.Disabled=2]="Disabled",i))(Cn||{});const Vd=Object.freeze(Object.defineProperty({__proto__:null,Kind:Di,Order:Gr,Status:Cn},Symbol.toStringTag,{value:"Module"}));let qd=class extends b{constructor(){super("room.streams.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>Z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(Z.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)Z.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ui=new qd;let Kd=class extends b{constructor(){super("room.streams.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["room.streams.public.server.v1.Order",Gr]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>Pi}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=Pi.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&Pi.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const He=new Kd;class zd extends b{constructor(){super("room.streams.public.server.v1.Stream",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"room_id",kind:"scalar",T:9},{no:4,name:"kind",kind:"enum",T:()=>["room.streams.public.server.v1.Kind",Di]},{no:5,name:"status",kind:"enum",T:()=>["room.streams.public.server.v1.Status",Cn]},{no:6,name:"create_time",kind:"scalar",T:3,L:0},{no:7,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.roomId="",t.kind=0,t.status=0,t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.roomId=e.string();break;case 4:o.kind=e.int32();break;case 5:o.status=e.int32();break;case 6:o.createTime=e.int64().toBigInt();break;case 7:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(3,f.LengthDelimited).string(e.roomId),e.kind!==0&&t.tag(4,f.Varint).int32(e.kind),e.status!==0&&t.tag(5,f.Varint).int32(e.status),e.createTime!==0n&&t.tag(6,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(7,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Z=new zd;let Gd=class extends b{constructor(){super("room.streams.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"user_ids",kind:"scalar",repeat:2,T:9},{no:3,name:"room_ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.userIds=[],t.roomIds=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.userIds.push(e.string());break;case 3:o.roomIds.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.userIds.length;o++)t.tag(2,f.LengthDelimited).string(e.userIds[o]);for(let o=0;o<e.roomIds.length;o++)t.tag(3,f.LengthDelimited).string(e.roomIds[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Pi=new Gd;let Xd=class extends b{constructor(){super("room.streams.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ye=new Xd,Jd=Object.freeze(Object.defineProperty({__proto__:null,Chunk:Ui,Condition:Pi,Query:He,Stream:Z,Timeframe:Ye},Symbol.toStringTag,{value:"Module"}));var Ai=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(Ai||{}),Tl=(i=>(i[i.Unknown=0]="Unknown",i[i.Connected=1]="Connected",i[i.Disconnected=2]="Disconnected",i))(Tl||{});let Hd=class extends b{constructor(){super("room.members.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>ee}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(ee.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)ee.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ji=new Hd;let Yd=class extends b{constructor(){super("room.members.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["room.members.public.server.v1.Order",Ai]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>xi}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=xi.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&xi.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Qe=new Yd;let Qd=class extends b{constructor(){super("room.members.public.server.v1.Member",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"room_id",kind:"scalar",T:9},{no:4,name:"metadata",kind:"map",K:9,V:{kind:"scalar",T:9}},{no:5,name:"create_time",kind:"scalar",T:3,L:0},{no:6,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.roomId="",t.metadata={},t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.roomId=e.string();break;case 4:this.binaryReadMap4(o.metadata,e,n);break;case 5:o.createTime=e.int64().toBigInt();break;case 6:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap4(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.members.public.server.v1.Member.metadata")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(3,f.LengthDelimited).string(e.roomId);for(let o of globalThis.Object.keys(e.metadata))t.tag(4,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.metadata[o]).join();e.createTime!==0n&&t.tag(5,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(6,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ee=new Qd;let Zd=class extends b{constructor(){super("room.members.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"room_ids",kind:"scalar",repeat:2,T:9},{no:3,name:"statuses",kind:"enum",repeat:1,T:()=>["room.members.public.server.v1.Status",Tl]}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.roomIds=[],t.statuses=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.roomIds.push(e.string());break;case 3:if(l===f.LengthDelimited)for(let d=e.int32()+e.pos;e.pos<d;)o.statuses.push(e.int32());else o.statuses.push(e.int32());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.roomIds.length;o++)t.tag(2,f.LengthDelimited).string(e.roomIds[o]);if(e.statuses.length){t.tag(3,f.LengthDelimited).fork();for(let o=0;o<e.statuses.length;o++)t.int32(e.statuses[o]);t.join()}let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const xi=new Zd;let em=class extends b{constructor(){super("room.members.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const we=new em,tm=Object.freeze(Object.defineProperty({__proto__:null,Chunk:ji,Condition:xi,Member:ee,Query:Qe,Timeframe:we},Symbol.toStringTag,{value:"Module"}));var nm=function(){},im=nm(),ln=function(i){return i!==im&&i!==null},rm=ln,om=Array.prototype.forEach,am=Object.create,sm=function(i,e){var t;for(t in i)e[t]=i[t]},lm=function(i){var e=am(null);return om.call(arguments,function(t){rm(t)&&sm(Object(t),e)}),e},cm=function(){var i=Math.sign;return typeof i!="function"?!1:i(10)===1&&i(-20)===-1},Xr,_l;function um(){return _l||(_l=1,Xr=function(i){return i=Number(i),isNaN(i)||i===0?i:i>0?1:-1}),Xr}var fm=cm()?Math.sign:um(),hm=fm,pm=Math.abs,dm=Math.floor,mm=function(i){return isNaN(i)?0:(i=Number(i),i===0||!isFinite(i)?i:hm(i)*dm(pm(i)))},ym=mm,bm=Math.max,gm=function(i){return bm(0,ym(i))},Rl=function(i){if(typeof i!="function")throw new TypeError(i+" is not a function");return i},vm=ln,Nl=function(i){if(!vm(i))throw new TypeError("Cannot use null or undefined");return i},wm={exports:{}},km=function(){var i=Object.assign,e;return typeof i!="function"?!1:(e={foo:"raz"},i(e,{bar:"dwa"},{trzy:"trzy"}),e.foo+e.bar+e.trzy==="razdwatrzy")},Jr,$l;function Tm(){return $l||($l=1,Jr=function(){try{return Object.keys("primitive"),!0}catch{return!1}}),Jr}var Hr,Ol;function _m(){if(Ol)return Hr;Ol=1;var i=ln,e=Object.keys;return Hr=function(t){return e(i(t)?Object(t):t)},Hr}var Yr,El;function Rm(){return El||(El=1,Yr=Tm()()?Object.keys:_m()),Yr}var Qr,Bl;function Nm(){if(Bl)return Qr;Bl=1;var i=Rm(),e=Nl,t=Math.max;return Qr=function(n,r){var o,c,s=t(arguments.length,2),l;for(n=Object(e(n)),l=function(a){try{n[a]=r[a]}catch(u){o||(o=u)}},c=1;c<s;++c)r=arguments[c],i(r).forEach(l);if(o!==void 0)throw o;return n},Qr}var Il=km()?Object.assign:Nm(),$m=ln,Om={function:!0,object:!0},Em=function(i){return $m(i)&&Om[typeof i]||!1};(function(i){var e=Il,t=Em,n=ln,r=Error.captureStackTrace;i.exports=function(o){var c=new Error(o),s=arguments[1],l=arguments[2];return n(l)||t(s)&&(l=s,s=null),n(l)&&e(c,l),n(s)&&(c.code=s),r&&r(c,i.exports),c}})(wm);var Sl=function(i,e){return e};try{Object.defineProperty(Sl,"length",{configurable:!0,writable:!1,enumerable:!1,value:1})}catch{}Sl.length;var Dl={exports:{}},Bm=void 0,Ul=function(i){return i!==Bm&&i!==null},Im=Ul,Sm={object:!0,function:!0,undefined:!0},Dm=function(i){return Im(i)?hasOwnProperty.call(Sm,typeof i):!1},Um=Dm,Pm=function(i){if(!Um(i))return!1;try{return i.constructor?i.constructor.prototype===i:!1}catch{return!1}},Am=Pm,jm=function(i){if(typeof i!="function"||!hasOwnProperty.call(i,"length"))return!1;try{if(typeof i.length!="number"||typeof i.call!="function"||typeof i.apply!="function")return!1}catch{return!1}return!Am(i)},xm=jm,Lm=/^\s*class[\s{/}]/,Cm=Function.prototype.toString,Fm=function(i){return!(!xm(i)||Lm.test(Cm.call(i)))},Zr="razdwatrzy",Wm=function(){return typeof Zr.contains!="function"?!1:Zr.contains("dwa")===!0&&Zr.contains("foo")===!1},eo,Pl;function Mm(){if(Pl)return eo;Pl=1;var i=String.prototype.indexOf;return eo=function(e){return i.call(this,e,arguments[1])>-1},eo}var Vm=Wm()?String.prototype.contains:Mm(),Li=Ul,Al=Fm,jl=Il,xl=lm,Fn=Vm,qm=Dl.exports=function(i,e){var t,n,r,o,c;return arguments.length<2||typeof i!="string"?(o=e,e=i,i=null):o=arguments[2],Li(i)?(t=Fn.call(i,"c"),n=Fn.call(i,"e"),r=Fn.call(i,"w")):(t=r=!0,n=!1),c={value:e,configurable:t,enumerable:n,writable:r},o?jl(xl(o),c):c};qm.gs=function(i,e,t){var n,r,o,c;return typeof i!="string"?(o=t,t=e,e=i,i=null):o=arguments[3],Li(e)?Al(e)?Li(t)?Al(t)||(o=t,t=void 0):t=void 0:(o=e,e=t=void 0):e=void 0,Li(i)?(n=Fn.call(i,"c"),r=Fn.call(i,"e")):(n=!0,r=!1),c={get:e,set:t,configurable:n,enumerable:r},o?jl(xl(o),c):c};var Wn=Dl.exports,to={exports:{}};(function(i,e){var t=Wn,n=Rl,r=Function.prototype.apply,o=Function.prototype.call,c=Object.create,s=Object.defineProperty,l=Object.defineProperties,a=Object.prototype.hasOwnProperty,u={configurable:!0,enumerable:!1,writable:!0},d,m,g,N,O,_,j;d=function(I,D){var R;return n(D),a.call(this,"__ee__")?R=this.__ee__:(R=u.value=c(null),s(this,"__ee__",u),u.value=null),R[I]?typeof R[I]=="object"?R[I].push(D):R[I]=[R[I],D]:R[I]=D,this},m=function(I,D){var R,E;return n(D),E=this,d.call(this,I,R=function(){g.call(E,I,R),r.call(D,this,arguments)}),R.__eeOnceListener__=D,this},g=function(I,D){var R,E,S,L;if(n(D),!a.call(this,"__ee__"))return this;if(R=this.__ee__,!R[I])return this;if(E=R[I],typeof E=="object")for(L=0;S=E[L];++L)(S===D||S.__eeOnceListener__===D)&&(E.length===2?R[I]=E[L?0:1]:E.splice(L,1));else(E===D||E.__eeOnceListener__===D)&&delete R[I];return this},N=function(I){var D,R,E,S,L;if(a.call(this,"__ee__")&&(S=this.__ee__[I],!!S))if(typeof S=="object"){for(R=arguments.length,L=new Array(R-1),D=1;D<R;++D)L[D-1]=arguments[D];for(S=S.slice(),D=0;E=S[D];++D)r.call(E,this,L)}else switch(arguments.length){case 1:o.call(S,this);break;case 2:o.call(S,this,arguments[1]);break;case 3:o.call(S,this,arguments[1],arguments[2]);break;default:for(R=arguments.length,L=new Array(R-1),D=1;D<R;++D)L[D-1]=arguments[D];r.call(S,this,L)}},O={on:d,once:m,off:g,emit:N},_={on:t(d),once:t(m),off:t(g),emit:t(N)},j=l({},_),i.exports=e=function(I){return I==null?c(j):l(Object(I),_)},e.methods=O})(to,to.exports);var Km=to.exports,no,Ll;function zm(){return Ll||(Ll=1,no=function(){var i=Array.from,e,t;return typeof i!="function"?!1:(e=["raz","dwa"],t=i(e),!!(t&&t!==e&&t[1]==="dwa"))}),no}var io,Cl;function Gm(){return Cl||(Cl=1,io=function(){return typeof globalThis!="object"||!globalThis?!1:globalThis.Array===Array}),io}var ro,Fl;function Xm(){if(Fl)return ro;Fl=1;var i=function(){if(typeof self=="object"&&self)return self;if(typeof window=="object"&&window)return window;throw new Error("Unable to resolve global `this`")};return ro=function(){if(this)return this;try{Object.defineProperty(Object.prototype,"__global__",{get:function(){return this},configurable:!0})}catch{return i()}try{return __global__||i()}finally{delete Object.prototype.__global__}}(),ro}var oo,Wl;function Ci(){return Wl||(Wl=1,oo=Gm()()?globalThis:Xm()),oo}var ao,Ml;function Jm(){if(Ml)return ao;Ml=1;var i=Ci(),e={object:!0,symbol:!0};return ao=function(){var t=i.Symbol,n;if(typeof t!="function")return!1;n=t("test symbol");try{String(n)}catch{return!1}return!(!e[typeof t.iterator]||!e[typeof t.toPrimitive]||!e[typeof t.toStringTag])},ao}var so,Vl;function Hm(){return Vl||(Vl=1,so=function(i){return i?typeof i=="symbol"?!0:!i.constructor||i.constructor.name!=="Symbol"?!1:i[i.constructor.toStringTag]==="Symbol":!1}),so}var lo,ql;function Kl(){if(ql)return lo;ql=1;var i=Hm();return lo=function(e){if(!i(e))throw new TypeError(e+" is not a symbol");return e},lo}var co,zl;function Ym(){if(zl)return co;zl=1;var i=Wn,e=Object.create,t=Object.defineProperty,n=Object.prototype,r=e(null);return co=function(o){for(var c=0,s,l;r[o+(c||"")];)++c;return o+=c||"",r[o]=!0,s="@@"+o,t(n,s,i.gs(null,function(a){l||(l=!0,t(this,s,i(a)),l=!1)})),s},co}var uo,Gl;function Qm(){if(Gl)return uo;Gl=1;var i=Wn,e=Ci().Symbol;return uo=function(t){return Object.defineProperties(t,{hasInstance:i("",e&&e.hasInstance||t("hasInstance")),isConcatSpreadable:i("",e&&e.isConcatSpreadable||t("isConcatSpreadable")),iterator:i("",e&&e.iterator||t("iterator")),match:i("",e&&e.match||t("match")),replace:i("",e&&e.replace||t("replace")),search:i("",e&&e.search||t("search")),species:i("",e&&e.species||t("species")),split:i("",e&&e.split||t("split")),toPrimitive:i("",e&&e.toPrimitive||t("toPrimitive")),toStringTag:i("",e&&e.toStringTag||t("toStringTag")),unscopables:i("",e&&e.unscopables||t("unscopables"))})},uo}var fo,Xl;function Zm(){if(Xl)return fo;Xl=1;var i=Wn,e=Kl(),t=Object.create(null);return fo=function(n){return Object.defineProperties(n,{for:i(function(r){return t[r]?t[r]:t[r]=n(String(r))}),keyFor:i(function(r){var o;e(r);for(o in t)if(t[o]===r)return o})})},fo}var ho,Jl;function ey(){if(Jl)return ho;Jl=1;var i=Wn,e=Kl(),t=Ci().Symbol,n=Ym(),r=Qm(),o=Zm(),c=Object.create,s=Object.defineProperties,l=Object.defineProperty,a,u,d;if(typeof t=="function")try{String(t()),d=!0}catch{}else t=null;return u=function(g){if(this instanceof u)throw new TypeError("Symbol is not a constructor");return a(g)},ho=a=function m(g){var N;if(this instanceof m)throw new TypeError("Symbol is not a constructor");return d?t(g):(N=c(u.prototype),g=g===void 0?"":String(g),s(N,{__description__:i("",g),__name__:i("",n(g))}))},r(a),o(a),s(u.prototype,{constructor:i(a),toString:i("",function(){return this.__name__})}),s(a.prototype,{toString:i(function(){return"Symbol ("+e(this).__description__+")"}),valueOf:i(function(){return e(this)})}),l(a.prototype,a.toPrimitive,i("",function(){var m=e(this);return typeof m=="symbol"?m:m.toString()})),l(a.prototype,a.toStringTag,i("c","Symbol")),l(u.prototype,a.toStringTag,i("c",a.prototype[a.toStringTag])),l(u.prototype,a.toPrimitive,i("c",a.prototype[a.toPrimitive])),ho}var po,Hl;function ty(){return Hl||(Hl=1,po=Jm()()?Ci().Symbol:ey()),po}var mo,Yl;function ny(){if(Yl)return mo;Yl=1;var i=Object.prototype.toString,e=i.call(function(){return arguments}());return mo=function(t){return i.call(t)===e},mo}var yo,Ql;function iy(){if(Ql)return yo;Ql=1;var i=Object.prototype.toString,e=RegExp.prototype.test.bind(/^[object [A-Za-z0-9]*Function]$/);return yo=function(t){return typeof t=="function"&&e(i.call(t))},yo}var bo,Zl;function ry(){if(Zl)return bo;Zl=1;var i=Object.prototype.toString,e=i.call("");return bo=function(t){return typeof t=="string"||t&&typeof t=="object"&&(t instanceof String||i.call(t)===e)||!1},bo}var go,ec;function oy(){if(ec)return go;ec=1;var i=ty().iterator,e=ny(),t=iy(),n=gm,r=Rl,o=Nl,c=ln,s=ry(),l=Array.isArray,a=Function.prototype.call,u={configurable:!0,enumerable:!0,writable:!0,value:null},d=Object.defineProperty;return go=function(m){var g=arguments[1],N=arguments[2],O,_,j,I,D,R,E,S,L,F;if(m=Object(o(m)),c(g)&&r(g),!this||this===Array||!t(this)){if(!g){if(e(m))return D=m.length,D!==1?Array.apply(null,m):(I=new Array(1),I[0]=m[0],I);if(l(m)){for(I=new Array(D=m.length),_=0;_<D;++_)I[_]=m[_];return I}}I=[]}else O=this;if(!l(m)){if((L=m[i])!==void 0){for(E=r(L).call(m),O&&(I=new O),S=E.next(),_=0;!S.done;)F=g?a.call(g,N,S.value,_):S.value,O?(u.value=F,d(I,_,u)):I[_]=F,S=E.next(),++_;D=_}else if(s(m)){for(D=m.length,O&&(I=new O),_=0,j=0;_<D;++_)F=m[_],_+1<D&&(R=F.charCodeAt(0),R>=55296&&R<=56319&&(F+=m[++_])),F=g?a.call(g,N,F,j):F,O?(u.value=F,d(I,j,u)):I[j]=F,++j;D=j}}if(D===void 0)for(D=n(m.length),O&&(I=new O(D)),_=0;_<D;++_)F=g?a.call(g,N,m[_],_):m[_],O?(u.value=F,d(I,_,u)):I[_]=F;return O&&(u.value=null,I.length=D),I},go}var vo,tc;function ay(){return tc||(tc=1,vo=zm()()?Array.from:oy()),vo}ay();var nc=Km.methods;nc.on,nc.emit;let sy=class extends b{constructor(){super("chat.chats.public.server.v1.OptionalMap",[{no:1,name:"value",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:this.binaryReadMap1(o.value,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap1(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.chats.public.server.v1.OptionalMap.value")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){for(let o of globalThis.Object.keys(e.value))t.tag(1,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.value[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const wo=new sy;var ic=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(ic||{});let ly=class extends b{constructor(){super("chat.messages.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>le}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(le.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)le.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const cn=new ly;let cy=class extends b{constructor(){super("chat.messages.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["chat.messages.public.server.v1.Order",ic]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>ko}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=ko.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&ko.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ut=new cy;class uy extends b{constructor(){super("chat.messages.public.server.v1.Message",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"chat_id",kind:"scalar",T:9},{no:4,name:"content",kind:"scalar",T:9},{no:5,name:"metadata",kind:"map",K:9,V:{kind:"scalar",T:9}},{no:6,name:"create_time",kind:"scalar",T:3,L:0},{no:7,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.chatId="",t.content="",t.metadata={},t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.chatId=e.string();break;case 4:o.content=e.string();break;case 5:this.binaryReadMap5(o.metadata,e,n);break;case 6:o.createTime=e.int64().toBigInt();break;case 7:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap5(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.messages.public.server.v1.Message.metadata")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(3,f.LengthDelimited).string(e.chatId),e.content!==""&&t.tag(4,f.LengthDelimited).string(e.content);for(let o of globalThis.Object.keys(e.metadata))t.tag(5,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.metadata[o]).join();e.createTime!==0n&&t.tag(6,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(7,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const le=new uy;let fy=class extends b{constructor(){super("chat.messages.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"chat_ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.chatIds=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.chatIds.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.chatIds.length;o++)t.tag(2,f.LengthDelimited).string(e.chatIds[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ko=new fy;let hy=class extends b{constructor(){super("chat.messages.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ft=new hy;var rc=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(rc||{}),oc=(i=>(i[i.Unknown=0]="Unknown",i[i.Connected=1]="Connected",i[i.Disconnected=2]="Disconnected",i))(oc||{}),ac=(i=>(i[i.Unknown=0]="Unknown",i[i.Mute=1]="Mute",i[i.Block=2]="Block",i))(ac||{});let py=class extends b{constructor(){super("chat.members.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>ce}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(ce.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)ce.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const To=new py;let dy=class extends b{constructor(){super("chat.members.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["chat.members.public.server.v1.Order",rc]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>_o}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=_o.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&_o.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ht=new dy;class my extends b{constructor(){super("chat.members.public.server.v1.Member",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"chat_id",kind:"scalar",T:9},{no:4,name:"metadata",kind:"map",K:9,V:{kind:"scalar",T:9}},{no:5,name:"restrictions",kind:"message",repeat:1,T:()=>Ro},{no:6,name:"create_time",kind:"scalar",T:3,L:0},{no:7,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.chatId="",t.metadata={},t.restrictions=[],t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.chatId=e.string();break;case 4:this.binaryReadMap4(o.metadata,e,n);break;case 5:o.restrictions.push(Ro.internalBinaryRead(e,e.uint32(),n));break;case 6:o.createTime=e.int64().toBigInt();break;case 7:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap4(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.members.public.server.v1.Member.metadata")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(3,f.LengthDelimited).string(e.chatId);for(let o of globalThis.Object.keys(e.metadata))t.tag(4,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.metadata[o]).join();for(let o=0;o<e.restrictions.length;o++)Ro.internalBinaryWrite(e.restrictions[o],t.tag(5,f.LengthDelimited).fork(),n).join();e.createTime!==0n&&t.tag(6,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(7,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ce=new my;let yy=class extends b{constructor(){super("chat.members.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9},{no:2,name:"chat_ids",kind:"scalar",repeat:2,T:9},{no:3,name:"statuses",kind:"enum",repeat:1,T:()=>["chat.members.public.server.v1.Status",oc]}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],t.chatIds=[],t.statuses=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;case 2:o.chatIds.push(e.string());break;case 3:if(l===f.LengthDelimited)for(let d=e.int32()+e.pos;e.pos<d;)o.statuses.push(e.int32());else o.statuses.push(e.int32());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);for(let o=0;o<e.chatIds.length;o++)t.tag(2,f.LengthDelimited).string(e.chatIds[o]);if(e.statuses.length){t.tag(3,f.LengthDelimited).fork();for(let o=0;o<e.statuses.length;o++)t.int32(e.statuses[o]);t.join()}let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const _o=new yy;let by=class extends b{constructor(){super("chat.members.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const z=new by;class gy extends b{constructor(){super("chat.members.public.server.v1.Restriction",[{no:1,name:"kind",kind:"enum",T:()=>["chat.members.public.server.v1.RestrictionKind",ac]},{no:2,name:"reason",kind:"scalar",T:9},{no:3,name:"create_time",kind:"scalar",T:3,L:0},{no:4,name:"expire_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.kind=0,t.reason="",t.createTime=0n,t.expireTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.kind=e.int32();break;case 2:o.reason=e.string();break;case 3:o.createTime=e.int64().toBigInt();break;case 4:o.expireTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.kind!==0&&t.tag(1,f.Varint).int32(e.kind),e.reason!==""&&t.tag(2,f.LengthDelimited).string(e.reason),e.createTime!==0n&&t.tag(3,f.Varint).int64(e.createTime),e.expireTime!==0n&&t.tag(4,f.Varint).int64(e.expireTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Ro=new gy;var sc=(i=>(i[i.Unknown=0]="Unknown",i[i.Dependent=1]="Dependent",i[i.Independent=2]="Independent",i))(sc||{}),lc=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(lc||{});class vy extends b{constructor(){super("chat.chats.public.server.v1.Chat",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"kind",kind:"enum",T:()=>["chat.chats.public.server.v1.Kind",sc]},{no:3,name:"metadata",kind:"map",K:9,V:{kind:"scalar",T:9}},{no:4,name:"create_time",kind:"scalar",T:3,L:0},{no:5,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.kind=0,t.metadata={},t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.kind=e.int32();break;case 3:this.binaryReadMap3(o.metadata,e,n);break;case 4:o.createTime=e.int64().toBigInt();break;case 5:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap3(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.chats.public.server.v1.Chat.metadata")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.kind!==0&&t.tag(2,f.Varint).int32(e.kind);for(let o of globalThis.Object.keys(e.metadata))t.tag(3,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.metadata[o]).join();e.createTime!==0n&&t.tag(4,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(5,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ke=new vy;let wy=class extends b{constructor(){super("chat.chats.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>ke}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(ke.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)ke.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const No=new wy;let ky=class extends b{constructor(){super("chat.chats.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["chat.chats.public.server.v1.Order",lc]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>Oo}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=Oo.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&Oo.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const pt=new ky;let Ty=class extends b{constructor(){super("chat.chats.public.server.v1.Context",[{no:1,name:"chat",kind:"message",T:()=>ke},{no:2,name:"chat_timeframe",kind:"message",T:()=>V},{no:3,name:"member",kind:"message",T:()=>ce},{no:4,name:"member_timeframe",kind:"message",T:()=>V},{no:5,name:"members",kind:"scalar",T:3,L:0},{no:6,name:"members_timeframe",kind:"message",T:()=>V},{no:7,name:"messages",kind:"message",T:()=>cn},{no:8,name:"messages_timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.members=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chat=ke.internalBinaryRead(e,e.uint32(),n,o.chat);break;case 2:o.chatTimeframe=V.internalBinaryRead(e,e.uint32(),n,o.chatTimeframe);break;case 3:o.member=ce.internalBinaryRead(e,e.uint32(),n,o.member);break;case 4:o.memberTimeframe=V.internalBinaryRead(e,e.uint32(),n,o.memberTimeframe);break;case 5:o.members=e.int64().toBigInt();break;case 6:o.membersTimeframe=V.internalBinaryRead(e,e.uint32(),n,o.membersTimeframe);break;case 7:o.messages=cn.internalBinaryRead(e,e.uint32(),n,o.messages);break;case 8:o.messagesTimeframe=V.internalBinaryRead(e,e.uint32(),n,o.messagesTimeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chat&&ke.internalBinaryWrite(e.chat,t.tag(1,f.LengthDelimited).fork(),n).join(),e.chatTimeframe&&V.internalBinaryWrite(e.chatTimeframe,t.tag(2,f.LengthDelimited).fork(),n).join(),e.member&&ce.internalBinaryWrite(e.member,t.tag(3,f.LengthDelimited).fork(),n).join(),e.memberTimeframe&&V.internalBinaryWrite(e.memberTimeframe,t.tag(4,f.LengthDelimited).fork(),n).join(),e.members!==0n&&t.tag(5,f.Varint).int64(e.members),e.membersTimeframe&&V.internalBinaryWrite(e.membersTimeframe,t.tag(6,f.LengthDelimited).fork(),n).join(),e.messages&&cn.internalBinaryWrite(e.messages,t.tag(7,f.LengthDelimited).fork(),n).join(),e.messagesTimeframe&&V.internalBinaryWrite(e.messagesTimeframe,t.tag(8,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const $o=new Ty;let _y=class extends b{constructor(){super("chat.chats.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Oo=new _y;let Ry=class extends b{constructor(){super("chat.chats.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const V=new Ry;let Ny=class extends b{constructor(){super("chat.chats.public.server.v1.EnterChatPacket",[{no:1,name:"member",kind:"message",T:()=>ce},{no:2,name:"timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ce.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=V.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ce.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&V.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new Ny;let $y=class extends b{constructor(){super("chat.chats.public.server.v1.LeaveChatPacket",[{no:1,name:"member",kind:"message",T:()=>ce},{no:2,name:"timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ce.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=V.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ce.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&V.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new $y;class Oy extends b{constructor(){super("chat.chats.public.server.v1.CreateChatPacket",[{no:1,name:"chat",kind:"message",T:()=>ke},{no:2,name:"timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chat=ke.internalBinaryRead(e,e.uint32(),n,o.chat);break;case 2:o.timeframe=V.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chat&&ke.internalBinaryWrite(e.chat,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&V.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Oy;class Ey extends b{constructor(){super("chat.chats.public.server.v1.UpdateChatPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"metadata",kind:"message",T:()=>wo},{no:3,name:"timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.metadata=wo.internalBinaryRead(e,e.uint32(),n,o.metadata);break;case 3:o.timeframe=V.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.metadata&&wo.internalBinaryWrite(e.metadata,t.tag(2,f.LengthDelimited).fork(),n).join(),e.timeframe&&V.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Ey;class By extends b{constructor(){super("chat.chats.public.server.v1.DeleteChatPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"timeframe",kind:"message",T:()=>V}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.timeframe=V.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.timeframe&&V.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new By;let Iy=class extends b{constructor(){super("chat.chats.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>pt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=pt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&pt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Sy=new Iy;let Dy=class extends b{constructor(){super("chat.chats.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Uy=new Dy;let Py=class extends b{constructor(){super("chat.chats.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>pt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=pt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&pt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ay=new Py;let jy=class extends b{constructor(){super("chat.chats.public.server.v1.SelectResponse",[{no:1,name:"chats",kind:"message",repeat:1,T:()=>ke}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.chats=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chats.push(ke.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.chats.length;o++)ke.internalBinaryWrite(e.chats[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const xy=new jy;let Ly=class extends b{constructor(){super("chat.chats.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>pt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=pt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&pt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Cy=new Ly;let Fy=class extends b{constructor(){super("chat.chats.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>No}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=No.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&No.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Wy=new Fy;let My=class extends b{constructor(){super("chat.chats.public.server.v1.ContextRequest",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Vy=new My;let qy=class extends b{constructor(){super("chat.chats.public.server.v1.ContextResponse",[{no:1,name:"context",kind:"message",T:()=>$o}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.context=$o.internalBinaryRead(e,e.uint32(),n,o.context);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.context&&$o.internalBinaryWrite(e.context,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ky=new qy;new Tt("chat.chats.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:Sy,O:Uy},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:Cy,O:Wy},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:Ay,O:xy},{name:"Context",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Context",description:"Description: Context",operationId:"Context"}},I:Vy,O:Ky}]);class zy extends b{constructor(){super("chat.chats.public.client.v1.EnterChatPacket",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new zy;class Gy extends b{constructor(){super("chat.chats.public.client.v1.LeaveChatPacket",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Gy;let Xy=class extends b{constructor(){super("chat.members.public.server.v1.OptionalMap",[{no:1,name:"value",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:this.binaryReadMap1(o.value,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap1(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.members.public.server.v1.OptionalMap.value")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){for(let o of globalThis.Object.keys(e.value))t.tag(1,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.value[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Eo=new Xy;let Jy=class extends b{constructor(){super("chat.members.public.server.v1.CreateMemberPacket",[{no:1,name:"member",kind:"message",T:()=>ce},{no:2,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ce.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ce.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new Jy;let Hy=class extends b{constructor(){super("chat.members.public.server.v1.UpdateMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"metadata",kind:"message",T:()=>Eo},{no:4,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.metadata=Eo.internalBinaryRead(e,e.uint32(),n,o.metadata);break;case 4:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.metadata&&Eo.internalBinaryWrite(e.metadata,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new Hy;let Yy=class extends b{constructor(){super("chat.members.public.server.v1.DeleteMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new Yy;let Qy=class extends b{constructor(){super("chat.members.public.server.v1.KickMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;case 4:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};new Qy;class Zy extends b{constructor(){super("chat.members.public.server.v1.MuteMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"duration",kind:"scalar",T:3,L:0},{no:5,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",t.duration=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;case 4:o.duration=e.int64().toBigInt();break;case 5:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.duration!==0n&&t.tag(4,f.Varint).int64(e.duration),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(5,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Zy;class eb extends b{constructor(){super("chat.members.public.server.v1.UnmuteMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new eb;class tb extends b{constructor(){super("chat.members.public.server.v1.BlockMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"duration",kind:"scalar",T:3,L:0},{no:5,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",t.duration=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;case 4:o.duration=e.int64().toBigInt();break;case 5:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.duration!==0n&&t.tag(4,f.Varint).int64(e.duration),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(5,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new tb;class nb extends b{constructor(){super("chat.members.public.server.v1.UnblockMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"timeframe",kind:"message",T:()=>z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.timeframe=z.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.timeframe&&z.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new nb;let ib=class extends b{constructor(){super("chat.members.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>ht}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ht.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ht.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const rb=new ib;let ob=class extends b{constructor(){super("chat.members.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ab=new ob;let sb=class extends b{constructor(){super("chat.members.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>ht}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ht.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ht.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const lb=new sb;let cb=class extends b{constructor(){super("chat.members.public.server.v1.SelectResponse",[{no:1,name:"members",kind:"message",repeat:1,T:()=>ce}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.members=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.members.push(ce.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.members.length;o++)ce.internalBinaryWrite(e.members[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ub=new cb;let fb=class extends b{constructor(){super("chat.members.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>ht}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ht.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ht.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const hb=new fb;let pb=class extends b{constructor(){super("chat.members.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>To}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=To.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&To.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const db=new pb;let mb=class extends b{constructor(){super("chat.members.public.server.v1.KickRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const yb=new mb;let bb=class extends b{constructor(){super("chat.members.public.server.v1.KickResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const gb=new bb;class vb extends b{constructor(){super("chat.members.public.server.v1.MuteRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"duration",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",t.duration=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;case 4:o.duration=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.duration!==0n&&t.tag(4,f.Varint).int64(e.duration);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const wb=new vb;class kb extends b{constructor(){super("chat.members.public.server.v1.MuteResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Tb=new kb;class _b extends b{constructor(){super("chat.members.public.server.v1.UnmuteRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Rb=new _b;class Nb extends b{constructor(){super("chat.members.public.server.v1.UnmuteResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const $b=new Nb;class Ob extends b{constructor(){super("chat.members.public.server.v1.BlockRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"duration",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",t.reason="",t.duration=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;case 3:o.reason=e.string();break;case 4:o.duration=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.duration!==0n&&t.tag(4,f.Varint).int64(e.duration);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Eb=new Ob;class Bb extends b{constructor(){super("chat.members.public.server.v1.BlockResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Ib=new Bb;class Sb extends b{constructor(){super("chat.members.public.server.v1.UnblockRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.chatId=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Db=new Sb;class Ub extends b{constructor(){super("chat.members.public.server.v1.UnblockResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Pb=new Ub;new Tt("chat.members.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:rb,O:ab},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:hb,O:db},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:lb,O:ub},{name:"Kick",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Kick",description:"Description: Kick",operationId:"Kick"}},I:yb,O:gb},{name:"Mute",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Mute",description:"Description: Mute",operationId:"Mute"}},I:wb,O:Tb},{name:"Unmute",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Unmute",description:"Description: Unmute",operationId:"Unmute"}},I:Rb,O:$b},{name:"Block",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Block",description:"Description: Block",operationId:"Block"}},I:Eb,O:Ib},{name:"Unblock",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Unblock",description:"Description: Unblock",operationId:"Unblock"}},I:Db,O:Pb}]);let Ab=class extends b{constructor(){super("chat.messages.public.server.v1.OptionalMap",[{no:1,name:"value",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:this.binaryReadMap1(o.value,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap1(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field chat.messages.public.server.v1.OptionalMap.value")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){for(let o of globalThis.Object.keys(e.value))t.tag(1,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.value[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Bo=new Ab;class jb extends b{constructor(){super("chat.messages.public.server.v1.OptionalString",[{no:1,name:"value",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.value=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.value!==""&&t.tag(1,f.LengthDelimited).string(e.value);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const un=new jb;class xb extends b{constructor(){super("chat.messages.public.server.v1.CreateMessagePacket",[{no:1,name:"message",kind:"message",T:()=>le},{no:2,name:"timeframe",kind:"message",T:()=>ft}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.message=le.internalBinaryRead(e,e.uint32(),n,o.message);break;case 2:o.timeframe=ft.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.message&&le.internalBinaryWrite(e.message,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&ft.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new xb;class Lb extends b{constructor(){super("chat.messages.public.server.v1.UpdateMessagePacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"content",kind:"message",T:()=>un},{no:4,name:"metadata",kind:"message",T:()=>Bo},{no:5,name:"timeframe",kind:"message",T:()=>ft}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.chatId=e.string();break;case 3:o.content=un.internalBinaryRead(e,e.uint32(),n,o.content);break;case 4:o.metadata=Bo.internalBinaryRead(e,e.uint32(),n,o.metadata);break;case 5:o.timeframe=ft.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.content&&un.internalBinaryWrite(e.content,t.tag(3,f.LengthDelimited).fork(),n).join(),e.metadata&&Bo.internalBinaryWrite(e.metadata,t.tag(4,f.LengthDelimited).fork(),n).join(),e.timeframe&&ft.internalBinaryWrite(e.timeframe,t.tag(5,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Lb;class Cb extends b{constructor(){super("chat.messages.public.server.v1.DeleteMessagePacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"chat_id",kind:"scalar",T:9},{no:3,name:"timeframe",kind:"message",T:()=>ft}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.chatId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.chatId=e.string();break;case 3:o.timeframe=ft.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.chatId!==""&&t.tag(2,f.LengthDelimited).string(e.chatId),e.timeframe&&ft.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}new Cb;let Fb=class extends b{constructor(){super("chat.messages.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>ut}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ut.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ut.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Wb=new Fb;let Mb=class extends b{constructor(){super("chat.messages.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Vb=new Mb;let qb=class extends b{constructor(){super("chat.messages.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>ut}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ut.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ut.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Kb=new qb;let zb=class extends b{constructor(){super("chat.messages.public.server.v1.SelectResponse",[{no:1,name:"messages",kind:"message",repeat:1,T:()=>le}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.messages=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.messages.push(le.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.messages.length;o++)le.internalBinaryWrite(e.messages[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Gb=new zb;let Xb=class extends b{constructor(){super("chat.messages.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>ut}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ut.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ut.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Jb=new Xb;let Hb=class extends b{constructor(){super("chat.messages.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>cn}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=cn.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&cn.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Yb=new Hb;let Qb=class extends b{constructor(){super("chat.messages.public.server.v1.CreateRequest",[{no:1,name:"chat_id",kind:"scalar",T:9},{no:2,name:"content",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.chatId="",t.content="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chatId=e.string();break;case 2:o.content=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chatId!==""&&t.tag(1,f.LengthDelimited).string(e.chatId),e.content!==""&&t.tag(2,f.LengthDelimited).string(e.content);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Zb=new Qb;let eg=class extends b{constructor(){super("chat.messages.public.server.v1.CreateResponse",[{no:1,name:"message",kind:"message",T:()=>le}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.message=le.internalBinaryRead(e,e.uint32(),n,o.message);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.message&&le.internalBinaryWrite(e.message,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const tg=new eg;let ng=class extends b{constructor(){super("chat.messages.public.server.v1.UpdateRequest",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"content",kind:"message",T:()=>un}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.content=un.internalBinaryRead(e,e.uint32(),n,o.content);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.content&&un.internalBinaryWrite(e.content,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ig=new ng;let rg=class extends b{constructor(){super("chat.messages.public.server.v1.UpdateResponse",[{no:1,name:"message",kind:"message",T:()=>le}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.message=le.internalBinaryRead(e,e.uint32(),n,o.message);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.message&&le.internalBinaryWrite(e.message,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const og=new rg;let ag=class extends b{constructor(){super("chat.messages.public.server.v1.DeleteRequest",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const sg=new ag;let lg=class extends b{constructor(){super("chat.messages.public.server.v1.DeleteResponse",[{no:1,name:"message",kind:"message",T:()=>le}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.message=le.internalBinaryRead(e,e.uint32(),n,o.message);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.message&&le.internalBinaryWrite(e.message,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const cg=new lg;new Tt("chat.messages.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:Wb,O:Vb},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:Jb,O:Yb},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:Kb,O:Gb},{name:"Create",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Create",description:"Description: Create",operationId:"Create"}},I:Zb,O:tg},{name:"Update",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Update",description:"Description: Update",operationId:"Update"}},I:ig,O:og},{name:"Delete",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Delete",description:"Description: Delete",operationId:"Delete"}},I:sg,O:cg}]);var cc=Object.prototype.toString,uc=function(e){var t=cc.call(e),n=t==="[object Arguments]";return n||(n=t!=="[object Array]"&&e!==null&&typeof e=="object"&&typeof e.length=="number"&&e.length>=0&&cc.call(e.callee)==="[object Function]"),n},Io,fc;function ug(){if(fc)return Io;fc=1;var i;if(!Object.keys){var e=Object.prototype.hasOwnProperty,t=Object.prototype.toString,n=uc,r=Object.prototype.propertyIsEnumerable,o=!r.call({toString:null},"toString"),c=r.call(function(){},"prototype"),s=["toString","toLocaleString","valueOf","hasOwnProperty","isPrototypeOf","propertyIsEnumerable","constructor"],l=function(m){var g=m.constructor;return g&&g.prototype===m},a={$applicationCache:!0,$console:!0,$external:!0,$frame:!0,$frameElement:!0,$frames:!0,$innerHeight:!0,$innerWidth:!0,$onmozfullscreenchange:!0,$onmozfullscreenerror:!0,$outerHeight:!0,$outerWidth:!0,$pageXOffset:!0,$pageYOffset:!0,$parent:!0,$scrollLeft:!0,$scrollTop:!0,$scrollX:!0,$scrollY:!0,$self:!0,$webkitIndexedDB:!0,$webkitStorageInfo:!0,$window:!0},u=function(){if(typeof window>"u")return!1;for(var m in window)try{if(!a["$"+m]&&e.call(window,m)&&window[m]!==null&&typeof window[m]=="object")try{l(window[m])}catch{return!0}}catch{return!0}return!1}(),d=function(m){if(typeof window>"u"||!u)return l(m);try{return l(m)}catch{return!1}};i=function(g){var N=g!==null&&typeof g=="object",O=t.call(g)==="[object Function]",_=n(g),j=N&&t.call(g)==="[object String]",I=[];if(!N&&!O&&!_)throw new TypeError("Object.keys called on a non-object");var D=c&&O;if(j&&g.length>0&&!e.call(g,0))for(var R=0;R<g.length;++R)I.push(String(R));if(_&&g.length>0)for(var E=0;E<g.length;++E)I.push(String(E));else for(var S in g)!(D&&S==="prototype")&&e.call(g,S)&&I.push(String(S));if(o)for(var L=d(g),F=0;F<s.length;++F)!(L&&s[F]==="constructor")&&e.call(g,s[F])&&I.push(s[F]);return I}}return Io=i,Io}var fg=Array.prototype.slice,hg=uc,hc=Object.keys,Fi=hc?function(e){return hc(e)}:ug(),pc=Object.keys;Fi.shim=function(){if(Object.keys){var e=function(){var t=Object.keys(arguments);return t&&t.length===arguments.length}(1,2);e||(Object.keys=function(n){return hg(n)?pc(fg.call(n)):pc(n)})}else Object.keys=Fi;return Object.keys||Fi};var dc=Fi,Wi=function(){if(typeof Symbol!="function"||typeof Object.getOwnPropertySymbols!="function")return!1;if(typeof Symbol.iterator=="symbol")return!0;var e={},t=Symbol("test"),n=Object(t);if(typeof t=="string"||Object.prototype.toString.call(t)!=="[object Symbol]"||Object.prototype.toString.call(n)!=="[object Symbol]")return!1;var r=42;e[t]=r;for(t in e)return!1;if(typeof Object.keys=="function"&&Object.keys(e).length!==0||typeof Object.getOwnPropertyNames=="function"&&Object.getOwnPropertyNames(e).length!==0)return!1;var o=Object.getOwnPropertySymbols(e);if(o.length!==1||o[0]!==t||!Object.prototype.propertyIsEnumerable.call(e,t))return!1;if(typeof Object.getOwnPropertyDescriptor=="function"){var c=Object.getOwnPropertyDescriptor(e,t);if(c.value!==r||c.enumerable!==!0)return!1}return!0},mc=typeof Symbol<"u"&&Symbol,pg=Wi,So=function(){return typeof mc!="function"||typeof Symbol!="function"||typeof mc("foo")!="symbol"||typeof Symbol("bar")!="symbol"?!1:pg()},yc={foo:{}},dg=Object,mg=function(){return{__proto__:yc}.foo===yc.foo&&!({__proto__:null}instanceof dg)},yg="Function.prototype.bind called on incompatible ",Do=Array.prototype.slice,bg=Object.prototype.toString,gg="[object Function]",vg=function(e){var t=this;if(typeof t!="function"||bg.call(t)!==gg)throw new TypeError(yg+t);for(var n=Do.call(arguments,1),r,o=function(){if(this instanceof r){var u=t.apply(this,n.concat(Do.call(arguments)));return Object(u)===u?u:this}else return t.apply(e,n.concat(Do.call(arguments)))},c=Math.max(0,t.length-n.length),s=[],l=0;l<c;l++)s.push("$"+l);if(r=Function("binder","return function ("+s.join(",")+"){ return binder.apply(this,arguments); }")(o),t.prototype){var a=function(){};a.prototype=t.prototype,r.prototype=new a,a.prototype=null}return r},wg=vg,Uo=Function.prototype.bind||wg,kg=Uo,Tg=kg.call(Function.call,Object.prototype.hasOwnProperty),x,fn=SyntaxError,bc=Function,hn=TypeError,Po=function(i){try{return bc('"use strict"; return ('+i+").constructor;")()}catch{}},Wt=Object.getOwnPropertyDescriptor;if(Wt)try{Wt({},"")}catch{Wt=null}var Ao=function(){throw new hn},_g=Wt?function(){try{return arguments.callee,Ao}catch{try{return Wt(arguments,"callee").get}catch{return Ao}}}():Ao,pn=So(),Rg=mg(),ue=Object.getPrototypeOf||(Rg?function(i){return i.__proto__}:null),dn={},Ng=typeof Uint8Array>"u"||!ue?x:ue(Uint8Array),Mt={"%AggregateError%":typeof AggregateError>"u"?x:AggregateError,"%Array%":Array,"%ArrayBuffer%":typeof ArrayBuffer>"u"?x:ArrayBuffer,"%ArrayIteratorPrototype%":pn&&ue?ue([][Symbol.iterator]()):x,"%AsyncFromSyncIteratorPrototype%":x,"%AsyncFunction%":dn,"%AsyncGenerator%":dn,"%AsyncGeneratorFunction%":dn,"%AsyncIteratorPrototype%":dn,"%Atomics%":typeof Atomics>"u"?x:Atomics,"%BigInt%":typeof BigInt>"u"?x:BigInt,"%BigInt64Array%":typeof BigInt64Array>"u"?x:BigInt64Array,"%BigUint64Array%":typeof BigUint64Array>"u"?x:BigUint64Array,"%Boolean%":Boolean,"%DataView%":typeof DataView>"u"?x:DataView,"%Date%":Date,"%decodeURI%":decodeURI,"%decodeURIComponent%":decodeURIComponent,"%encodeURI%":encodeURI,"%encodeURIComponent%":encodeURIComponent,"%Error%":Error,"%eval%":eval,"%EvalError%":EvalError,"%Float32Array%":typeof Float32Array>"u"?x:Float32Array,"%Float64Array%":typeof Float64Array>"u"?x:Float64Array,"%FinalizationRegistry%":typeof FinalizationRegistry>"u"?x:FinalizationRegistry,"%Function%":bc,"%GeneratorFunction%":dn,"%Int8Array%":typeof Int8Array>"u"?x:Int8Array,"%Int16Array%":typeof Int16Array>"u"?x:Int16Array,"%Int32Array%":typeof Int32Array>"u"?x:Int32Array,"%isFinite%":isFinite,"%isNaN%":isNaN,"%IteratorPrototype%":pn&&ue?ue(ue([][Symbol.iterator]())):x,"%JSON%":typeof JSON=="object"?JSON:x,"%Map%":typeof Map>"u"?x:Map,"%MapIteratorPrototype%":typeof Map>"u"||!pn||!ue?x:ue(new Map()[Symbol.iterator]()),"%Math%":Math,"%Number%":Number,"%Object%":Object,"%parseFloat%":parseFloat,"%parseInt%":parseInt,"%Promise%":typeof Promise>"u"?x:Promise,"%Proxy%":typeof Proxy>"u"?x:Proxy,"%RangeError%":RangeError,"%ReferenceError%":ReferenceError,"%Reflect%":typeof Reflect>"u"?x:Reflect,"%RegExp%":RegExp,"%Set%":typeof Set>"u"?x:Set,"%SetIteratorPrototype%":typeof Set>"u"||!pn||!ue?x:ue(new Set()[Symbol.iterator]()),"%SharedArrayBuffer%":typeof SharedArrayBuffer>"u"?x:SharedArrayBuffer,"%String%":String,"%StringIteratorPrototype%":pn&&ue?ue(""[Symbol.iterator]()):x,"%Symbol%":pn?Symbol:x,"%SyntaxError%":fn,"%ThrowTypeError%":_g,"%TypedArray%":Ng,"%TypeError%":hn,"%Uint8Array%":typeof Uint8Array>"u"?x:Uint8Array,"%Uint8ClampedArray%":typeof Uint8ClampedArray>"u"?x:Uint8ClampedArray,"%Uint16Array%":typeof Uint16Array>"u"?x:Uint16Array,"%Uint32Array%":typeof Uint32Array>"u"?x:Uint32Array,"%URIError%":URIError,"%WeakMap%":typeof WeakMap>"u"?x:WeakMap,"%WeakRef%":typeof WeakRef>"u"?x:WeakRef,"%WeakSet%":typeof WeakSet>"u"?x:WeakSet};if(ue)try{null.error}catch(i){var $g=ue(ue(i));Mt["%Error.prototype%"]=$g}var Og=function i(e){var t;if(e==="%AsyncFunction%")t=Po("async function () {}");else if(e==="%GeneratorFunction%")t=Po("function* () {}");else if(e==="%AsyncGeneratorFunction%")t=Po("async function* () {}");else if(e==="%AsyncGenerator%"){var n=i("%AsyncGeneratorFunction%");n&&(t=n.prototype)}else if(e==="%AsyncIteratorPrototype%"){var r=i("%AsyncGenerator%");r&&ue&&(t=ue(r.prototype))}return Mt[e]=t,t},gc={"%ArrayBufferPrototype%":["ArrayBuffer","prototype"],"%ArrayPrototype%":["Array","prototype"],"%ArrayProto_entries%":["Array","prototype","entries"],"%ArrayProto_forEach%":["Array","prototype","forEach"],"%ArrayProto_keys%":["Array","prototype","keys"],"%ArrayProto_values%":["Array","prototype","values"],"%AsyncFunctionPrototype%":["AsyncFunction","prototype"],"%AsyncGenerator%":["AsyncGeneratorFunction","prototype"],"%AsyncGeneratorPrototype%":["AsyncGeneratorFunction","prototype","prototype"],"%BooleanPrototype%":["Boolean","prototype"],"%DataViewPrototype%":["DataView","prototype"],"%DatePrototype%":["Date","prototype"],"%ErrorPrototype%":["Error","prototype"],"%EvalErrorPrototype%":["EvalError","prototype"],"%Float32ArrayPrototype%":["Float32Array","prototype"],"%Float64ArrayPrototype%":["Float64Array","prototype"],"%FunctionPrototype%":["Function","prototype"],"%Generator%":["GeneratorFunction","prototype"],"%GeneratorPrototype%":["GeneratorFunction","prototype","prototype"],"%Int8ArrayPrototype%":["Int8Array","prototype"],"%Int16ArrayPrototype%":["Int16Array","prototype"],"%Int32ArrayPrototype%":["Int32Array","prototype"],"%JSONParse%":["JSON","parse"],"%JSONStringify%":["JSON","stringify"],"%MapPrototype%":["Map","prototype"],"%NumberPrototype%":["Number","prototype"],"%ObjectPrototype%":["Object","prototype"],"%ObjProto_toString%":["Object","prototype","toString"],"%ObjProto_valueOf%":["Object","prototype","valueOf"],"%PromisePrototype%":["Promise","prototype"],"%PromiseProto_then%":["Promise","prototype","then"],"%Promise_all%":["Promise","all"],"%Promise_reject%":["Promise","reject"],"%Promise_resolve%":["Promise","resolve"],"%RangeErrorPrototype%":["RangeError","prototype"],"%ReferenceErrorPrototype%":["ReferenceError","prototype"],"%RegExpPrototype%":["RegExp","prototype"],"%SetPrototype%":["Set","prototype"],"%SharedArrayBufferPrototype%":["SharedArrayBuffer","prototype"],"%StringPrototype%":["String","prototype"],"%SymbolPrototype%":["Symbol","prototype"],"%SyntaxErrorPrototype%":["SyntaxError","prototype"],"%TypedArrayPrototype%":["TypedArray","prototype"],"%TypeErrorPrototype%":["TypeError","prototype"],"%Uint8ArrayPrototype%":["Uint8Array","prototype"],"%Uint8ClampedArrayPrototype%":["Uint8ClampedArray","prototype"],"%Uint16ArrayPrototype%":["Uint16Array","prototype"],"%Uint32ArrayPrototype%":["Uint32Array","prototype"],"%URIErrorPrototype%":["URIError","prototype"],"%WeakMapPrototype%":["WeakMap","prototype"],"%WeakSetPrototype%":["WeakSet","prototype"]},Mn=Uo,Mi=Tg,Eg=Mn.call(Function.call,Array.prototype.concat),Bg=Mn.call(Function.apply,Array.prototype.splice),vc=Mn.call(Function.call,String.prototype.replace),Vi=Mn.call(Function.call,String.prototype.slice),Ig=Mn.call(Function.call,RegExp.prototype.exec),Sg=/[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,Dg=/\\(\\)?/g,Ug=function(e){var t=Vi(e,0,1),n=Vi(e,-1);if(t==="%"&&n!=="%")throw new fn("invalid intrinsic syntax, expected closing `%`");if(n==="%"&&t!=="%")throw new fn("invalid intrinsic syntax, expected opening `%`");var r=[];return vc(e,Sg,function(o,c,s,l){r[r.length]=s?vc(l,Dg,"$1"):c||o}),r},Pg=function(e,t){var n=e,r;if(Mi(gc,n)&&(r=gc[n],n="%"+r[0]+"%"),Mi(Mt,n)){var o=Mt[n];if(o===dn&&(o=Og(n)),typeof o>"u"&&!t)throw new hn("intrinsic "+e+" exists, but is not available. Please file an issue!");return{alias:r,name:n,value:o}}throw new fn("intrinsic "+e+" does not exist!")},Rt=function(e,t){if(typeof e!="string"||e.length===0)throw new hn("intrinsic name must be a non-empty string");if(arguments.length>1&&typeof t!="boolean")throw new hn('"allowMissing" argument must be a boolean');if(Ig(/^%?[^%]*%?$/,e)===null)throw new fn("`%` may not be present anywhere but at the beginning and end of the intrinsic name");var n=Ug(e),r=n.length>0?n[0]:"",o=Pg("%"+r+"%",t),c=o.name,s=o.value,l=!1,a=o.alias;a&&(r=a[0],Bg(n,Eg([0,1],a)));for(var u=1,d=!0;u<n.length;u+=1){var m=n[u],g=Vi(m,0,1),N=Vi(m,-1);if((g==='"'||g==="'"||g==="`"||N==='"'||N==="'"||N==="`")&&g!==N)throw new fn("property names with quotes must have matching quotes");if((m==="constructor"||!d)&&(l=!0),r+="."+m,c="%"+r+"%",Mi(Mt,c))s=Mt[c];else if(s!=null){if(!(m in s)){if(!t)throw new hn("base intrinsic for "+e+" exists, but the property is not available.");return}if(Wt&&u+1>=n.length){var O=Wt(s,m);d=!!O,d&&"get"in O&&!("originalValue"in O.get)?s=O.get:s=s[m]}else d=Mi(s,m),s=s[m];d&&!l&&(Mt[c]=s)}}return s},Ag=Rt,jo=Ag("%Object.defineProperty%",!0),xo=function(){if(jo)try{return jo({},"a",{value:1}),!0}catch{return!1}return!1};xo.hasArrayLengthDefineBug=function(){if(!xo())return null;try{return jo([],"length",{value:1}).length!==1}catch{return!0}};var jg=xo,xg=dc,Lg=typeof Symbol=="function"&&typeof Symbol("foo")=="symbol",Cg=Object.prototype.toString,Fg=Array.prototype.concat,wc=Object.defineProperty,Wg=function(i){return typeof i=="function"&&Cg.call(i)==="[object Function]"},Mg=jg(),kc=wc&&Mg,Vg=function(i,e,t,n){if(e in i){if(n===!0){if(i[e]===t)return}else if(!Wg(n)||!n())return}kc?wc(i,e,{configurable:!0,enumerable:!1,value:t,writable:!0}):i[e]=t},Tc=function(i,e){var t=arguments.length>2?arguments[2]:{},n=xg(e);Lg&&(n=Fg.call(n,Object.getOwnPropertySymbols(e)));for(var r=0;r<n.length;r+=1)Vg(i,n[r],e[n[r]],t[n[r]])};Tc.supportsDescriptors=!!kc;var Vt=Tc,_c={exports:{}};(function(i){var e=Uo,t=Rt,n=t("%Function.prototype.apply%"),r=t("%Function.prototype.call%"),o=t("%Reflect.apply%",!0)||e.call(r,n),c=t("%Object.getOwnPropertyDescriptor%",!0),s=t("%Object.defineProperty%",!0),l=t("%Math.max%");if(s)try{s({},"a",{value:1})}catch{s=null}i.exports=function(d){var m=o(e,r,arguments);if(c&&s){var g=c(m,"length");g.configurable&&s(m,"length",{value:1+l(0,d.length-(arguments.length-1))})}return m};var a=function(){return o(e,n,arguments)};s?s(i.exports,"apply",{value:a}):i.exports.apply=a})(_c);var qi=_c.exports,Rc=Rt,Nc=qi,qg=Nc(Rc("String.prototype.indexOf")),Ze=function(e,t){var n=Rc(e,!!t);return typeof n=="function"&&qg(e,".prototype.")>-1?Nc(n):n},Kg=dc,$c=Wi(),Oc=Ze,Ec=Object,zg=Oc("Array.prototype.push"),Bc=Oc("Object.prototype.propertyIsEnumerable"),Gg=$c?Object.getOwnPropertySymbols:null,Ic=function(e,t){if(e==null)throw new TypeError("target must be an object");var n=Ec(e);if(arguments.length===1)return n;for(var r=1;r<arguments.length;++r){var o=Ec(arguments[r]),c=Kg(o),s=$c&&(Object.getOwnPropertySymbols||Gg);if(s)for(var l=s(o),a=0;a<l.length;++a){var u=l[a];Bc(o,u)&&zg(c,u)}for(var d=0;d<c.length;++d){var m=c[d];if(Bc(o,m)){var g=o[m];n[m]=g}}}return n},Lo=Ic,Xg=function(){if(!Object.assign)return!1;for(var i="abcdefghijklmnopqrst",e=i.split(""),t={},n=0;n<e.length;++n)t[e[n]]=e[n];var r=Object.assign({},t),o="";for(var c in r)o+=c;return i!==o},Jg=function(){if(!Object.assign||!Object.preventExtensions)return!1;var i=Object.preventExtensions({1:2});try{Object.assign(i,"xy")}catch{return i[1]==="y"}return!1},Sc=function(){return!Object.assign||Xg()||Jg()?Lo:Object.assign},Hg=Vt,Yg=Sc,Qg=function(){var e=Yg();return Hg(Object,{assign:e},{assign:function(){return Object.assign!==e}}),e},Zg=Vt,ev=qi,tv=Ic,Dc=Sc,nv=Qg,iv=ev.apply(Dc()),rv=function(e,t){return iv(Object,arguments)};Zg(rv,{getPolyfill:Dc,implementation:tv,shim:nv});var Uc={exports:{}},Vn=function(){return typeof function(){}.name=="string"},qn=Object.getOwnPropertyDescriptor;if(qn)try{qn([],"length")}catch{qn=null}Vn.functionsHaveConfigurableNames=function(){if(!Vn()||!qn)return!1;var e=qn(function(){},"name");return!!e&&!!e.configurable};var ov=Function.prototype.bind;Vn.boundFunctionsHaveNames=function(){return Vn()&&typeof ov=="function"&&function(){}.bind().name!==""};var av=Vn;(function(i){var e=av.functionsHaveConfigurableNames(),t=Object,n=TypeError;i.exports=function(){if(this!=null&&this!==t(this))throw new n("RegExp.prototype.flags getter called on non-object");var o="";return this.hasIndices&&(o+="d"),this.global&&(o+="g"),this.ignoreCase&&(o+="i"),this.multiline&&(o+="m"),this.dotAll&&(o+="s"),this.unicode&&(o+="u"),this.unicodeSets&&(o+="v"),this.sticky&&(o+="y"),o},e&&Object.defineProperty&&Object.defineProperty(i.exports,"name",{value:"get flags"})})(Uc);var Pc=Uc.exports,sv=Pc,lv=Vt.supportsDescriptors,cv=Object.getOwnPropertyDescriptor,Ac=function(){if(lv&&/a/mig.flags==="gim"){var e=cv(RegExp.prototype,"flags");if(e&&typeof e.get=="function"&&typeof RegExp.prototype.dotAll=="boolean"&&typeof RegExp.prototype.hasIndices=="boolean"){var t="",n={};if(Object.defineProperty(n,"hasIndices",{get:function(){t+="d"}}),Object.defineProperty(n,"sticky",{get:function(){t+="y"}}),t==="dy")return e.get}}return sv},uv=Vt.supportsDescriptors,fv=Ac,hv=Object.getOwnPropertyDescriptor,pv=Object.defineProperty,dv=TypeError,jc=Object.getPrototypeOf,mv=/a/,yv=function(){if(!uv||!jc)throw new dv("RegExp.prototype.flags requires a true ES5 environment that supports property descriptors");var e=fv(),t=jc(mv),n=hv(t,"flags");return(!n||n.get!==e)&&pv(t,"flags",{configurable:!0,enumerable:!1,get:e}),e},bv=Vt,gv=qi,vv=Pc,xc=Ac,wv=yv,kv=gv(xc());bv(kv,{getPolyfill:xc,implementation:vv,shim:wv});var Tv=Wi,mn=function(){return Tv()&&!!Symbol.toStringTag},_v=mn(),Rv=Ze,Co=Rv("Object.prototype.toString"),Fo=function(e){return _v&&e&&typeof e=="object"&&Symbol.toStringTag in e?!1:Co(e)==="[object Arguments]"},Nv=function(e){return Fo(e)?!0:e!==null&&typeof e=="object"&&typeof e.length=="number"&&e.length>=0&&Co(e)!=="[object Array]"&&Co(e.callee)==="[object Function]"};(function(){return Fo(arguments)})(),Fo.isLegacyArguments=Nv;var Wo=Rt,yn=Ze;Wo("%TypeError%"),Wo("%WeakMap%",!0),Wo("%Map%",!0),yn("WeakMap.prototype.get",!0),yn("WeakMap.prototype.set",!0),yn("WeakMap.prototype.has",!0),yn("Map.prototype.get",!0),yn("Map.prototype.set",!0),yn("Map.prototype.has",!0);var $v=Rt;if($v("%TypeError%"),typeof StopIteration=="object"&&StopIteration,mn(),!(So()||Wi())){var Lc=Rt,Ov=Lc("%Map%",!0),Ev=Lc("%Set%",!0),We=Ze;We("Array.prototype.push"),We("String.prototype.charCodeAt"),We("String.prototype.slice"),!Ov&&!Ev||(We("Map.prototype.forEach",!0),We("Set.prototype.forEach",!0),(typeof process>"u"||!process.versions||!process.versions.node)&&(We("Map.prototype.iterator",!0),We("Set.prototype.iterator",!0)),We("Map.prototype.@@iterator",!0)||We("Map.prototype._es6-shim iterator_",!0),We("Set.prototype.@@iterator",!0)||We("Set.prototype._es6-shim iterator_",!0))}var Cc=function(i){return i!==i},Fc=function(e,t){return e===0&&t===0?1/e===1/t:!!(e===t||Cc(e)&&Cc(t))},Bv=Fc,Wc=function(){return typeof Object.is=="function"?Object.is:Bv},Iv=Wc,Sv=Vt,Dv=function(){var e=Iv();return Sv(Object,{is:e},{is:function(){return Object.is!==e}}),e},Uv=Vt,Pv=qi,Av=Fc,Mc=Wc,jv=Dv,xv=Pv(Mc(),Object);Uv(xv,{getPolyfill:Mc,implementation:Av,shim:jv}),mn();var Mo=Ze,Lv=mn(),Vc,qc;if(Lv){Mo("Object.prototype.hasOwnProperty"),Mo("RegExp.prototype.exec"),Vc={};var Vo=function(){throw Vc};qc={toString:Vo,valueOf:Vo},typeof Symbol.toPrimitive=="symbol"&&(qc[Symbol.toPrimitive]=Vo)}Mo("Object.prototype.toString");var Cv=Ze;Cv("SharedArrayBuffer.prototype.byteLength",!0),mn();var Kc=Ze;Kc("Boolean.prototype.toString"),Kc("Object.prototype.toString"),mn(),So();var zc=typeof BigInt<"u"&&BigInt,Fv=function(){return typeof zc=="function"&&typeof BigInt=="function"&&typeof zc(42)=="bigint"&&typeof BigInt(42)=="bigint"};Fv();var Gc=typeof WeakMap=="function"&&WeakMap.prototype?WeakMap:null,Xc=typeof WeakSet=="function"&&WeakSet.prototype?WeakSet:null;Gc&&Gc.prototype.has,Xc&&Xc.prototype.has;var Wv=Rt,Jc=Ze;Wv("%WeakSet%",!0);var Mv=Jc("WeakSet.prototype.has",!0);Mv&&Jc("WeakMap.prototype.has",!0);var Vv=Ze;Vv("ArrayBuffer.prototype.byteLength",!0);var et=Ze,qv=Rt;et("SharedArrayBuffer.prototype.byteLength",!0),et("Date.prototype.getTime"),et("Object.prototype.toString"),qv("%Set%",!0),et("Map.prototype.has",!0),et("Map.prototype.get",!0),et("Map.prototype.size",!0),et("Set.prototype.add",!0),et("Set.prototype.delete",!0),et("Set.prototype.has",!0),et("Set.prototype.size",!0);const qo=ke;var Hc=(i=>(i[i.Unknown=0]="Unknown",i[i.Dependent=1]="Dependent",i[i.Independent=2]="Independent",i))(Hc||{}),Ko=(i=>(i[i.Unknown=0]="Unknown",i[i.Ascending=1]="Ascending",i[i.Descending=2]="Descending",i))(Ko||{});class Kv extends b{constructor(){super("room.rooms.public.server.v1.Room",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"kind",kind:"enum",T:()=>["room.rooms.public.server.v1.Kind",Hc]},{no:3,name:"capacity",kind:"scalar",T:3,L:0},{no:4,name:"metadata",kind:"map",K:9,V:{kind:"scalar",T:9}},{no:5,name:"create_time",kind:"scalar",T:3,L:0},{no:6,name:"update_time",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.kind=0,t.capacity=0n,t.metadata={},t.createTime=0n,t.updateTime=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.kind=e.int32();break;case 3:o.capacity=e.int64().toBigInt();break;case 4:this.binaryReadMap4(o.metadata,e,n);break;case 5:o.createTime=e.int64().toBigInt();break;case 6:o.updateTime=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap4(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.Room.metadata")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.kind!==0&&t.tag(2,f.Varint).int32(e.kind),e.capacity!==0n&&t.tag(3,f.Varint).int64(e.capacity);for(let o of globalThis.Object.keys(e.metadata))t.tag(4,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.metadata[o]).join();e.createTime!==0n&&t.tag(5,f.Varint).int64(e.createTime),e.updateTime!==0n&&t.tag(6,f.Varint).int64(e.updateTime);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Te=new Kv;class zv extends b{constructor(){super("room.rooms.public.server.v1.Chunk",[{no:1,name:"size",kind:"scalar",T:3,L:0},{no:2,name:"index",kind:"scalar",T:3,L:0},{no:3,name:"total",kind:"scalar",T:3,L:0},{no:4,name:"entities",kind:"message",repeat:1,T:()=>Te}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.size=0n,t.index=0n,t.total=0n,t.entities=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.size=e.int64().toBigInt();break;case 2:o.index=e.int64().toBigInt();break;case 3:o.total=e.int64().toBigInt();break;case 4:o.entities.push(Te.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.size!==0n&&t.tag(1,f.Varint).int64(e.size),e.index!==0n&&t.tag(2,f.Varint).int64(e.index),e.total!==0n&&t.tag(3,f.Varint).int64(e.total);for(let o=0;o<e.entities.length;o++)Te.internalBinaryWrite(e.entities[o],t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Ki=new zv;class Gv extends b{constructor(){super("room.rooms.public.server.v1.Query",[{no:1,name:"order",kind:"enum",T:()=>["room.rooms.public.server.v1.Order",Ko]},{no:2,name:"limit",kind:"scalar",T:3,L:0},{no:3,name:"offset",kind:"scalar",T:3,L:0},{no:4,name:"condition",kind:"message",T:()=>Gi}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.order=0,t.limit=0n,t.offset=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.order=e.int32();break;case 2:o.limit=e.int64().toBigInt();break;case 3:o.offset=e.int64().toBigInt();break;case 4:o.condition=Gi.internalBinaryRead(e,e.uint32(),n,o.condition);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.order!==0&&t.tag(1,f.Varint).int32(e.order),e.limit!==0n&&t.tag(2,f.Varint).int64(e.limit),e.offset!==0n&&t.tag(3,f.Varint).int64(e.offset),e.condition&&Gi.internalBinaryWrite(e.condition,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const tt=new Gv;class Xv extends b{constructor(){super("room.rooms.public.server.v1.Context",[{no:1,name:"room",kind:"message",T:()=>Te},{no:2,name:"room_timeframe",kind:"message",T:()=>A},{no:3,name:"chat",kind:"message",T:()=>qo},{no:4,name:"chat_timeframe",kind:"message",T:()=>A},{no:5,name:"member",kind:"message",T:()=>ee},{no:6,name:"member_timeframe",kind:"message",T:()=>A},{no:7,name:"members",kind:"message",repeat:1,T:()=>ee},{no:8,name:"members_timeframe",kind:"message",T:()=>A},{no:9,name:"streams",kind:"message",repeat:1,T:()=>Z},{no:10,name:"streams_timeframe",kind:"message",T:()=>A},{no:11,name:"connections",kind:"message",repeat:1,T:()=>ve},{no:12,name:"connections_timeframe",kind:"message",T:()=>A},{no:13,name:"restrictions",kind:"message",repeat:1,T:()=>se},{no:14,name:"restrictions_timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.members=[],t.streams=[],t.connections=[],t.restrictions=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.room=Te.internalBinaryRead(e,e.uint32(),n,o.room);break;case 2:o.roomTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.roomTimeframe);break;case 3:o.chat=qo.internalBinaryRead(e,e.uint32(),n,o.chat);break;case 4:o.chatTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.chatTimeframe);break;case 5:o.member=ee.internalBinaryRead(e,e.uint32(),n,o.member);break;case 6:o.memberTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.memberTimeframe);break;case 7:o.members.push(ee.internalBinaryRead(e,e.uint32(),n));break;case 8:o.membersTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.membersTimeframe);break;case 9:o.streams.push(Z.internalBinaryRead(e,e.uint32(),n));break;case 10:o.streamsTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.streamsTimeframe);break;case 11:o.connections.push(ve.internalBinaryRead(e,e.uint32(),n));break;case 12:o.connectionsTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.connectionsTimeframe);break;case 13:o.restrictions.push(se.internalBinaryRead(e,e.uint32(),n));break;case 14:o.restrictionsTimeframe=A.internalBinaryRead(e,e.uint32(),n,o.restrictionsTimeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.room&&Te.internalBinaryWrite(e.room,t.tag(1,f.LengthDelimited).fork(),n).join(),e.roomTimeframe&&A.internalBinaryWrite(e.roomTimeframe,t.tag(2,f.LengthDelimited).fork(),n).join(),e.chat&&qo.internalBinaryWrite(e.chat,t.tag(3,f.LengthDelimited).fork(),n).join(),e.chatTimeframe&&A.internalBinaryWrite(e.chatTimeframe,t.tag(4,f.LengthDelimited).fork(),n).join(),e.member&&ee.internalBinaryWrite(e.member,t.tag(5,f.LengthDelimited).fork(),n).join(),e.memberTimeframe&&A.internalBinaryWrite(e.memberTimeframe,t.tag(6,f.LengthDelimited).fork(),n).join();for(let o=0;o<e.members.length;o++)ee.internalBinaryWrite(e.members[o],t.tag(7,f.LengthDelimited).fork(),n).join();e.membersTimeframe&&A.internalBinaryWrite(e.membersTimeframe,t.tag(8,f.LengthDelimited).fork(),n).join();for(let o=0;o<e.streams.length;o++)Z.internalBinaryWrite(e.streams[o],t.tag(9,f.LengthDelimited).fork(),n).join();e.streamsTimeframe&&A.internalBinaryWrite(e.streamsTimeframe,t.tag(10,f.LengthDelimited).fork(),n).join();for(let o=0;o<e.connections.length;o++)ve.internalBinaryWrite(e.connections[o],t.tag(11,f.LengthDelimited).fork(),n).join();e.connectionsTimeframe&&A.internalBinaryWrite(e.connectionsTimeframe,t.tag(12,f.LengthDelimited).fork(),n).join();for(let o=0;o<e.restrictions.length;o++)se.internalBinaryWrite(e.restrictions[o],t.tag(13,f.LengthDelimited).fork(),n).join();e.restrictionsTimeframe&&A.internalBinaryWrite(e.restrictionsTimeframe,t.tag(14,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const zi=new Xv;class Jv extends b{constructor(){super("room.rooms.public.server.v1.Condition",[{no:1,name:"ids",kind:"scalar",repeat:2,T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.ids=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.ids.push(e.string());break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.ids.length;o++)t.tag(1,f.LengthDelimited).string(e.ids[o]);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Gi=new Jv;class Hv extends b{constructor(){super("room.rooms.public.server.v1.Timeframe",[{no:1,name:"commence",kind:"scalar",T:3,L:0},{no:2,name:"complete",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.commence=0n,t.complete=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.commence=e.int64().toBigInt();break;case 2:o.complete=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.commence!==0n&&t.tag(1,f.Varint).int64(e.commence),e.complete!==0n&&t.tag(2,f.Varint).int64(e.complete);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const A=new Hv,Yv=Object.freeze(Object.defineProperty({__proto__:null,Chunk:Ki,Condition:Gi,Context:zi,Query:tt,Room:Te,Timeframe:A},Symbol.toStringTag,{value:"Module"}));let Qv=class extends b{constructor(){super("room.rooms.public.server.v1.EnterRoomPacket",[{no:1,name:"member",kind:"message",T:()=>ee},{no:2,name:"timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ee.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=A.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ee.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&A.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Yc=new Qv;let Zv=class extends b{constructor(){super("room.rooms.public.server.v1.LeaveRoomPacket",[{no:1,name:"member",kind:"message",T:()=>ee},{no:2,name:"timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ee.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=A.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ee.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&A.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Qc=new Zv;class ew extends b{constructor(){super("room.rooms.public.server.v1.CreateRoomPacket",[{no:1,name:"room",kind:"message",T:()=>Te},{no:2,name:"timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.room=Te.internalBinaryRead(e,e.uint32(),n,o.room);break;case 2:o.timeframe=A.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.room&&Te.internalBinaryWrite(e.room,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&A.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Zc=new ew;class tw extends b{constructor(){super("room.rooms.public.server.v1.UpdateRoomPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"capacity",kind:"message",T:()=>Mr},{no:3,name:"metadata",kind:"message",T:()=>Wr},{no:4,name:"timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.capacity=Mr.internalBinaryRead(e,e.uint32(),n,o.capacity);break;case 3:o.metadata=Wr.internalBinaryRead(e,e.uint32(),n,o.metadata);break;case 4:o.timeframe=A.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.capacity&&Mr.internalBinaryWrite(e.capacity,t.tag(2,f.LengthDelimited).fork(),n).join(),e.metadata&&Wr.internalBinaryWrite(e.metadata,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&A.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const eu=new tw;class nw extends b{constructor(){super("room.rooms.public.server.v1.DeleteRoomPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"timeframe",kind:"message",T:()=>A}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.timeframe=A.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.timeframe&&A.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const tu=new nw;let iw=class extends b{constructor(){super("room.rooms.public.server.v1.InvokeRoomActionPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"user_id",kind:"scalar",T:9},{no:3,name:"name",kind:"scalar",T:9},{no:4,name:"data",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.userId="",t.name="",t.data={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.userId=e.string();break;case 3:o.name=e.string();break;case 4:this.binaryReadMap4(o.data,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap4(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.InvokeRoomActionPacket.data")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.userId!==""&&t.tag(2,f.LengthDelimited).string(e.userId),e.name!==""&&t.tag(3,f.LengthDelimited).string(e.name);for(let o of globalThis.Object.keys(e.data))t.tag(4,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.data[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const nu=new iw;let rw=class extends b{constructor(){super("room.rooms.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>tt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=tt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&tt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ow=new rw;let aw=class extends b{constructor(){super("room.rooms.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const sw=new aw;let lw=class extends b{constructor(){super("room.rooms.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>tt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=tt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&tt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const cw=new lw;let uw=class extends b{constructor(){super("room.rooms.public.server.v1.SelectResponse",[{no:1,name:"rooms",kind:"message",repeat:1,T:()=>Te}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.rooms=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.rooms.push(Te.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.rooms.length;o++)Te.internalBinaryWrite(e.rooms[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const fw=new uw;let hw=class extends b{constructor(){super("room.rooms.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>tt}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=tt.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&tt.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const pw=new hw;let dw=class extends b{constructor(){super("room.rooms.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>Ki}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=Ki.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&Ki.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const mw=new dw;class yw extends b{constructor(){super("room.rooms.public.server.v1.ContextRequest",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const bw=new yw;class gw extends b{constructor(){super("room.rooms.public.server.v1.ContextResponse",[{no:1,name:"context",kind:"message",T:()=>zi}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.context=zi.internalBinaryRead(e,e.uint32(),n,o.context);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.context&&zi.internalBinaryWrite(e.context,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const vw=new gw,zo=new Tt("room.rooms.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:ow,O:sw},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:pw,O:mw},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:cw,O:fw},{name:"Context",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Context",description:"Description: Context",operationId:"Context"}},I:bw,O:vw}]);let ww=class{constructor(e){this._transport=e,this.typeName=zo.typeName,this.methods=zo.methods,this.options=zo.options}count(e,t){const n=this.methods[0],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}range(e,t){const n=this.methods[1],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}select(e,t){const n=this.methods[2],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}context(e,t){const n=this.methods[3],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}};class kw extends b{constructor(){super("room.rooms.public.client.v1.EnterRoomPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"override",kind:"scalar",T:8}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.override=!1,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.override=e.bool();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.override!==!1&&t.tag(2,f.Varint).bool(e.override);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Tw=new kw;class _w extends b{constructor(){super("room.rooms.public.client.v1.LeaveRoomPacket",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Rw=new _w;class Nw extends b{constructor(){super("room.rooms.public.client.v1.InvokeRoomActionPacket",[{no:1,name:"name",kind:"scalar",T:9},{no:2,name:"data",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.name="",t.data={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.name=e.string();break;case 2:this.binaryReadMap2(o.data,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap2(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.rooms.public.client.v1.InvokeRoomActionPacket.data")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){e.name!==""&&t.tag(1,f.LengthDelimited).string(e.name);for(let o of globalThis.Object.keys(e.data))t.tag(2,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.data[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const $w=new Nw;class Ow extends b{constructor(){super("room.members.public.server.v1.OptionalMap",[{no:1,name:"value",kind:"map",K:9,V:{kind:"scalar",T:9}}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value={},e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:this.binaryReadMap1(o.value,e,n);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}binaryReadMap1(e,t,n){let r=t.uint32(),o=t.pos+r,c,s;for(;t.pos<o;){let[l,a]=t.tag();switch(l){case 1:c=t.string();break;case 2:s=t.string();break;default:throw new globalThis.Error("unknown map entry field for field room.members.public.server.v1.OptionalMap.value")}}e[c??""]=s??""}internalBinaryWrite(e,t,n){for(let o of globalThis.Object.keys(e.value))t.tag(1,f.LengthDelimited).fork().tag(1,f.LengthDelimited).string(o).tag(2,f.LengthDelimited).string(e.value[o]).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Go=new Ow;class Ew extends b{constructor(){super("room.members.public.server.v1.CreateMemberPacket",[{no:1,name:"member",kind:"message",T:()=>ee},{no:2,name:"timeframe",kind:"message",T:()=>we}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.member=ee.internalBinaryRead(e,e.uint32(),n,o.member);break;case 2:o.timeframe=we.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.member&&ee.internalBinaryWrite(e.member,t.tag(1,f.LengthDelimited).fork(),n).join(),e.timeframe&&we.internalBinaryWrite(e.timeframe,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const iu=new Ew;class Bw extends b{constructor(){super("room.members.public.server.v1.UpdateMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"metadata",kind:"message",T:()=>Go},{no:4,name:"timeframe",kind:"message",T:()=>we}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.roomId=e.string();break;case 3:o.metadata=Go.internalBinaryRead(e,e.uint32(),n,o.metadata);break;case 4:o.timeframe=we.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.metadata&&Go.internalBinaryWrite(e.metadata,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&we.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ru=new Bw;class Iw extends b{constructor(){super("room.members.public.server.v1.DeleteMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"timeframe",kind:"message",T:()=>we}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.roomId=e.string();break;case 3:o.timeframe=we.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.timeframe&&we.internalBinaryWrite(e.timeframe,t.tag(3,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ou=new Iw;class Sw extends b{constructor(){super("room.members.public.server.v1.KickMemberPacket",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9},{no:4,name:"timeframe",kind:"message",T:()=>we}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.roomId="",t.reason="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.roomId=e.string();break;case 3:o.reason=e.string();break;case 4:o.timeframe=we.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason),e.timeframe&&we.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const au=new Sw;let Dw=class extends b{constructor(){super("room.members.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>Qe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Qe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Qe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Uw=new Dw;let Pw=class extends b{constructor(){super("room.members.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Aw=new Pw;let jw=class extends b{constructor(){super("room.members.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>Qe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Qe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Qe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const xw=new jw;let Lw=class extends b{constructor(){super("room.members.public.server.v1.SelectResponse",[{no:1,name:"members",kind:"message",repeat:1,T:()=>ee}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.members=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.members.push(ee.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.members.length;o++)ee.internalBinaryWrite(e.members[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Cw=new Lw;let Fw=class extends b{constructor(){super("room.members.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>Qe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Qe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Qe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ww=new Fw;let Mw=class extends b{constructor(){super("room.members.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>ji}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=ji.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&ji.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Vw=new Mw;class qw extends b{constructor(){super("room.members.public.server.v1.KickRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"reason",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.roomId="",t.reason="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.roomId=e.string();break;case 3:o.reason=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.reason!==""&&t.tag(3,f.LengthDelimited).string(e.reason);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Kw=new qw;class zw extends b{constructor(){super("room.members.public.server.v1.KickResponse",[])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){return r??this.create()}internalBinaryWrite(e,t,n){let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Gw=new zw,Xo=new Tt("room.members.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:Uw,O:Aw},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:Ww,O:Vw},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:xw,O:Cw},{name:"Kick",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Kick",description:"Description: Kick",operationId:"Kick"}},I:Kw,O:Gw}]);let Xw=class{constructor(e){this._transport=e,this.typeName=Xo.typeName,this.methods=Xo.methods,this.options=Xo.options}count(e,t){const n=this.methods[0],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}range(e,t){const n=this.methods[1],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}select(e,t){const n=this.methods[2],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}kick(e,t){const n=this.methods[3],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}};class Jw extends b{constructor(){super("room.restrictions.public.server.v1.CreateRestrictionPacket",[{no:3,name:"restriction",kind:"message",T:()=>se},{no:4,name:"timeframe",kind:"message",T:()=>sn}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 3:o.restriction=se.internalBinaryRead(e,e.uint32(),n,o.restriction);break;case 4:o.timeframe=sn.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.restriction&&se.internalBinaryWrite(e.restriction,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&sn.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const su=new Jw;class Hw extends b{constructor(){super("room.restrictions.public.server.v1.DeleteRestrictionPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:4,name:"timeframe",kind:"message",T:()=>sn}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.roomId=e.string();break;case 4:o.timeframe=sn.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.timeframe&&sn.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const lu=new Hw;let Yw=class extends b{constructor(){super("room.restrictions.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>ct}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ct.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ct.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Qw=new Yw;let Zw=class extends b{constructor(){super("room.restrictions.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ek=new Zw;let tk=class extends b{constructor(){super("room.restrictions.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>ct}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ct.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ct.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const nk=new tk;let ik=class extends b{constructor(){super("room.restrictions.public.server.v1.SelectResponse",[{no:1,name:"restrictions",kind:"message",repeat:1,T:()=>se}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.restrictions=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.restrictions.push(se.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.restrictions.length;o++)se.internalBinaryWrite(e.restrictions[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const rk=new ik;let ok=class extends b{constructor(){super("room.restrictions.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>ct}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=ct.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&ct.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const ak=new ok;let sk=class extends b{constructor(){super("room.restrictions.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>Vr}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=Vr.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&Vr.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const lk=new sk;let ck=class extends b{constructor(){super("room.restrictions.public.server.v1.CreateRequest",[{no:1,name:"user_id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"kind",kind:"enum",T:()=>["room.restrictions.public.server.v1.Kind",an]},{no:4,name:"reason",kind:"scalar",T:9},{no:5,name:"duration",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.userId="",t.roomId="",t.kind=0,t.reason="",t.duration=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.userId=e.string();break;case 2:o.roomId=e.string();break;case 3:o.kind=e.int32();break;case 4:o.reason=e.string();break;case 5:o.duration=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.userId!==""&&t.tag(1,f.LengthDelimited).string(e.userId),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.kind!==0&&t.tag(3,f.Varint).int32(e.kind),e.reason!==""&&t.tag(4,f.LengthDelimited).string(e.reason),e.duration!==0n&&t.tag(5,f.Varint).int64(e.duration);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const uk=new ck;let fk=class extends b{constructor(){super("room.restrictions.public.server.v1.CreateResponse",[{no:1,name:"restriction",kind:"message",T:()=>se}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.restriction=se.internalBinaryRead(e,e.uint32(),n,o.restriction);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.restriction&&se.internalBinaryWrite(e.restriction,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const hk=new fk;let pk=class extends b{constructor(){super("room.restrictions.public.server.v1.DeleteRequest",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const dk=new pk;let mk=class extends b{constructor(){super("room.restrictions.public.server.v1.DeleteResponse",[{no:1,name:"restriction",kind:"message",T:()=>se}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.restriction=se.internalBinaryRead(e,e.uint32(),n,o.restriction);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.restriction&&se.internalBinaryWrite(e.restriction,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const yk=new mk,Jo=new Tt("room.restrictions.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:Qw,O:ek},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:ak,O:lk},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:nk,O:rk},{name:"Create",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Create",description:"Description: Create",operationId:"Create"}},I:uk,O:hk},{name:"Delete",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Delete",description:"Description: Delete",operationId:"Delete"}},I:dk,O:yk}]);let bk=class{constructor(e){this._transport=e,this.typeName=Jo.typeName,this.methods=Jo.methods,this.options=Jo.options}count(e,t){const n=this.methods[0],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}range(e,t){const n=this.methods[1],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}select(e,t){const n=this.methods[2],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}create(e,t){const n=this.methods[3],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}delete(e,t){const n=this.methods[4],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}},gk=class extends b{constructor(){super("room.connections.public.server.v1.OptionalStatus",[{no:1,name:"value",kind:"enum",T:()=>["room.connections.public.server.v1.Status",Bi]}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value=0,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.value=e.int32();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.value!==0&&t.tag(1,f.Varint).int32(e.value);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const Ho=new gk;class vk extends b{constructor(){super("room.connections.public.server.v1.CreateConnectionPacket",[{no:3,name:"connection",kind:"message",T:()=>ve},{no:4,name:"timeframe",kind:"message",T:()=>Je}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 3:o.connection=ve.internalBinaryRead(e,e.uint32(),n,o.connection);break;case 4:o.timeframe=Je.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.connection&&ve.internalBinaryWrite(e.connection,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&Je.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const wk=new vk;class kk extends b{constructor(){super("room.connections.public.server.v1.UpdateConnectionPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"status",kind:"message",T:()=>Ho},{no:4,name:"timeframe",kind:"message",T:()=>Je}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.roomId=e.string();break;case 3:o.status=Ho.internalBinaryRead(e,e.uint32(),n,o.status);break;case 4:o.timeframe=Je.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.status&&Ho.internalBinaryWrite(e.status,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&Je.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Tk=new kk;class _k extends b{constructor(){super("room.connections.public.server.v1.DeleteConnectionPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:4,name:"timeframe",kind:"message",T:()=>Je}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.roomId=e.string();break;case 4:o.timeframe=Je.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.timeframe&&Je.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Rk=new _k,Nk=Object.freeze(Object.defineProperty({__proto__:null,CreateConnectionPacket:wk,DeleteConnectionPacket:Rk,UpdateConnectionPacket:Tk},Symbol.toStringTag,{value:"Module"}));let $k=class extends b{constructor(){super("room.connections.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>Xe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Xe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Xe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const cu=new $k;let Ok=class extends b{constructor(){super("room.connections.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const uu=new Ok;let Ek=class extends b{constructor(){super("room.connections.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>Xe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Xe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Xe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const fu=new Ek;let Bk=class extends b{constructor(){super("room.connections.public.server.v1.SelectResponse",[{no:1,name:"connections",kind:"message",repeat:1,T:()=>ve}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.connections=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.connections.push(ve.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.connections.length;o++)ve.internalBinaryWrite(e.connections[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const hu=new Bk;let Ik=class extends b{constructor(){super("room.connections.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>Xe}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=Xe.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&Xe.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const pu=new Ik;let Sk=class extends b{constructor(){super("room.connections.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>Ii}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=Ii.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&Ii.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}};const du=new Sk,Dk=Object.freeze(Object.defineProperty({__proto__:null,CountRequest:cu,CountResponse:uu,RangeRequest:pu,RangeResponse:du,SelectRequest:fu,SelectResponse:hu},Symbol.toStringTag,{value:"Module"})),Xi=new Tt("room.connections.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:cu,O:uu},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:pu,O:du},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:fu,O:hu}]);let Uk=class{constructor(e){this._transport=e,this.typeName=Xi.typeName,this.methods=Xi.methods,this.options=Xi.options}count(e,t){const n=this.methods[0],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}range(e,t){const n=this.methods[1],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}select(e,t){const n=this.methods[2],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}};class Pk extends b{constructor(){super("room.streams.public.server.v1.OptionalStatus",[{no:1,name:"value",kind:"enum",T:()=>["room.streams.public.server.v1.Status",Cn]}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.value=0,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.value=e.int32();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.value!==0&&t.tag(1,f.Varint).int32(e.value);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const bn=new Pk;class Ak extends b{constructor(){super("room.streams.public.server.v1.CreateStreamPacket",[{no:3,name:"stream",kind:"message",T:()=>Z},{no:4,name:"timeframe",kind:"message",T:()=>Ye}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 3:o.stream=Z.internalBinaryRead(e,e.uint32(),n,o.stream);break;case 4:o.timeframe=Ye.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.stream&&Z.internalBinaryWrite(e.stream,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&Ye.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const jk=new Ak;class xk extends b{constructor(){super("room.streams.public.server.v1.UpdateStreamPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:3,name:"status",kind:"message",T:()=>bn},{no:4,name:"timeframe",kind:"message",T:()=>Ye}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.roomId=e.string();break;case 3:o.status=bn.internalBinaryRead(e,e.uint32(),n,o.status);break;case 4:o.timeframe=Ye.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.status&&bn.internalBinaryWrite(e.status,t.tag(3,f.LengthDelimited).fork(),n).join(),e.timeframe&&Ye.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Lk=new xk;class Ck extends b{constructor(){super("room.streams.public.server.v1.DeleteStreamPacket",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"room_id",kind:"scalar",T:9},{no:4,name:"timeframe",kind:"message",T:()=>Ye}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",t.roomId="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.roomId=e.string();break;case 4:o.timeframe=Ye.internalBinaryRead(e,e.uint32(),n,o.timeframe);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.roomId!==""&&t.tag(2,f.LengthDelimited).string(e.roomId),e.timeframe&&Ye.internalBinaryWrite(e.timeframe,t.tag(4,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Fk=new Ck,Wk=Object.freeze(Object.defineProperty({__proto__:null,CreateStreamPacket:jk,DeleteStreamPacket:Fk,UpdateStreamPacket:Lk},Symbol.toStringTag,{value:"Module"}));class Mk extends b{constructor(){super("room.streams.public.server.v1.CountRequest",[{no:1,name:"query",kind:"message",T:()=>He}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=He.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&He.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const mu=new Mk;class Vk extends b{constructor(){super("room.streams.public.server.v1.CountResponse",[{no:1,name:"total",kind:"scalar",T:3,L:0}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.total=0n,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.total=e.int64().toBigInt();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.total!==0n&&t.tag(1,f.Varint).int64(e.total);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const yu=new Vk;class qk extends b{constructor(){super("room.streams.public.server.v1.SelectRequest",[{no:1,name:"query",kind:"message",T:()=>He}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=He.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&He.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const bu=new qk;class Kk extends b{constructor(){super("room.streams.public.server.v1.SelectResponse",[{no:1,name:"streams",kind:"message",repeat:1,T:()=>Z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.streams=[],e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.streams.push(Z.internalBinaryRead(e,e.uint32(),n));break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){for(let o=0;o<e.streams.length;o++)Z.internalBinaryWrite(e.streams[o],t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const gu=new Kk;class zk extends b{constructor(){super("room.streams.public.server.v1.RangeRequest",[{no:1,name:"query",kind:"message",T:()=>He}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.query=He.internalBinaryRead(e,e.uint32(),n,o.query);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.query&&He.internalBinaryWrite(e.query,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const vu=new zk;class Gk extends b{constructor(){super("room.streams.public.server.v1.RangeResponse",[{no:1,name:"chunk",kind:"message",T:()=>Ui}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.chunk=Ui.internalBinaryRead(e,e.uint32(),n,o.chunk);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.chunk&&Ui.internalBinaryWrite(e.chunk,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const wu=new Gk;class Xk extends b{constructor(){super("room.streams.public.server.v1.CreateRequest",[{no:1,name:"room_id",kind:"scalar",T:9},{no:2,name:"kind",kind:"enum",T:()=>["room.streams.public.server.v1.Kind",Di]},{no:3,name:"status",kind:"enum",T:()=>["room.streams.public.server.v1.Status",Cn]}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.roomId="",t.kind=0,t.status=0,e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.roomId=e.string();break;case 2:o.kind=e.int32();break;case 3:o.status=e.int32();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.roomId!==""&&t.tag(1,f.LengthDelimited).string(e.roomId),e.kind!==0&&t.tag(2,f.Varint).int32(e.kind),e.status!==0&&t.tag(3,f.Varint).int32(e.status);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const ku=new Xk;class Jk extends b{constructor(){super("room.streams.public.server.v1.CreateResponse",[{no:1,name:"stream",kind:"message",T:()=>Z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.stream=Z.internalBinaryRead(e,e.uint32(),n,o.stream);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.stream&&Z.internalBinaryWrite(e.stream,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Tu=new Jk;class Hk extends b{constructor(){super("room.streams.public.server.v1.UpdateRequest",[{no:1,name:"id",kind:"scalar",T:9},{no:2,name:"status",kind:"message",T:()=>bn}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;case 2:o.status=bn.internalBinaryRead(e,e.uint32(),n,o.status);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id),e.status&&bn.internalBinaryWrite(e.status,t.tag(2,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const _u=new Hk;class Yk extends b{constructor(){super("room.streams.public.server.v1.UpdateResponse",[{no:1,name:"stream",kind:"message",T:()=>Z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.stream=Z.internalBinaryRead(e,e.uint32(),n,o.stream);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.stream&&Z.internalBinaryWrite(e.stream,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Ru=new Yk;class Qk extends b{constructor(){super("room.streams.public.server.v1.DeleteRequest",[{no:1,name:"id",kind:"scalar",T:9}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return t.id="",e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.id=e.string();break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.id!==""&&t.tag(1,f.LengthDelimited).string(e.id);let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const Nu=new Qk;class Zk extends b{constructor(){super("room.streams.public.server.v1.DeleteResponse",[{no:1,name:"stream",kind:"message",T:()=>Z}])}create(e){const t=globalThis.Object.create(this.messagePrototype);return e!==void 0&&y(this,t,e),t}internalBinaryRead(e,t,n,r){let o=r??this.create(),c=e.pos+t;for(;e.pos<c;){let[s,l]=e.tag();switch(s){case 1:o.stream=Z.internalBinaryRead(e,e.uint32(),n,o.stream);break;default:let a=n.readUnknownField;if(a==="throw")throw new globalThis.Error(`Unknown field ${s} (wire type ${l}) for ${this.typeName}`);let u=e.skip(l);a!==!1&&(a===!0?h.onRead:a)(this.typeName,o,s,l,u)}}return o}internalBinaryWrite(e,t,n){e.stream&&Z.internalBinaryWrite(e.stream,t.tag(1,f.LengthDelimited).fork(),n).join();let r=n.writeUnknownFields;return r!==!1&&(r==!0?h.onWrite:r)(this.typeName,e,t),t}}const $u=new Zk,eT=Object.freeze(Object.defineProperty({__proto__:null,CountRequest:mu,CountResponse:yu,CreateRequest:ku,CreateResponse:Tu,DeleteRequest:Nu,DeleteResponse:$u,RangeRequest:vu,RangeResponse:wu,SelectRequest:bu,SelectResponse:gu,UpdateRequest:_u,UpdateResponse:Ru},Symbol.toStringTag,{value:"Module"})),Ji=new Tt("room.streams.public.server.v1.Service",[{name:"Count",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Count",description:"Description: Count",operationId:"Count"}},I:mu,O:yu},{name:"Range",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Range",description:"Description: Range",operationId:"Range"}},I:vu,O:wu},{name:"Select",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Select",description:"Description: Select",operationId:"Select"}},I:bu,O:gu},{name:"Create",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Create",description:"Description: Create",operationId:"Create"}},I:ku,O:Tu},{name:"Update",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Update",description:"Description: Update",operationId:"Update"}},I:_u,O:Ru},{name:"Delete",options:{"grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation":{summary:"Delete",description:"Description: Delete",operationId:"Delete"}},I:Nu,O:$u}]);class tT{constructor(e){this._transport=e,this.typeName=Ji.typeName,this.methods=Ji.methods,this.options=Ji.options}count(e,t){const n=this.methods[0],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}range(e,t){const n=this.methods[1],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}select(e,t){const n=this.methods[2],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}create(e,t){const n=this.methods[3],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}update(e,t){const n=this.methods[4],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}delete(e,t){const n=this.methods[5],r=this._transport.mergeOptions(t);return Q("unary",this._transport,n,r,e)}}class nT extends Fr{constructor(e){super("https://room."+e.userModule.data._host.val(),ww,e.userModule.data._token)}context$(e){return this.sendRequest(this.service.context,e).pipe(K(t=>t.context),K(t=>({room:{...t.room},roomTimeframe:{...t.roomTimeframe},chat:{...t.chat},chatTimeframe:{...t.chatTimeframe},member:{...t.member},memberTimeframe:{...t.memberTimeframe},members:t.members.map(n=>({...n})),membersTimeframe:{...t.membersTimeframe},streams:t.streams.map(n=>({...n})),streamsTimeframe:{...t.streamsTimeframe},connections:t.connections.map(n=>({...n})),connectionsTimeframe:{...t.connectionsTimeframe},restrictions:t.restrictions.map(n=>({...n})),restrictionsTimeframe:{...t.restrictionsTimeframe}})))}selectRoomsById$(e){const t={query:{order:Ko.Unknown,limit:BigInt(50),offset:BigInt(0),condition:{ids:e}}};return this.sendRequest(this.service.select,t).pipe(K(n=>n.rooms))}}class iT extends ld{constructor(e){super(e),this._setRoomModuleToIdle=()=>{G(()=>{this.parent.state.moduleStatus="idle",this.parent.state.syncStatuses={room:"idle",members:"idle",restrictions:"idle"},this.parent.state.roomChatId=void 0,this.parent.state.room=void 0,this.parent.state.roomTimeframe=void 0,this.parent.state.members=void 0,this.parent.state.membersTimeframe=void 0,this.parent.state.restrictions=void 0,this.parent.state.restrictionsTimeframe=void 0})},this._setRoomModuleToLoading=t=>{G(()=>{this.parent.state.moduleStatus="loading",this.parent.state.room={id:t}})},this._setRoomModuleToReady=t=>{G(()=>{this.parent.state.moduleStatus="ready",this.parent.state.roomChatId=t.chat.id,this.parent.state.room=t.room,this.parent.state.roomTimeframe=t.roomTimeframe,this.parent.state.members=t.members,this.parent.state.membersTimeframe=t.membersTimeframe,this.parent.state.restrictions=t.restrictions,this.parent.state.restrictionsTimeframe=t.restrictionsTimeframe})}}async joinRoom(e,t=!1){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (joinRoom) while module is not connected with WebSocket.");if(this.parent.state.room?.id===e)throw new Y("You've already joined a room");await this._leaveRoomIfNeed(e),this._setRoomModuleToLoading(e),await this._sendJoinPacketIfNeed(e,t).catch(r=>{throw this._setRoomModuleToIdle(),r});const n=await Tn(this.parent.roomService.context$({id:e})).catch(r=>{throw this._setRoomModuleToIdle(),r});G(()=>this.parent.state.latestRoomContextResponse=n),this._setRoomModuleToReady(n)}async leaveRoom(){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (leaveRoom) while module is not connected with WebSocket.");if(!this.parent.state.room)throw new Y("Can not perform this action (leaveRoom) because you are not in any room.");this.parent.webSocketRoomBridge.actions._sendLeaveRoomPacket(this.parent.state.room.id),this._setRoomModuleToIdle()}async sendCustomRoomPacket(e,t){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (sendCustomRoomPacket) while module is not connected with WebSocket.");if(this.parent.state.moduleStatus==="idle"||this.parent.state.moduleStatus==="loading")throw new Y("Can not perform this action (sendCustomRoomPacket) because you did not join any room.");await this.parent.webSocketRoomBridge.actions._sendInvokeRoomActionPacket({name:e,data:t})}async kickMember(e,t=""){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (kickMember) while module is not connected with WebSocket.");if(this.parent.state.moduleStatus==="idle"||this.parent.state.moduleStatus==="loading")throw new Y("Can not perform this action (kickMember) because you did not join any room.");if(this.parent.userModule.data.clientId.val()===e)throw new Y("Can not perform this action (kickMember) on yourself.");await Tn(this.parent.roomMemberService.kickMember$(this.parent.state.room.id,e,t))}async blockMember(e,t,n=""){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (blockMember) while module is not connected with WebSocket.");if(this.parent.state.moduleStatus==="idle"||this.parent.state.moduleStatus==="loading")throw new Y("Can not perform this action (blockMember) because you did not join any room.");if(this.parent.userModule.data.clientId.val()===e)throw new Y("Can not perform this action (blockMember) on yourself.");await Tn(this.parent.roomRestrictionsService.createRestriction$(this.parent.state.room.id,e,an.Enter,t,n))}async unblockMember(e){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (unblockMember) while module is not connected with WebSocket.");if(this.parent.state.moduleStatus==="idle"||this.parent.state.moduleStatus==="loading")throw new Y("Can not perform this action (unblockMember) because you did not join any room.");if(this.parent.userModule.data.clientId.val()===e)throw new Y("Can not perform this action (unblockMember) on yourself.");const t=this.parent.state.restrictions?.find(n=>n.userId===e&&n.roomId===this.parent.state.room?.id&&n.kind===an.Enter);if(!t)throw new Y("Can not perform this action (unblockMember) on member which is not blocked.");await Tn(this.parent.roomRestrictionsService.removeRestriction$(t.id))}async _reconnect(){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (reconnectWithRoom) while module is not connected with WebSocket.");if(!this.parent.state.room)throw new Y("Can not reconnect with room, because you did not joined any room before.");G(()=>this.parent.state.moduleStatus="reloading"),await this._sendJoinPacketIfNeed(this.parent.state.room.id,!1);const e=await Tn(this.parent.roomService.context$({id:this.parent.state.room.id}));G(()=>this.parent.state.latestRoomContextResponse=e),this._setRoomModuleToReady(e)}async _sendJoinPacketIfNeed(e,t){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (_sendJoinPacketIfNeed) while module is not connected with WebSocket.");const n=this.parent.webSocketModule.data._subjects.val().filter(r=>r.includes("room/")).find(r=>r.includes(e));(t||!n)&&await this.parent.webSocketRoomBridge.actions._sendEnterRoomPacket({id:e,override:t})}async _leaveRoomIfNeed(e){if(this.parent.data._serviceConnectionStatus.val()==="disconnected")throw new Y("Can not perform this action (_leaveRoomIfNeed) while module is not connected with WebSocket.");this.parent.state.room&&this.parent.state.room.id!==e&&await this.leaveRoom()}}class rT extends ud{constructor(e){super(e),this.chatId=new H(()=>this.parent.state.roomChatId),this.roomId=new H(()=>this.parent.state.room?.id),this.status=new H(()=>this.parent.state.moduleStatus),this.members=new H(()=>this.parent.state.members||[]),this.membersAmount=new H(()=>this.parent.state.members?.length||0),this.membersIds=new H(()=>this.parent.state.members?.map(t=>t.userId)||[],at.shallow),this.blockedMembersIds=new H(()=>this.parent.state.restrictions?.filter(t=>t.kind===an.Enter).map(t=>t.userId)||[],at.shallow),this.capacity=new H(()=>this.parent.state.room?.capacity),this.isRoomSyncing=new H(()=>{const t=this._roomSyncStatuses.valProxy();return t?.room==="loading"||t?.members==="loading"}),this._latestRoomContextResponse=new H(()=>this.parent.state.latestRoomContextResponse),this._roomSyncStatuses=new H(()=>this.parent.state.syncStatuses),this._serviceConnectionStatus=new H(()=>this.parent.state.serviceConnectionStatus)}}class oT extends cd{constructor(e){super(e),this._onBufferedEnterRoomPacket$$=new q,this._onBufferedLeaveRoomPacket$$=new q,this._onBufferedUpdateRoomPacket$$=new q,this._onBufferedKickMemberPacket$$=new q,this._onBufferedUpdateMemberPacket$$=new q,this._onBufferedCreateRestrictionPacket$$=new q,this._onBufferedDeleteRestrictionPacket$$=new q,this._isRoomJoined$=H.asObservable(!0,this.parent.data.status).pipe(K(t=>t==="ready"||t==="reloading"),Cf()),this.onCustomRoomPacket=Gt(this.parent.webSocketRoomBridge.events._onInvokeRoomActionPacket$.pipe(K(t=>({userId:t.userId,name:t.name,data:t.data})))),this.onUserEntered=Gt(this._onBufferedEnterRoomPacket$$.asObservable()),this.onUserLeft=Gt(this._onBufferedLeaveRoomPacket$$.asObservable()),this.onUserKicked=Gt(this._onBufferedKickMemberPacket$$.asObservable().pipe(K(t=>({userId:t.userId,roomId:t.roomId,reason:t.reason}))))}}function aT(i){return i.webSocketModule.data.status.onAutoChange(t=>{t!=="connected"?i.state.serviceConnectionStatus!=="disconnected"&&G(()=>i.state.serviceConnectionStatus="disconnected"):i.state.serviceConnectionStatus!=="connected"&&(G(()=>i.state.serviceConnectionStatus="connected"),i.state.room?.id&&i.actions._reconnect())})}function qt(i){return i?i.moduleStatus==="ready"||i.moduleStatus==="reloading":!1}function sT(i){const e=i.events._onBufferedEnterRoomPacket$$.pipe(ye(l=>{const a=i.state;!qt(a)||a.members.find(d=>d.id===l.member.id)||G(()=>a.members.push(l.member))})),t=i.events._onBufferedLeaveRoomPacket$$.pipe(ye(l=>{const a=i.state;if(!qt(a))return;const u=a.members.findIndex(d=>d.id===l.member.id);u<0||G(()=>{a.members.splice(u,1)})})),n=i.events._onBufferedUpdateRoomPacket$$.pipe(ye(l=>{const a=l.timeframe.complete/BigInt(1e6),u=l.metadata,d=l.capacity;if(!u&&!d)return;const m=i.state;qt(m)&&G(()=>{d&&(m.room.capacity=d.value),u&&(m.room.metadata=u.value),m.room.updateTime=a})})),r=i.events._onBufferedKickMemberPacket$$.pipe(ye(l=>{const a=i.state;if(!qt(a))return;if(i.userModule.data.clientId.val()===l.userId){i.actions._setRoomModuleToIdle();return}const u=a.members.findIndex(d=>d.userId===l.userId);u<0||G(()=>{a.members.splice(u,1)})})),o=i.events._onBufferedUpdateMemberPacket$$.pipe(ye(l=>{const a=l.timeframe.complete/BigInt(1e6),u=l.metadata;if(!u)return;const d=i.state;if(!qt(d))return;const m=d.members.find(g=>g.userId===l.userId);m&&G(()=>{m.metadata=u.value,m.updateTime=a})})),c=i.events._onBufferedCreateRestrictionPacket$$.pipe(ye(l=>{const a=i.state;qt(a)&&G(()=>a.restrictions.push(l.restriction))})),s=i.events._onBufferedDeleteRestrictionPacket$$.pipe(ye(l=>{const a=i.state;if(!qt(a))return;const u=a.restrictions.findIndex(d=>d.id===l.id);u<0||G(()=>a.restrictions.splice(u,1))}));return Dt(e,t,n,r,o,c,s).subscribe()}function lT(i){const e=Dt(i.webSocketRoomBridge.events._onEnterRoomPacket$.pipe(K(d=>({...d,type:"EnterRoomPacket"}))),i.webSocketRoomBridge.events._onLeaveRoomPacket$.pipe(K(d=>({...d,type:"LeaveRoomPacket"}))),i.webSocketRoomBridge.events._onUpdateMemberPacket$.pipe(K(d=>({...d,type:"UpdateMemberPacket"}))),i.webSocketRoomBridge.events._onKickMemberPacket$.pipe(K(d=>({...d,type:"KickMemberPacket"})))),t=()=>it(d=>{const m=i.state.membersTimeframe.commence;return d.timeframe.complete>m}),n=()=>K(d=>{const m=i.state.membersTimeframe.commence,g=i.state.membersTimeframe.complete,N=d.timeframe.commence,O=d.timeframe.complete,_=N<=g&&m<=O;return{...d,timeConflicted:_}});function r(){return function(d){return d.pipe(Ve(m=>{if(!m.timeConflicted)return Ue(m);switch(m.type){case"UpdateMemberPacket":return Ue(m).pipe(Ve(()=>c()),Ve(()=>_e));default:return Ue(m)}}))}}const o=new q,c=()=>{const d=i.state.syncStatuses;if(d.members==="loading")return o.next(),_e;const m=i.state.room?.id;return m?(G(()=>d.members="loading"),Sa([o,H.asObservable(!0,i.data._serviceConnectionStatus)]).pipe(K(g=>g[1]),yt(g=>g==="connected"?i.roomMemberService.selectRoomMembersByRoomId$(m):_e),ye({next:g=>G(()=>i.state.members=g),complete:()=>G(()=>d.members="idle")}))):(G(()=>d.members="idle"),_e)},s=H.asObservable(!0,i.data.status).pipe(it(d=>d==="ready")),l=H.asObservable(!0,i.data.status).pipe(it(d=>d!=="ready")),a=Dt(e.pipe(yt(d=>i.data.status.val()==="ready"?Ue(d).pipe(t(),n(),r()):_e)),e.pipe(sr(l,()=>s),yt(d=>St(d).pipe(t(),n(),r())),ye({next:d=>{console.log(`%c Packet from buffer (user: ${i.userModule.data.clientNickname.val()})`,"background: black; color: orange; padding: 2px"),console.log(d)}}))).pipe(ye({next:d=>{switch(d.type){case"EnterRoomPacket":{i.events._onBufferedEnterRoomPacket$$.next(d);break}case"LeaveRoomPacket":{i.events._onBufferedLeaveRoomPacket$$.next(d);break}case"UpdateMemberPacket":{i.events._onBufferedUpdateMemberPacket$$.next(d);break}case"KickMemberPacket":{i.events._onBufferedKickMemberPacket$$.next(d);break}}}})).subscribe();return()=>{a.unsubscribe()}}class cT extends Fr{constructor(e){super("https://room."+e.userModule.data._host.val(),Xw,e.userModule.data._token)}selectRoomMembersByIds$(e){const t={query:{order:Ai.Unknown,limit:BigInt(50),offset:BigInt(0),condition:{ids:e,roomIds:[],statuses:[]}}};return this.sendRequest(this.service.select,t).pipe(K(n=>n.members))}selectRoomMembersByRoomId$(e){const t={query:{order:Ai.Unknown,limit:BigInt(50),offset:BigInt(0),condition:{ids:[],roomIds:[e],statuses:[]}}};return this.sendRequest(this.service.select,t).pipe(K(n=>n.members))}kickMember$(e,t,n=""){const r={userId:t,roomId:e,reason:n};return this.sendRequest(this.service.kick,r)}}function uT(i){const e=Dt(i.webSocketRoomBridge.events._onCreateRestrictionPacket$.pipe(K(a=>({...a,type:"CreateRestrictionPacket"}))),i.webSocketRoomBridge.events._onDeleteRestrictionPacket$.pipe(K(a=>({...a,type:"DeleteRestrictionPacket"})))),t=()=>it(a=>{const u=i.state.restrictionsTimeframe.commence;return a.timeframe.complete>u}),n=()=>K(a=>{const u=i.state.restrictionsTimeframe.commence,d=i.state.restrictionsTimeframe.complete,m=a.timeframe.commence,g=a.timeframe.complete,N=m<=d&&u<=g;return{...a,timeConflicted:N}});function r(){return function(a){return a.pipe(Ve(u=>Ue(u)))}}const o=H.asObservable(!0,i.data.status).pipe(it(a=>a==="ready")),c=H.asObservable(!0,i.data.status).pipe(it(a=>a!=="ready")),s=Dt(e.pipe(yt(a=>i.data.status.val()==="ready"?Ue(a).pipe(t(),n(),r()):_e)),e.pipe(sr(c,()=>o),yt(a=>St(a).pipe(t(),n(),r())),ye({next:a=>{console.log(`%c Packet from buffer (user: ${i.userModule.data.clientNickname.val()})`,"background: black; color: orange; padding: 2px"),console.log(a)}}))).pipe(ye({next:a=>{switch(a.type){case"CreateRestrictionPacket":{i.events._onBufferedCreateRestrictionPacket$$.next(a);break}case"DeleteRestrictionPacket":{i.events._onBufferedDeleteRestrictionPacket$$.next(a);break}}}})).subscribe();return()=>{s.unsubscribe()}}function fT(i){const e=Dt(i.webSocketRoomBridge.events._onUpdateRoomPacket$.pipe(K(d=>({...d,type:"UpdateRoomPacket"})))),t=()=>it(d=>{const m=i.state.roomTimeframe.commence;return d.timeframe.complete>m}),n=()=>K(d=>{const m=i.state.roomTimeframe.commence,g=i.state.roomTimeframe.complete,N=d.timeframe.commence,O=d.timeframe.complete,_=N<=g&&m<=O;return{...d,timeConflicted:_}});function r(){return function(d){return d.pipe(Ve(m=>{if(!m.timeConflicted)return Ue(m);switch(m.type){case"UpdateRoomPacket":return Ue(m).pipe(Ve(()=>c()),Ve(()=>_e));default:return Ue(m)}}))}}const o=new q,c=()=>{const d=i.state.syncStatuses;if(d.room==="loading")return o.next(),_e;const m=i.state.room?.id;return m?(G(()=>d.room="loading"),Sa([o,H.asObservable(!0,i.data._serviceConnectionStatus)]).pipe(K(g=>g[1]),yt(g=>g==="connected"?i.roomService.selectRoomsById$([m]).pipe(K(N=>N[0])):_e),ye({next:g=>G(()=>i.state.room=g),complete:()=>G(()=>d.room="idle")}))):(G(()=>d.room="idle"),_e)},s=H.asObservable(!0,i.data.status).pipe(it(d=>d==="ready")),l=H.asObservable(!0,i.data.status).pipe(it(d=>d!=="ready")),a=Dt(e.pipe(yt(d=>i.data.status.val()==="ready"?Ue(d).pipe(t(),n(),r()):_e)),e.pipe(sr(l,()=>s),yt(d=>St(d).pipe(t(),n(),r())),ye({next:d=>{console.log(`%c Packet from buffer (user: ${i.userModule.data.clientNickname.val()})`,"background: black; color: orange; padding: 2px"),console.log(d)}}))).pipe(ye({next:d=>{switch(d.type){case"UpdateRoomPacket":{i.events._onBufferedUpdateRoomPacket$$.next(d);break}}}})).subscribe();return()=>{a.unsubscribe()}}class hT extends Fr{constructor(e){super("https://room."+e.userModule.data._host.val(),bk,e.userModule.data._token)}createRestriction$(e,t,n,r,o=""){const c={userId:t,roomId:e,reason:o,kind:n,duration:r};return this.sendRequest(this.service.create,c)}removeRestriction$(e){const t={id:e};return this.sendRequest(this.service.delete,t)}}function pT(i){return i.transport.events._onMessage(e=>{switch(e.name){case Yc.typeName:{const t=i.transport.actions._deserializeMessage(e,Yc);i.events._onEnterRoomPacket$$.next(t);break}case Qc.typeName:{const t=i.transport.actions._deserializeMessage(e,Qc);i.events._onLeaveRoomPacket$$.next(t);break}case eu.typeName:{const t=i.transport.actions._deserializeMessage(e,eu);i.events._onUpdateRoomPacket$$.next(t);break}case Zc.typeName:{const t=i.transport.actions._deserializeMessage(e,Zc);i.events._onCreateRoomPacket$$.next(t);break}case tu.typeName:{const t=i.transport.actions._deserializeMessage(e,tu);i.events._onDeleteRoomPacket$$.next(t);break}case nu.typeName:{const t=i.transport.actions._deserializeMessage(e,nu);i.events._onInvokeRoomActionPacket$$.next(t);break}case iu.typeName:{const t=i.transport.actions._deserializeMessage(e,iu);i.events._onCreateMemberPacket$$.next(t);break}case ou.typeName:{const t=i.transport.actions._deserializeMessage(e,ou);i.events._onDeleteMemberPacket$$.next(t);break}case ru.typeName:{const t=i.transport.actions._deserializeMessage(e,ru);i.events._onUpdateMemberPacket$$.next(t);break}case au.typeName:{const t=i.transport.actions._deserializeMessage(e,au);i.events._onKickMemberPacket$$.next(t);break}case su.typeName:{const t=i.transport.actions._deserializeMessage(e,su);i.events._onCreateRestrictionPacket$$.next(t);break}case lu.typeName:{const t=i.transport.actions._deserializeMessage(e,lu);i.events._onDeleteRestrictionPacket$$.next(t);break}}})}class dT extends $d{constructor(e){super({name:"WebSocketRoomBridge",transport:e,events:mT,actions:yT}),this.unlisteners.set("messagesHandlers",pT(this))}}class mT extends Ed{constructor(e){super(e),this._onEnterRoomPacket$$=new q,this._onLeaveRoomPacket$$=new q,this._onUpdateRoomPacket$$=new q,this._onInvokeRoomActionPacket$$=new q,this._onUpdateMemberPacket$$=new q,this._onKickMemberPacket$$=new q,this._onCreateRestrictionPacket$$=new q,this._onDeleteRestrictionPacket$$=new q,this._onCreateRoomPacket$$=new q,this._onDeleteRoomPacket$$=new q,this._onCreateMemberPacket$$=new q,this._onDeleteMemberPacket$$=new q,this._onEnterRoomPacket$=this._onEnterRoomPacket$$.asObservable(),this._onLeaveRoomPacket$=this._onLeaveRoomPacket$$.asObservable(),this._onUpdateRoomPacket$=this._onUpdateRoomPacket$$.asObservable(),this._onInvokeRoomActionPacket$=this._onInvokeRoomActionPacket$$.asObservable(),this._onUpdateMemberPacket$=this._onUpdateMemberPacket$$.asObservable(),this._onKickMemberPacket$=this._onKickMemberPacket$$.asObservable(),this._onCreateRestrictionPacket$=this._onCreateRestrictionPacket$$.asObservable(),this._onDeleteRestrictionPacket$=this._onDeleteRestrictionPacket$$.asObservable()}}class yT extends Od{constructor(e){super(e)}async _sendInvokeRoomActionPacket(e){const t=$w.create();return t.data=e.data,t.name=e.name,this.parent.transport.actions._sendPacket(t)}async _sendEnterRoomPacket(e){const t=Tw.create();return t.id=e.id,t.override=e.override,this.parent.transport.actions._sendPacket(t)}async _sendLeaveRoomPacket(e){const t=Rw.create();return t.id=e,this.parent.transport.actions._sendPacket(t)}}function bT(i){return new dT(i)}const gT={serviceConnectionStatus:"disconnected",moduleStatus:"idle",syncStatuses:{room:"idle",members:"idle",restrictions:"idle"}};class vT extends sd{constructor(e){super({beforeSuper:t=>{t.userModule=e.userModule,t.webSocketModule=e.webSocketModule,t.webSocketRoomBridge=bT(e.webSocketModule)},name:"Room",initialState:gT,config:void 0,data:rT,events:oT,actions:iT,statePriority:{}}),this.args=e,window.zdkLatestModules?window.zdkLatestModules[this.name]=this:window.zdkLatestModules={[this.name]:this},this.roomService=new nT(this),this.roomMemberService=new cT(this),this.roomRestrictionsService=new hT(this),this.unlisteners.set("handleQueuedPackets",sT(this)),this.unlisteners.set("membersSyncQueue",lT(this)),this.unlisteners.set("restrictionsSyncQueue",uT(this)),this.unlisteners.set("roomSyncQueue",fT(this)),this.unlisteners.set("initRoomReconnection",aT(this))}}function wT(i){return new vT(i)}return fe.RoomConnections_Entities=Md,fe.RoomConnections_Enums=jd,fe.RoomConnections_Packets=Nk,fe.RoomConnections_Procedures=Dk,fe.RoomConnections_Services=Xi,fe.RoomConnections_ServicesClient=Uk,fe.RoomMembers_Entities=tm,fe.RoomServer_Entities=Yv,fe.RoomStreams_Entities=Jd,fe.RoomStreams_Enums=Vd,fe.RoomStreams_Packets=Wk,fe.RoomStreams_Procedures=eT,fe.RoomStreams_Services=Ji,fe.RoomStreams_ServicesClient=tT,fe.createRoom=wT,Object.defineProperty(fe,Symbol.toStringTag,{value:"Module"}),fe}({});
+    internalBinaryWrite(e, t, o) {
+      for (let n of globalThis.Object.keys(e.value)) t.tag(1, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.value[n]).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const te = new Ke;
+
+  class Ye extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.OptionalInt64", [{no: 1, name: "value", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.value = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.value = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.value !== 0n && t.tag(1, a.WireType.Varint).int64(e.value);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const ne = new Ye;
+  var D = (c => (c[c.Unknown = 0] = "Unknown", c[c.Enter = 1] = "Enter", c))(D || {}),
+    ke = (c => (c[c.Unknown = 0] = "Unknown", c[c.Ascending = 1] = "Ascending", c[c.Descending = 2] = "Descending", c))(ke || {});
+  let Je = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.Chunk", [{no: 1, name: "size", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "index",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 3, name: "total", kind: "scalar", T: 3, L: 0}, {no: 4, name: "entities", kind: "message", repeat: 1, T: () => R}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.size = 0n, t.index = 0n, t.total = 0n, t.entities = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.size = e.int64().toBigInt();
+            break;
+          case 2:
+            n.index = e.int64().toBigInt();
+            break;
+          case 3:
+            n.total = e.int64().toBigInt();
+            break;
+          case 4:
+            n.entities.push(R.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.size !== 0n && t.tag(1, a.WireType.Varint).int64(e.size), e.index !== 0n && t.tag(2, a.WireType.Varint).int64(e.index), e.total !== 0n && t.tag(3, a.WireType.Varint).int64(e.total);
+      for (let n = 0; n < e.entities.length; n++) R.internalBinaryWrite(e.entities[n], t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const ie = new Je;
+  let Xe = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.Query", [{
+        no: 1,
+        name: "order",
+        kind: "enum",
+        T: () => ["room.restrictions.public.server.v1.Order", ke]
+      }, {no: 2, name: "limit", kind: "scalar", T: 3, L: 0}, {no: 3, name: "offset", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "condition",
+        kind: "message",
+        T: () => oe
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.order = 0, t.limit = 0n, t.offset = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.order = e.int32();
+            break;
+          case 2:
+            n.limit = e.int64().toBigInt();
+            break;
+          case 3:
+            n.offset = e.int64().toBigInt();
+            break;
+          case 4:
+            n.condition = oe.internalBinaryRead(e, e.uint32(), o, n.condition);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.order !== 0 && t.tag(1, a.WireType.Varint).int32(e.order), e.limit !== 0n && t.tag(2, a.WireType.Varint).int64(e.limit), e.offset !== 0n && t.tag(3, a.WireType.Varint).int64(e.offset), e.condition && oe.internalBinaryWrite(e.condition, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const I = new Xe;
+  let Ze = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.Timeframe", [{no: 1, name: "commence", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "complete",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.commence = 0n, t.complete = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.commence = e.int64().toBigInt();
+            break;
+          case 2:
+            n.complete = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.commence !== 0n && t.tag(1, a.WireType.Varint).int64(e.commence), e.complete !== 0n && t.tag(2, a.WireType.Varint).int64(e.complete);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const L = new Ze;
+  let et = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.Condition", [{no: 1, name: "ids", kind: "scalar", repeat: 2, T: 9}, {
+        no: 2,
+        name: "user_ids",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      }, {no: 3, name: "room_ids", kind: "scalar", repeat: 2, T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.ids = [], t.userIds = [], t.roomIds = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.ids.push(e.string());
+            break;
+          case 2:
+            n.userIds.push(e.string());
+            break;
+          case 3:
+            n.roomIds.push(e.string());
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.ids.length; n++) t.tag(1, a.WireType.LengthDelimited).string(e.ids[n]);
+      for (let n = 0; n < e.userIds.length; n++) t.tag(2, a.WireType.LengthDelimited).string(e.userIds[n]);
+      for (let n = 0; n < e.roomIds.length; n++) t.tag(3, a.WireType.LengthDelimited).string(e.roomIds[n]);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const oe = new et;
+
+  class tt extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.Restriction", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "user_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "room_id", kind: "scalar", T: 9}, {
+        no: 4,
+        name: "kind",
+        kind: "enum",
+        T: () => ["room.restrictions.public.server.v1.Kind", D]
+      }, {no: 5, name: "reason", kind: "scalar", T: 9}, {no: 6, name: "create_time", kind: "scalar", T: 3, L: 0}, {
+        no: 7,
+        name: "expire_time",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.userId = "", t.roomId = "", t.kind = 0, t.reason = "", t.createTime = 0n, t.expireTime = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.userId = e.string();
+            break;
+          case 3:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.kind = e.int32();
+            break;
+          case 5:
+            n.reason = e.string();
+            break;
+          case 6:
+            n.createTime = e.int64().toBigInt();
+            break;
+          case 7:
+            n.expireTime = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.userId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.roomId), e.kind !== 0 && t.tag(4, a.WireType.Varint).int32(e.kind), e.reason !== "" && t.tag(5, a.WireType.LengthDelimited).string(e.reason), e.createTime !== 0n && t.tag(6, a.WireType.Varint).int64(e.createTime), e.expireTime !== 0n && t.tag(7, a.WireType.Varint).int64(e.expireTime);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const R = new tt;
+  var ae = (c => (c[c.Unknown = 0] = "Unknown", c[c.Receive = 1] = "Receive", c[c.Transmit = 2] = "Transmit", c))(ae || {}),
+    se = (c => (c[c.Unknown = 0] = "Unknown", c[c.Ascending = 1] = "Ascending", c[c.Descending = 2] = "Descending", c))(se || {}),
+    E = (c => (c[c.Unknown = 0] = "Unknown", c[c.Connecting = 1] = "Connecting", c[c.Connected = 2] = "Connected", c[c.Reconnecting = 3] = "Reconnecting", c))(E || {});
+  const nt = Object.freeze(Object.defineProperty({__proto__: null, Kind: ae, Order: se, Status: E}, Symbol.toStringTag, {value: "Module"}));
+  let it = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.Chunk", [{no: 1, name: "size", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "index",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 3, name: "total", kind: "scalar", T: 3, L: 0}, {no: 4, name: "entities", kind: "message", repeat: 1, T: () => v}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.size = 0n, t.index = 0n, t.total = 0n, t.entities = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.size = e.int64().toBigInt();
+            break;
+          case 2:
+            n.index = e.int64().toBigInt();
+            break;
+          case 3:
+            n.total = e.int64().toBigInt();
+            break;
+          case 4:
+            n.entities.push(v.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.size !== 0n && t.tag(1, a.WireType.Varint).int64(e.size), e.index !== 0n && t.tag(2, a.WireType.Varint).int64(e.index), e.total !== 0n && t.tag(3, a.WireType.Varint).int64(e.total);
+      for (let n = 0; n < e.entities.length; n++) v.internalBinaryWrite(e.entities[n], t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const q = new it;
+  let ot = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.Query", [{
+        no: 1,
+        name: "order",
+        kind: "enum",
+        T: () => ["room.connections.public.server.v1.Order", se]
+      }, {no: 2, name: "limit", kind: "scalar", T: 3, L: 0}, {no: 3, name: "offset", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "condition",
+        kind: "message",
+        T: () => j
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.order = 0, t.limit = 0n, t.offset = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.order = e.int32();
+            break;
+          case 2:
+            n.limit = e.int64().toBigInt();
+            break;
+          case 3:
+            n.offset = e.int64().toBigInt();
+            break;
+          case 4:
+            n.condition = j.internalBinaryRead(e, e.uint32(), o, n.condition);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.order !== 0 && t.tag(1, a.WireType.Varint).int32(e.order), e.limit !== 0n && t.tag(2, a.WireType.Varint).int64(e.limit), e.offset !== 0n && t.tag(3, a.WireType.Varint).int64(e.offset), e.condition && j.internalBinaryWrite(e.condition, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const B = new ot;
+  let at = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.Condition", [{no: 1, name: "ids", kind: "scalar", repeat: 2, T: 9}, {
+        no: 2,
+        name: "user_ids",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      }, {no: 3, name: "room_ids", kind: "scalar", repeat: 2, T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.ids = [], t.userIds = [], t.roomIds = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.ids.push(e.string());
+            break;
+          case 2:
+            n.userIds.push(e.string());
+            break;
+          case 3:
+            n.roomIds.push(e.string());
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.ids.length; n++) t.tag(1, a.WireType.LengthDelimited).string(e.ids[n]);
+      for (let n = 0; n < e.userIds.length; n++) t.tag(2, a.WireType.LengthDelimited).string(e.userIds[n]);
+      for (let n = 0; n < e.roomIds.length; n++) t.tag(3, a.WireType.LengthDelimited).string(e.roomIds[n]);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const j = new at;
+  let st = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.Timeframe", [{no: 1, name: "commence", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "complete",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.commence = 0n, t.complete = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.commence = e.int64().toBigInt();
+            break;
+          case 2:
+            n.complete = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.commence !== 0n && t.tag(1, a.WireType.Varint).int64(e.commence), e.complete !== 0n && t.tag(2, a.WireType.Varint).int64(e.complete);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const N = new st;
+
+  class rt extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.Connection", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "user_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "room_id", kind: "scalar", T: 9}, {
+        no: 4,
+        name: "kind",
+        kind: "enum",
+        T: () => ["room.connections.public.server.v1.Kind", ae]
+      }, {no: 5, name: "status", kind: "enum", T: () => ["room.connections.public.server.v1.Status", E]}, {
+        no: 6,
+        name: "create_time",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 7, name: "update_time", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.userId = "", t.roomId = "", t.kind = 0, t.status = 0, t.createTime = 0n, t.updateTime = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.userId = e.string();
+            break;
+          case 3:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.kind = e.int32();
+            break;
+          case 5:
+            n.status = e.int32();
+            break;
+          case 6:
+            n.createTime = e.int64().toBigInt();
+            break;
+          case 7:
+            n.updateTime = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.userId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.roomId), e.kind !== 0 && t.tag(4, a.WireType.Varint).int32(e.kind), e.status !== 0 && t.tag(5, a.WireType.Varint).int32(e.status), e.createTime !== 0n && t.tag(6, a.WireType.Varint).int64(e.createTime), e.updateTime !== 0n && t.tag(7, a.WireType.Varint).int64(e.updateTime);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const v = new rt, lt = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    Chunk: q,
+    Condition: j,
+    Connection: v,
+    Query: B,
+    Timeframe: N
+  }, Symbol.toStringTag, {value: "Module"}));
+  var A = (c => (c[c.Unknown = 0] = "Unknown", c[c.Audio = 1] = "Audio", c[c.Video = 2] = "Video", c))(A || {}),
+    re = (c => (c[c.Unknown = 0] = "Unknown", c[c.Ascending = 1] = "Ascending", c[c.Descending = 2] = "Descending", c))(re || {}),
+    O = (c => (c[c.Unknown = 0] = "Unknown", c[c.Enabled = 1] = "Enabled", c[c.Disabled = 2] = "Disabled", c))(O || {});
+  const ct = Object.freeze(Object.defineProperty({__proto__: null, Kind: A, Order: re, Status: O}, Symbol.toStringTag, {value: "Module"}));
+  let dt = class extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.Chunk", [{no: 1, name: "size", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "index",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 3, name: "total", kind: "scalar", T: 3, L: 0}, {no: 4, name: "entities", kind: "message", repeat: 1, T: () => w}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.size = 0n, t.index = 0n, t.total = 0n, t.entities = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.size = e.int64().toBigInt();
+            break;
+          case 2:
+            n.index = e.int64().toBigInt();
+            break;
+          case 3:
+            n.total = e.int64().toBigInt();
+            break;
+          case 4:
+            n.entities.push(w.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.size !== 0n && t.tag(1, a.WireType.Varint).int64(e.size), e.index !== 0n && t.tag(2, a.WireType.Varint).int64(e.index), e.total !== 0n && t.tag(3, a.WireType.Varint).int64(e.total);
+      for (let n = 0; n < e.entities.length; n++) w.internalBinaryWrite(e.entities[n], t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const V = new dt;
+  let pt = class extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.Query", [{
+        no: 1,
+        name: "order",
+        kind: "enum",
+        T: () => ["room.streams.public.server.v1.Order", re]
+      }, {no: 2, name: "limit", kind: "scalar", T: 3, L: 0}, {no: 3, name: "offset", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "condition",
+        kind: "message",
+        T: () => z
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.order = 0, t.limit = 0n, t.offset = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.order = e.int32();
+            break;
+          case 2:
+            n.limit = e.int64().toBigInt();
+            break;
+          case 3:
+            n.offset = e.int64().toBigInt();
+            break;
+          case 4:
+            n.condition = z.internalBinaryRead(e, e.uint32(), o, n.condition);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.order !== 0 && t.tag(1, a.WireType.Varint).int32(e.order), e.limit !== 0n && t.tag(2, a.WireType.Varint).int64(e.limit), e.offset !== 0n && t.tag(3, a.WireType.Varint).int64(e.offset), e.condition && z.internalBinaryWrite(e.condition, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const P = new pt;
+
+  class ft extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.Stream", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "user_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "room_id", kind: "scalar", T: 9}, {
+        no: 4,
+        name: "kind",
+        kind: "enum",
+        T: () => ["room.streams.public.server.v1.Kind", A]
+      }, {no: 5, name: "status", kind: "enum", T: () => ["room.streams.public.server.v1.Status", O]}, {
+        no: 6,
+        name: "create_time",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 7, name: "update_time", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.userId = "", t.roomId = "", t.kind = 0, t.status = 0, t.createTime = 0n, t.updateTime = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.userId = e.string();
+            break;
+          case 3:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.kind = e.int32();
+            break;
+          case 5:
+            n.status = e.int32();
+            break;
+          case 6:
+            n.createTime = e.int64().toBigInt();
+            break;
+          case 7:
+            n.updateTime = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.userId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.roomId), e.kind !== 0 && t.tag(4, a.WireType.Varint).int32(e.kind), e.status !== 0 && t.tag(5, a.WireType.Varint).int32(e.status), e.createTime !== 0n && t.tag(6, a.WireType.Varint).int64(e.createTime), e.updateTime !== 0n && t.tag(7, a.WireType.Varint).int64(e.updateTime);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const w = new ft;
+  let ht = class extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.Condition", [{no: 1, name: "ids", kind: "scalar", repeat: 2, T: 9}, {
+        no: 2,
+        name: "user_ids",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      }, {no: 3, name: "room_ids", kind: "scalar", repeat: 2, T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.ids = [], t.userIds = [], t.roomIds = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.ids.push(e.string());
+            break;
+          case 2:
+            n.userIds.push(e.string());
+            break;
+          case 3:
+            n.roomIds.push(e.string());
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.ids.length; n++) t.tag(1, a.WireType.LengthDelimited).string(e.ids[n]);
+      for (let n = 0; n < e.userIds.length; n++) t.tag(2, a.WireType.LengthDelimited).string(e.userIds[n]);
+      for (let n = 0; n < e.roomIds.length; n++) t.tag(3, a.WireType.LengthDelimited).string(e.roomIds[n]);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const z = new ht;
+  let mt = class extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.Timeframe", [{no: 1, name: "commence", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "complete",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.commence = 0n, t.complete = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.commence = e.int64().toBigInt();
+            break;
+          case 2:
+            n.complete = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.commence !== 0n && t.tag(1, a.WireType.Varint).int64(e.commence), e.complete !== 0n && t.tag(2, a.WireType.Varint).int64(e.complete);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const F = new mt, yt = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    Chunk: V,
+    Condition: z,
+    Query: P,
+    Stream: w,
+    Timeframe: F
+  }, Symbol.toStringTag, {value: "Module"}));
+  var x = (c => (c[c.Unknown = 0] = "Unknown", c[c.Ascending = 1] = "Ascending", c[c.Descending = 2] = "Descending", c))(x || {}),
+    ue = (c => (c[c.Unknown = 0] = "Unknown", c[c.Connected = 1] = "Connected", c[c.Disconnected = 2] = "Disconnected", c))(ue || {});
+  let kt = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.Chunk", [{no: 1, name: "size", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "index",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 3, name: "total", kind: "scalar", T: 3, L: 0}, {no: 4, name: "entities", kind: "message", repeat: 1, T: () => T}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.size = 0n, t.index = 0n, t.total = 0n, t.entities = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.size = e.int64().toBigInt();
+            break;
+          case 2:
+            n.index = e.int64().toBigInt();
+            break;
+          case 3:
+            n.total = e.int64().toBigInt();
+            break;
+          case 4:
+            n.entities.push(T.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.size !== 0n && t.tag(1, a.WireType.Varint).int64(e.size), e.index !== 0n && t.tag(2, a.WireType.Varint).int64(e.index), e.total !== 0n && t.tag(3, a.WireType.Varint).int64(e.total);
+      for (let n = 0; n < e.entities.length; n++) T.internalBinaryWrite(e.entities[n], t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Q = new kt;
+  let ut = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.Query", [{
+        no: 1,
+        name: "order",
+        kind: "enum",
+        T: () => ["room.members.public.server.v1.Order", x]
+      }, {no: 2, name: "limit", kind: "scalar", T: 3, L: 0}, {no: 3, name: "offset", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "condition",
+        kind: "message",
+        T: () => G
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.order = 0, t.limit = 0n, t.offset = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.order = e.int32();
+            break;
+          case 2:
+            n.limit = e.int64().toBigInt();
+            break;
+          case 3:
+            n.offset = e.int64().toBigInt();
+            break;
+          case 4:
+            n.condition = G.internalBinaryRead(e, e.uint32(), o, n.condition);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.order !== 0 && t.tag(1, a.WireType.Varint).int32(e.order), e.limit !== 0n && t.tag(2, a.WireType.Varint).int64(e.limit), e.offset !== 0n && t.tag(3, a.WireType.Varint).int64(e.offset), e.condition && G.internalBinaryWrite(e.condition, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const M = new ut;
+
+  class gt extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.Member", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "user_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "room_id", kind: "scalar", T: 9}, {no: 4, name: "metadata", kind: "map", K: 9, V: {kind: "scalar", T: 9}}, {
+        no: 5,
+        name: "create_time",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 6, name: "update_time", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.userId = "", t.roomId = "", t.metadata = {}, t.createTime = 0n, t.updateTime = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.userId = e.string();
+            break;
+          case 3:
+            n.roomId = e.string();
+            break;
+          case 4:
+            this.binaryReadMap4(n.metadata, e, o);
+            break;
+          case 5:
+            n.createTime = e.int64().toBigInt();
+            break;
+          case 6:
+            n.updateTime = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    binaryReadMap4(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.members.public.server.v1.Member.metadata")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.userId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.roomId);
+      for (let n of globalThis.Object.keys(e.metadata)) t.tag(4, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.metadata[n]).join();
+      e.createTime !== 0n && t.tag(5, a.WireType.Varint).int64(e.createTime), e.updateTime !== 0n && t.tag(6, a.WireType.Varint).int64(e.updateTime);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const T = new gt;
+  let wt = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.Condition", [{no: 1, name: "ids", kind: "scalar", repeat: 2, T: 9}, {
+        no: 2,
+        name: "room_ids",
+        kind: "scalar",
+        repeat: 2,
+        T: 9
+      }, {no: 3, name: "statuses", kind: "enum", repeat: 1, T: () => ["room.members.public.server.v1.Status", ue]}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.ids = [], t.roomIds = [], t.statuses = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.ids.push(e.string());
+            break;
+          case 2:
+            n.roomIds.push(e.string());
+            break;
+          case 3:
+            if (r === a.WireType.LengthDelimited) for (let h = e.int32() + e.pos; e.pos < h;) n.statuses.push(e.int32()); else n.statuses.push(e.int32());
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.ids.length; n++) t.tag(1, a.WireType.LengthDelimited).string(e.ids[n]);
+      for (let n = 0; n < e.roomIds.length; n++) t.tag(2, a.WireType.LengthDelimited).string(e.roomIds[n]);
+      if (e.statuses.length) {
+        t.tag(3, a.WireType.LengthDelimited).fork();
+        for (let n = 0; n < e.statuses.length; n++) t.int32(e.statuses[n]);
+        t.join()
+      }
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const G = new wt;
+  let Tt = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.Timeframe", [{no: 1, name: "commence", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "complete",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.commence = 0n, t.complete = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.commence = e.int64().toBigInt();
+            break;
+          case 2:
+            n.complete = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.commence !== 0n && t.tag(1, a.WireType.Varint).int64(e.commence), e.complete !== 0n && t.tag(2, a.WireType.Varint).int64(e.complete);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const U = new Tt, bt = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    Chunk: Q,
+    Condition: G,
+    Member: T,
+    Query: M,
+    Timeframe: U
+  }, Symbol.toStringTag, {value: "Module"}));
+  var ge = (c => (c[c.Unknown = 0] = "Unknown", c[c.Dependent = 1] = "Dependent", c[c.Independent = 2] = "Independent", c))(ge || {}),
+    le = (c => (c[c.Unknown = 0] = "Unknown", c[c.Ascending = 1] = "Ascending", c[c.Descending = 2] = "Descending", c))(le || {});
+
+  class Rt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Room", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "kind",
+        kind: "enum",
+        T: () => ["room.rooms.public.server.v1.Kind", ge]
+      }, {no: 3, name: "capacity", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "metadata",
+        kind: "map",
+        K: 9,
+        V: {kind: "scalar", T: 9}
+      }, {no: 5, name: "create_time", kind: "scalar", T: 3, L: 0}, {no: 6, name: "update_time", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.kind = 0, t.capacity = 0n, t.metadata = {}, t.createTime = 0n, t.updateTime = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.kind = e.int32();
+            break;
+          case 3:
+            n.capacity = e.int64().toBigInt();
+            break;
+          case 4:
+            this.binaryReadMap4(n.metadata, e, o);
+            break;
+          case 5:
+            n.createTime = e.int64().toBigInt();
+            break;
+          case 6:
+            n.updateTime = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    binaryReadMap4(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.Room.metadata")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.kind !== 0 && t.tag(2, a.WireType.Varint).int32(e.kind), e.capacity !== 0n && t.tag(3, a.WireType.Varint).int64(e.capacity);
+      for (let n of globalThis.Object.keys(e.metadata)) t.tag(4, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.metadata[n]).join();
+      e.createTime !== 0n && t.tag(5, a.WireType.Varint).int64(e.createTime), e.updateTime !== 0n && t.tag(6, a.WireType.Varint).int64(e.updateTime);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const W = new Rt;
+
+  class $t extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Chunk", [{no: 1, name: "size", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "index",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }, {no: 3, name: "total", kind: "scalar", T: 3, L: 0}, {no: 4, name: "entities", kind: "message", repeat: 1, T: () => W}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.size = 0n, t.index = 0n, t.total = 0n, t.entities = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.size = e.int64().toBigInt();
+            break;
+          case 2:
+            n.index = e.int64().toBigInt();
+            break;
+          case 3:
+            n.total = e.int64().toBigInt();
+            break;
+          case 4:
+            n.entities.push(W.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.size !== 0n && t.tag(1, a.WireType.Varint).int64(e.size), e.index !== 0n && t.tag(2, a.WireType.Varint).int64(e.index), e.total !== 0n && t.tag(3, a.WireType.Varint).int64(e.total);
+      for (let n = 0; n < e.entities.length; n++) W.internalBinaryWrite(e.entities[n], t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const K = new $t;
+
+  class vt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Query", [{
+        no: 1,
+        name: "order",
+        kind: "enum",
+        T: () => ["room.rooms.public.server.v1.Order", le]
+      }, {no: 2, name: "limit", kind: "scalar", T: 3, L: 0}, {no: 3, name: "offset", kind: "scalar", T: 3, L: 0}, {
+        no: 4,
+        name: "condition",
+        kind: "message",
+        T: () => J
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.order = 0, t.limit = 0n, t.offset = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.order = e.int32();
+            break;
+          case 2:
+            n.limit = e.int64().toBigInt();
+            break;
+          case 3:
+            n.offset = e.int64().toBigInt();
+            break;
+          case 4:
+            n.condition = J.internalBinaryRead(e, e.uint32(), o, n.condition);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.order !== 0 && t.tag(1, a.WireType.Varint).int32(e.order), e.limit !== 0n && t.tag(2, a.WireType.Varint).int64(e.limit), e.offset !== 0n && t.tag(3, a.WireType.Varint).int64(e.offset), e.condition && J.internalBinaryWrite(e.condition, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const _ = new vt;
+
+  class Ut extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Context", [{no: 1, name: "room", kind: "message", T: () => W}, {
+        no: 2,
+        name: "room_timeframe",
+        kind: "message",
+        T: () => y
+      }, {no: 3, name: "chat", kind: "message", T: () => ee.ChatsServer_Entities_Chat}, {
+        no: 4,
+        name: "chat_timeframe",
+        kind: "message",
+        T: () => y
+      }, {no: 5, name: "member", kind: "message", T: () => T}, {no: 6, name: "member_timeframe", kind: "message", T: () => y}, {
+        no: 7,
+        name: "members",
+        kind: "message",
+        repeat: 1,
+        T: () => T
+      }, {no: 8, name: "members_timeframe", kind: "message", T: () => y}, {
+        no: 9,
+        name: "streams",
+        kind: "message",
+        repeat: 1,
+        T: () => w
+      }, {no: 10, name: "streams_timeframe", kind: "message", T: () => y}, {
+        no: 11,
+        name: "connections",
+        kind: "message",
+        repeat: 1,
+        T: () => v
+      }, {no: 12, name: "connections_timeframe", kind: "message", T: () => y}, {
+        no: 13,
+        name: "restrictions",
+        kind: "message",
+        repeat: 1,
+        T: () => R
+      }, {no: 14, name: "restrictions_timeframe", kind: "message", T: () => y}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.members = [], t.streams = [], t.connections = [], t.restrictions = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.room = W.internalBinaryRead(e, e.uint32(), o, n.room);
+            break;
+          case 2:
+            n.roomTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.roomTimeframe);
+            break;
+          case 3:
+            n.chat = ee.ChatsServer_Entities_Chat.internalBinaryRead(e, e.uint32(), o, n.chat);
+            break;
+          case 4:
+            n.chatTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.chatTimeframe);
+            break;
+          case 5:
+            n.member = T.internalBinaryRead(e, e.uint32(), o, n.member);
+            break;
+          case 6:
+            n.memberTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.memberTimeframe);
+            break;
+          case 7:
+            n.members.push(T.internalBinaryRead(e, e.uint32(), o));
+            break;
+          case 8:
+            n.membersTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.membersTimeframe);
+            break;
+          case 9:
+            n.streams.push(w.internalBinaryRead(e, e.uint32(), o));
+            break;
+          case 10:
+            n.streamsTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.streamsTimeframe);
+            break;
+          case 11:
+            n.connections.push(v.internalBinaryRead(e, e.uint32(), o));
+            break;
+          case 12:
+            n.connectionsTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.connectionsTimeframe);
+            break;
+          case 13:
+            n.restrictions.push(R.internalBinaryRead(e, e.uint32(), o));
+            break;
+          case 14:
+            n.restrictionsTimeframe = y.internalBinaryRead(e, e.uint32(), o, n.restrictionsTimeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.room && W.internalBinaryWrite(e.room, t.tag(1, a.WireType.LengthDelimited).fork(), o).join(), e.roomTimeframe && y.internalBinaryWrite(e.roomTimeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join(), e.chat && ee.ChatsServer_Entities_Chat.internalBinaryWrite(e.chat, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.chatTimeframe && y.internalBinaryWrite(e.chatTimeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join(), e.member && T.internalBinaryWrite(e.member, t.tag(5, a.WireType.LengthDelimited).fork(), o).join(), e.memberTimeframe && y.internalBinaryWrite(e.memberTimeframe, t.tag(6, a.WireType.LengthDelimited).fork(), o).join();
+      for (let n = 0; n < e.members.length; n++) T.internalBinaryWrite(e.members[n], t.tag(7, a.WireType.LengthDelimited).fork(), o).join();
+      e.membersTimeframe && y.internalBinaryWrite(e.membersTimeframe, t.tag(8, a.WireType.LengthDelimited).fork(), o).join();
+      for (let n = 0; n < e.streams.length; n++) w.internalBinaryWrite(e.streams[n], t.tag(9, a.WireType.LengthDelimited).fork(), o).join();
+      e.streamsTimeframe && y.internalBinaryWrite(e.streamsTimeframe, t.tag(10, a.WireType.LengthDelimited).fork(), o).join();
+      for (let n = 0; n < e.connections.length; n++) v.internalBinaryWrite(e.connections[n], t.tag(11, a.WireType.LengthDelimited).fork(), o).join();
+      e.connectionsTimeframe && y.internalBinaryWrite(e.connectionsTimeframe, t.tag(12, a.WireType.LengthDelimited).fork(), o).join();
+      for (let n = 0; n < e.restrictions.length; n++) R.internalBinaryWrite(e.restrictions[n], t.tag(13, a.WireType.LengthDelimited).fork(), o).join();
+      e.restrictionsTimeframe && y.internalBinaryWrite(e.restrictionsTimeframe, t.tag(14, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Y = new Ut;
+
+  class Wt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Condition", [{no: 1, name: "ids", kind: "scalar", repeat: 2, T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.ids = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.ids.push(e.string());
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.ids.length; n++) t.tag(1, a.WireType.LengthDelimited).string(e.ids[n]);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const J = new Wt;
+
+  class Bt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.Timeframe", [{no: 1, name: "commence", kind: "scalar", T: 3, L: 0}, {
+        no: 2,
+        name: "complete",
+        kind: "scalar",
+        T: 3,
+        L: 0
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.commence = 0n, t.complete = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.commence = e.int64().toBigInt();
+            break;
+          case 2:
+            n.complete = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.commence !== 0n && t.tag(1, a.WireType.Varint).int64(e.commence), e.complete !== 0n && t.tag(2, a.WireType.Varint).int64(e.complete);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const y = new Bt, Nt = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    Chunk: K,
+    Condition: J,
+    Context: Y,
+    Query: _,
+    Room: W,
+    Timeframe: y
+  }, Symbol.toStringTag, {value: "Module"}));
+  let Pt = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.EnterRoomPacket", [{no: 1, name: "member", kind: "message", T: () => T}, {
+        no: 2,
+        name: "timeframe",
+        kind: "message",
+        T: () => y
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.member = T.internalBinaryRead(e, e.uint32(), o, n.member);
+            break;
+          case 2:
+            n.timeframe = y.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.member && T.internalBinaryWrite(e.member, t.tag(1, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && y.internalBinaryWrite(e.timeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const we = new Pt;
+  let Ft = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.LeaveRoomPacket", [{no: 1, name: "member", kind: "message", T: () => T}, {
+        no: 2,
+        name: "timeframe",
+        kind: "message",
+        T: () => y
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.member = T.internalBinaryRead(e, e.uint32(), o, n.member);
+            break;
+          case 2:
+            n.timeframe = y.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.member && T.internalBinaryWrite(e.member, t.tag(1, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && y.internalBinaryWrite(e.timeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Te = new Ft;
+
+  class Mt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.CreateRoomPacket", [{no: 1, name: "room", kind: "message", T: () => W}, {
+        no: 2,
+        name: "timeframe",
+        kind: "message",
+        T: () => y
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.room = W.internalBinaryRead(e, e.uint32(), o, n.room);
+            break;
+          case 2:
+            n.timeframe = y.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.room && W.internalBinaryWrite(e.room, t.tag(1, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && y.internalBinaryWrite(e.timeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const be = new Mt;
+
+  class _t extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.UpdateRoomPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "capacity",
+        kind: "message",
+        T: () => ne
+      }, {no: 3, name: "metadata", kind: "message", T: () => te}, {no: 4, name: "timeframe", kind: "message", T: () => y}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.capacity = ne.internalBinaryRead(e, e.uint32(), o, n.capacity);
+            break;
+          case 3:
+            n.metadata = te.internalBinaryRead(e, e.uint32(), o, n.metadata);
+            break;
+          case 4:
+            n.timeframe = y.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.capacity && ne.internalBinaryWrite(e.capacity, t.tag(2, a.WireType.LengthDelimited).fork(), o).join(), e.metadata && te.internalBinaryWrite(e.metadata, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && y.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Re = new _t;
+
+  class It extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.DeleteRoomPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "timeframe",
+        kind: "message",
+        T: () => y
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.timeframe = y.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.timeframe && y.internalBinaryWrite(e.timeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const $e = new It;
+  let Ct = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.InvokeRoomActionPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "user_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "name", kind: "scalar", T: 9}, {no: 4, name: "data", kind: "map", K: 9, V: {kind: "scalar", T: 9}}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.userId = "", t.name = "", t.data = {}, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.userId = e.string();
+            break;
+          case 3:
+            n.name = e.string();
+            break;
+          case 4:
+            this.binaryReadMap4(n.data, e, o);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    binaryReadMap4(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.rooms.public.server.v1.InvokeRoomActionPacket.data")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.userId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.userId), e.name !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.name);
+      for (let n of globalThis.Object.keys(e.data)) t.tag(4, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.data[n]).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const ve = new Ct;
+  let St = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.CountRequest", [{no: 1, name: "query", kind: "message", T: () => _}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = _.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && _.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Dt = new St;
+  let Lt = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.CountResponse", [{no: 1, name: "total", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.total = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.total = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.total !== 0n && t.tag(1, a.WireType.Varint).int64(e.total);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Ht = new Lt;
+  let Ot = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.SelectRequest", [{no: 1, name: "query", kind: "message", T: () => _}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = _.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && _.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Et = new Ot;
+  let qt = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.SelectResponse", [{no: 1, name: "rooms", kind: "message", repeat: 1, T: () => W}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.rooms = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.rooms.push(W.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.rooms.length; n++) W.internalBinaryWrite(e.rooms[n], t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const jt = new qt;
+  let At = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.RangeRequest", [{no: 1, name: "query", kind: "message", T: () => _}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = _.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && _.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Vt = new At;
+  let zt = class extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.RangeResponse", [{no: 1, name: "chunk", kind: "message", T: () => K}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.chunk = K.internalBinaryRead(e, e.uint32(), o, n.chunk);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.chunk && K.internalBinaryWrite(e.chunk, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const xt = new zt;
+
+  class Qt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.ContextRequest", [{no: 1, name: "id", kind: "scalar", T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Gt = new Qt;
+
+  class Kt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.server.v1.ContextResponse", [{no: 1, name: "context", kind: "message", T: () => Y}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.context = Y.internalBinaryRead(e, e.uint32(), o, n.context);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.context && Y.internalBinaryWrite(e.context, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Yt = new Kt, ce = new u.ServiceType("room.rooms.public.server.v1.Service", [{
+    name: "Count",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Count",
+        description: "Description: Count",
+        operationId: "Count"
+      }
+    },
+    I: Dt,
+    O: Ht
+  }, {
+    name: "Range",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Range",
+        description: "Description: Range",
+        operationId: "Range"
+      }
+    },
+    I: Vt,
+    O: xt
+  }, {
+    name: "Select",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Select",
+        description: "Description: Select",
+        operationId: "Select"
+      }
+    },
+    I: Et,
+    O: jt
+  }, {
+    name: "Context",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Context",
+        description: "Description: Context",
+        operationId: "Context"
+      }
+    },
+    I: Gt,
+    O: Yt
+  }]);
+  let Jt = class {
+    constructor(e) {
+      this._transport = e, this.typeName = ce.typeName, this.methods = ce.methods, this.options = ce.options
+    }
+
+    count(e, t) {
+      const o = this.methods[0], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    range(e, t) {
+      const o = this.methods[1], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    select(e, t) {
+      const o = this.methods[2], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    context(e, t) {
+      const o = this.methods[3], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+  };
+
+  class Xt extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.client.v1.EnterRoomPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "override",
+        kind: "scalar",
+        T: 8
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.override = !1, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.override = e.bool();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.override !== !1 && t.tag(2, a.WireType.Varint).bool(e.override);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Zt = new Xt;
+
+  class en extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.client.v1.LeaveRoomPacket", [{no: 1, name: "id", kind: "scalar", T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const tn = new en;
+
+  class nn extends a.MessageType {
+    constructor() {
+      super("room.rooms.public.client.v1.InvokeRoomActionPacket", [{no: 1, name: "name", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "data",
+        kind: "map",
+        K: 9,
+        V: {kind: "scalar", T: 9}
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.name = "", t.data = {}, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.name = e.string();
+            break;
+          case 2:
+            this.binaryReadMap2(n.data, e, o);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    binaryReadMap2(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.rooms.public.client.v1.InvokeRoomActionPacket.data")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.name !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.name);
+      for (let n of globalThis.Object.keys(e.data)) t.tag(2, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.data[n]).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const on = new nn;
+
+  class an extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.OptionalMap", [{no: 1, name: "value", kind: "map", K: 9, V: {kind: "scalar", T: 9}}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.value = {}, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            this.binaryReadMap1(n.value, e, o);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    binaryReadMap1(e, t, o) {
+      let i = t.uint32(), n = t.pos + i, d, l;
+      for (; t.pos < n;) {
+        let [r, s] = t.tag();
+        switch (r) {
+          case 1:
+            d = t.string();
+            break;
+          case 2:
+            l = t.string();
+            break;
+          default:
+            throw new globalThis.Error("unknown map entry field for field room.members.public.server.v1.OptionalMap.value")
+        }
+      }
+      e[d ?? ""] = l ?? ""
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n of globalThis.Object.keys(e.value)) t.tag(1, a.WireType.LengthDelimited).fork().tag(1, a.WireType.LengthDelimited).string(n).tag(2, a.WireType.LengthDelimited).string(e.value[n]).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const de = new an;
+
+  class sn extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.CreateMemberPacket", [{no: 1, name: "member", kind: "message", T: () => T}, {
+        no: 2,
+        name: "timeframe",
+        kind: "message",
+        T: () => U
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.member = T.internalBinaryRead(e, e.uint32(), o, n.member);
+            break;
+          case 2:
+            n.timeframe = U.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.member && T.internalBinaryWrite(e.member, t.tag(1, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && U.internalBinaryWrite(e.timeframe, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ue = new sn;
+
+  class rn extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.UpdateMemberPacket", [{no: 1, name: "user_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "metadata", kind: "message", T: () => de}, {no: 4, name: "timeframe", kind: "message", T: () => U}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.userId = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.userId = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.metadata = de.internalBinaryRead(e, e.uint32(), o, n.metadata);
+            break;
+          case 4:
+            n.timeframe = U.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.userId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.metadata && de.internalBinaryWrite(e.metadata, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && U.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const We = new rn;
+
+  class ln extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.DeleteMemberPacket", [{no: 1, name: "user_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "timeframe", kind: "message", T: () => U}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.userId = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.userId = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.timeframe = U.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.userId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.timeframe && U.internalBinaryWrite(e.timeframe, t.tag(3, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Be = new ln;
+
+  class cn extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.KickMemberPacket", [{no: 1, name: "user_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "reason", kind: "scalar", T: 9}, {no: 4, name: "timeframe", kind: "message", T: () => U}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.userId = "", t.roomId = "", t.reason = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.userId = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.reason = e.string();
+            break;
+          case 4:
+            n.timeframe = U.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.userId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.reason !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.reason), e.timeframe && U.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ne = new cn;
+  let dn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.CountRequest", [{no: 1, name: "query", kind: "message", T: () => M}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = M.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && M.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const pn = new dn;
+  let fn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.CountResponse", [{no: 1, name: "total", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.total = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.total = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.total !== 0n && t.tag(1, a.WireType.Varint).int64(e.total);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const hn = new fn;
+  let mn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.SelectRequest", [{no: 1, name: "query", kind: "message", T: () => M}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = M.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && M.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const yn = new mn;
+  let kn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.SelectResponse", [{no: 1, name: "members", kind: "message", repeat: 1, T: () => T}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.members = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.members.push(T.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.members.length; n++) T.internalBinaryWrite(e.members[n], t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const un = new kn;
+  let gn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.RangeRequest", [{no: 1, name: "query", kind: "message", T: () => M}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = M.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && M.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const wn = new gn;
+  let Tn = class extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.RangeResponse", [{no: 1, name: "chunk", kind: "message", T: () => Q}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.chunk = Q.internalBinaryRead(e, e.uint32(), o, n.chunk);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.chunk && Q.internalBinaryWrite(e.chunk, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const bn = new Tn;
+
+  class Rn extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.KickRequest", [{no: 1, name: "user_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "reason", kind: "scalar", T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.userId = "", t.roomId = "", t.reason = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.userId = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.reason = e.string();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.userId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.reason !== "" && t.tag(3, a.WireType.LengthDelimited).string(e.reason);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const $n = new Rn;
+
+  class vn extends a.MessageType {
+    constructor() {
+      super("room.members.public.server.v1.KickResponse", [])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      return i ?? this.create()
+    }
+
+    internalBinaryWrite(e, t, o) {
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Un = new vn, pe = new u.ServiceType("room.members.public.server.v1.Service", [{
+    name: "Count",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Count",
+        description: "Description: Count",
+        operationId: "Count"
+      }
+    },
+    I: pn,
+    O: hn
+  }, {
+    name: "Range",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Range",
+        description: "Description: Range",
+        operationId: "Range"
+      }
+    },
+    I: wn,
+    O: bn
+  }, {
+    name: "Select",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Select",
+        description: "Description: Select",
+        operationId: "Select"
+      }
+    },
+    I: yn,
+    O: un
+  }, {
+    name: "Kick",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Kick",
+        description: "Description: Kick",
+        operationId: "Kick"
+      }
+    },
+    I: $n,
+    O: Un
+  }]);
+  let Wn = class {
+    constructor(e) {
+      this._transport = e, this.typeName = pe.typeName, this.methods = pe.methods, this.options = pe.options
+    }
+
+    count(e, t) {
+      const o = this.methods[0], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    range(e, t) {
+      const o = this.methods[1], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    select(e, t) {
+      const o = this.methods[2], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    kick(e, t) {
+      const o = this.methods[3], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+  };
+
+  class Bn extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.CreateRestrictionPacket", [{
+        no: 3,
+        name: "restriction",
+        kind: "message",
+        T: () => R
+      }, {no: 4, name: "timeframe", kind: "message", T: () => L}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 3:
+            n.restriction = R.internalBinaryRead(e, e.uint32(), o, n.restriction);
+            break;
+          case 4:
+            n.timeframe = L.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.restriction && R.internalBinaryWrite(e.restriction, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && L.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Pe = new Bn;
+
+  class Nn extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.DeleteRestrictionPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 4, name: "timeframe", kind: "message", T: () => L}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.timeframe = L.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.timeframe && L.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Fe = new Nn;
+  let Pn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.CountRequest", [{no: 1, name: "query", kind: "message", T: () => I}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = I.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && I.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Fn = new Pn;
+  let Mn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.CountResponse", [{no: 1, name: "total", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.total = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.total = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.total !== 0n && t.tag(1, a.WireType.Varint).int64(e.total);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const _n = new Mn;
+  let In = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.SelectRequest", [{no: 1, name: "query", kind: "message", T: () => I}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = I.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && I.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Cn = new In;
+  let Sn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.SelectResponse", [{no: 1, name: "restrictions", kind: "message", repeat: 1, T: () => R}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.restrictions = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.restrictions.push(R.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.restrictions.length; n++) R.internalBinaryWrite(e.restrictions[n], t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Dn = new Sn;
+  let Ln = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.RangeRequest", [{no: 1, name: "query", kind: "message", T: () => I}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = I.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && I.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Hn = new Ln;
+  let On = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.RangeResponse", [{no: 1, name: "chunk", kind: "message", T: () => ie}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.chunk = ie.internalBinaryRead(e, e.uint32(), o, n.chunk);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.chunk && ie.internalBinaryWrite(e.chunk, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const En = new On;
+  let qn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.CreateRequest", [{no: 1, name: "user_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "kind", kind: "enum", T: () => ["room.restrictions.public.server.v1.Kind", D]}, {
+        no: 4,
+        name: "reason",
+        kind: "scalar",
+        T: 9
+      }, {no: 5, name: "duration", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.userId = "", t.roomId = "", t.kind = 0, t.reason = "", t.duration = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.userId = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.kind = e.int32();
+            break;
+          case 4:
+            n.reason = e.string();
+            break;
+          case 5:
+            n.duration = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.userId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.userId), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.kind !== 0 && t.tag(3, a.WireType.Varint).int32(e.kind), e.reason !== "" && t.tag(4, a.WireType.LengthDelimited).string(e.reason), e.duration !== 0n && t.tag(5, a.WireType.Varint).int64(e.duration);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const jn = new qn;
+  let An = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.CreateResponse", [{no: 1, name: "restriction", kind: "message", T: () => R}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.restriction = R.internalBinaryRead(e, e.uint32(), o, n.restriction);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.restriction && R.internalBinaryWrite(e.restriction, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Vn = new An;
+  let zn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.DeleteRequest", [{no: 1, name: "id", kind: "scalar", T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const xn = new zn;
+  let Qn = class extends a.MessageType {
+    constructor() {
+      super("room.restrictions.public.server.v1.DeleteResponse", [{no: 1, name: "restriction", kind: "message", T: () => R}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.restriction = R.internalBinaryRead(e, e.uint32(), o, n.restriction);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.restriction && R.internalBinaryWrite(e.restriction, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Gn = new Qn, fe = new u.ServiceType("room.restrictions.public.server.v1.Service", [{
+    name: "Count",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Count",
+        description: "Description: Count",
+        operationId: "Count"
+      }
+    },
+    I: Fn,
+    O: _n
+  }, {
+    name: "Range",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Range",
+        description: "Description: Range",
+        operationId: "Range"
+      }
+    },
+    I: Hn,
+    O: En
+  }, {
+    name: "Select",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Select",
+        description: "Description: Select",
+        operationId: "Select"
+      }
+    },
+    I: Cn,
+    O: Dn
+  }, {
+    name: "Create",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Create",
+        description: "Description: Create",
+        operationId: "Create"
+      }
+    },
+    I: jn,
+    O: Vn
+  }, {
+    name: "Delete",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Delete",
+        description: "Description: Delete",
+        operationId: "Delete"
+      }
+    },
+    I: xn,
+    O: Gn
+  }]);
+  let Kn = class {
+    constructor(e) {
+      this._transport = e, this.typeName = fe.typeName, this.methods = fe.methods, this.options = fe.options
+    }
+
+    count(e, t) {
+      const o = this.methods[0], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    range(e, t) {
+      const o = this.methods[1], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    select(e, t) {
+      const o = this.methods[2], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    create(e, t) {
+      const o = this.methods[3], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    delete(e, t) {
+      const o = this.methods[4], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+  }, Yn = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.OptionalStatus", [{
+        no: 1,
+        name: "value",
+        kind: "enum",
+        T: () => ["room.connections.public.server.v1.Status", E]
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.value = 0, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.value = e.int32();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.value !== 0 && t.tag(1, a.WireType.Varint).int32(e.value);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const he = new Yn;
+
+  class Jn extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.CreateConnectionPacket", [{no: 3, name: "connection", kind: "message", T: () => v}, {
+        no: 4,
+        name: "timeframe",
+        kind: "message",
+        T: () => N
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 3:
+            n.connection = v.internalBinaryRead(e, e.uint32(), o, n.connection);
+            break;
+          case 4:
+            n.timeframe = N.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.connection && v.internalBinaryWrite(e.connection, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && N.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Xn = new Jn;
+
+  class Zn extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.UpdateConnectionPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "status", kind: "message", T: () => he}, {no: 4, name: "timeframe", kind: "message", T: () => N}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.status = he.internalBinaryRead(e, e.uint32(), o, n.status);
+            break;
+          case 4:
+            n.timeframe = N.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.status && he.internalBinaryWrite(e.status, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && N.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const ei = new Zn;
+
+  class ti extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.DeleteConnectionPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 4, name: "timeframe", kind: "message", T: () => N}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.timeframe = N.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.timeframe && N.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const ni = new ti, ii = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    CreateConnectionPacket: Xn,
+    DeleteConnectionPacket: ni,
+    UpdateConnectionPacket: ei
+  }, Symbol.toStringTag, {value: "Module"}));
+  let oi = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.CountRequest", [{no: 1, name: "query", kind: "message", T: () => B}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = B.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && B.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Me = new oi;
+  let ai = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.CountResponse", [{no: 1, name: "total", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.total = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.total = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.total !== 0n && t.tag(1, a.WireType.Varint).int64(e.total);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const _e = new ai;
+  let si = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.SelectRequest", [{no: 1, name: "query", kind: "message", T: () => B}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = B.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && B.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Ie = new si;
+  let ri = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.SelectResponse", [{no: 1, name: "connections", kind: "message", repeat: 1, T: () => v}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.connections = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.connections.push(v.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.connections.length; n++) v.internalBinaryWrite(e.connections[n], t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Ce = new ri;
+  let li = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.RangeRequest", [{no: 1, name: "query", kind: "message", T: () => B}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = B.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && B.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const Se = new li;
+  let ci = class extends a.MessageType {
+    constructor() {
+      super("room.connections.public.server.v1.RangeResponse", [{no: 1, name: "chunk", kind: "message", T: () => q}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.chunk = q.internalBinaryRead(e, e.uint32(), o, n.chunk);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.chunk && q.internalBinaryWrite(e.chunk, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  };
+  const De = new ci, di = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    CountRequest: Me,
+    CountResponse: _e,
+    RangeRequest: Se,
+    RangeResponse: De,
+    SelectRequest: Ie,
+    SelectResponse: Ce
+  }, Symbol.toStringTag, {value: "Module"})), X = new u.ServiceType("room.connections.public.server.v1.Service", [{
+    name: "Count",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Count",
+        description: "Description: Count",
+        operationId: "Count"
+      }
+    },
+    I: Me,
+    O: _e
+  }, {
+    name: "Range",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Range",
+        description: "Description: Range",
+        operationId: "Range"
+      }
+    },
+    I: Se,
+    O: De
+  }, {
+    name: "Select",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Select",
+        description: "Description: Select",
+        operationId: "Select"
+      }
+    },
+    I: Ie,
+    O: Ce
+  }]);
+  let pi = class {
+    constructor(e) {
+      this._transport = e, this.typeName = X.typeName, this.methods = X.methods, this.options = X.options
+    }
+
+    count(e, t) {
+      const o = this.methods[0], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    range(e, t) {
+      const o = this.methods[1], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    select(e, t) {
+      const o = this.methods[2], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+  };
+
+  class fi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.OptionalStatus", [{
+        no: 1,
+        name: "value",
+        kind: "enum",
+        T: () => ["room.streams.public.server.v1.Status", O]
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.value = 0, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.value = e.int32();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.value !== 0 && t.tag(1, a.WireType.Varint).int32(e.value);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const H = new fi;
+
+  class hi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.CreateStreamPacket", [{no: 3, name: "stream", kind: "message", T: () => w}, {
+        no: 4,
+        name: "timeframe",
+        kind: "message",
+        T: () => F
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 3:
+            n.stream = w.internalBinaryRead(e, e.uint32(), o, n.stream);
+            break;
+          case 4:
+            n.timeframe = F.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.stream && w.internalBinaryWrite(e.stream, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && F.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const mi = new hi;
+
+  class yi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.UpdateStreamPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 3, name: "status", kind: "message", T: () => H}, {no: 4, name: "timeframe", kind: "message", T: () => F}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 3:
+            n.status = H.internalBinaryRead(e, e.uint32(), o, n.status);
+            break;
+          case 4:
+            n.timeframe = F.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.status && H.internalBinaryWrite(e.status, t.tag(3, a.WireType.LengthDelimited).fork(), o).join(), e.timeframe && F.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const ki = new yi;
+
+  class ui extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.DeleteStreamPacket", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "room_id",
+        kind: "scalar",
+        T: 9
+      }, {no: 4, name: "timeframe", kind: "message", T: () => F}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", t.roomId = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.roomId = e.string();
+            break;
+          case 4:
+            n.timeframe = F.internalBinaryRead(e, e.uint32(), o, n.timeframe);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.roomId !== "" && t.tag(2, a.WireType.LengthDelimited).string(e.roomId), e.timeframe && F.internalBinaryWrite(e.timeframe, t.tag(4, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const gi = new ui, wi = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    CreateStreamPacket: mi,
+    DeleteStreamPacket: gi,
+    UpdateStreamPacket: ki
+  }, Symbol.toStringTag, {value: "Module"}));
+
+  class Ti extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.CountRequest", [{no: 1, name: "query", kind: "message", T: () => P}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = P.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && P.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Le = new Ti;
+
+  class bi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.CountResponse", [{no: 1, name: "total", kind: "scalar", T: 3, L: 0}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.total = 0n, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.total = e.int64().toBigInt();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.total !== 0n && t.tag(1, a.WireType.Varint).int64(e.total);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const He = new bi;
+
+  class Ri extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.SelectRequest", [{no: 1, name: "query", kind: "message", T: () => P}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = P.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && P.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Oe = new Ri;
+
+  class $i extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.SelectResponse", [{no: 1, name: "streams", kind: "message", repeat: 1, T: () => w}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.streams = [], e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.streams.push(w.internalBinaryRead(e, e.uint32(), o));
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      for (let n = 0; n < e.streams.length; n++) w.internalBinaryWrite(e.streams[n], t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ee = new $i;
+
+  class vi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.RangeRequest", [{no: 1, name: "query", kind: "message", T: () => P}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.query = P.internalBinaryRead(e, e.uint32(), o, n.query);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.query && P.internalBinaryWrite(e.query, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const qe = new vi;
+
+  class Ui extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.RangeResponse", [{no: 1, name: "chunk", kind: "message", T: () => V}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.chunk = V.internalBinaryRead(e, e.uint32(), o, n.chunk);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.chunk && V.internalBinaryWrite(e.chunk, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const je = new Ui;
+
+  class Wi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.CreateRequest", [{no: 1, name: "room_id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "kind",
+        kind: "enum",
+        T: () => ["room.streams.public.server.v1.Kind", A]
+      }, {no: 3, name: "status", kind: "enum", T: () => ["room.streams.public.server.v1.Status", O]}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.roomId = "", t.kind = 0, t.status = 0, e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.roomId = e.string();
+            break;
+          case 2:
+            n.kind = e.int32();
+            break;
+          case 3:
+            n.status = e.int32();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.roomId !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.roomId), e.kind !== 0 && t.tag(2, a.WireType.Varint).int32(e.kind), e.status !== 0 && t.tag(3, a.WireType.Varint).int32(e.status);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ae = new Wi;
+
+  class Bi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.CreateResponse", [{no: 1, name: "stream", kind: "message", T: () => w}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.stream = w.internalBinaryRead(e, e.uint32(), o, n.stream);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.stream && w.internalBinaryWrite(e.stream, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ve = new Bi;
+
+  class Ni extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.UpdateRequest", [{no: 1, name: "id", kind: "scalar", T: 9}, {
+        no: 2,
+        name: "status",
+        kind: "message",
+        T: () => H
+      }])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          case 2:
+            n.status = H.internalBinaryRead(e, e.uint32(), o, n.status);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id), e.status && H.internalBinaryWrite(e.status, t.tag(2, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const ze = new Ni;
+
+  class Pi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.UpdateResponse", [{no: 1, name: "stream", kind: "message", T: () => w}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.stream = w.internalBinaryRead(e, e.uint32(), o, n.stream);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.stream && w.internalBinaryWrite(e.stream, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const xe = new Pi;
+
+  class Fi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.DeleteRequest", [{no: 1, name: "id", kind: "scalar", T: 9}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return t.id = "", e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.id = e.string();
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.id !== "" && t.tag(1, a.WireType.LengthDelimited).string(e.id);
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Qe = new Fi;
+
+  class Mi extends a.MessageType {
+    constructor() {
+      super("room.streams.public.server.v1.DeleteResponse", [{no: 1, name: "stream", kind: "message", T: () => w}])
+    }
+
+    create(e) {
+      const t = globalThis.Object.create(this.messagePrototype);
+      return e !== void 0 && a.reflectionMergePartial(this, t, e), t
+    }
+
+    internalBinaryRead(e, t, o, i) {
+      let n = i ?? this.create(), d = e.pos + t;
+      for (; e.pos < d;) {
+        let [l, r] = e.tag();
+        switch (l) {
+          case 1:
+            n.stream = w.internalBinaryRead(e, e.uint32(), o, n.stream);
+            break;
+          default:
+            let s = o.readUnknownField;
+            if (s === "throw") throw new globalThis.Error(`Unknown field ${l} (wire type ${r}) for ${this.typeName}`);
+            let p = e.skip(r);
+            s !== !1 && (s === !0 ? a.UnknownFieldHandler.onRead : s)(this.typeName, n, l, r, p)
+        }
+      }
+      return n
+    }
+
+    internalBinaryWrite(e, t, o) {
+      e.stream && w.internalBinaryWrite(e.stream, t.tag(1, a.WireType.LengthDelimited).fork(), o).join();
+      let i = o.writeUnknownFields;
+      return i !== !1 && (i == !0 ? a.UnknownFieldHandler.onWrite : i)(this.typeName, e, t), t
+    }
+  }
+
+  const Ge = new Mi, _i = Object.freeze(Object.defineProperty({
+    __proto__: null,
+    CountRequest: Le,
+    CountResponse: He,
+    CreateRequest: Ae,
+    CreateResponse: Ve,
+    DeleteRequest: Qe,
+    DeleteResponse: Ge,
+    RangeRequest: qe,
+    RangeResponse: je,
+    SelectRequest: Oe,
+    SelectResponse: Ee,
+    UpdateRequest: ze,
+    UpdateResponse: xe
+  }, Symbol.toStringTag, {value: "Module"})), Z = new u.ServiceType("room.streams.public.server.v1.Service", [{
+    name: "Count",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Count",
+        description: "Description: Count",
+        operationId: "Count"
+      }
+    },
+    I: Le,
+    O: He
+  }, {
+    name: "Range",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Range",
+        description: "Description: Range",
+        operationId: "Range"
+      }
+    },
+    I: qe,
+    O: je
+  }, {
+    name: "Select",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Select",
+        description: "Description: Select",
+        operationId: "Select"
+      }
+    },
+    I: Oe,
+    O: Ee
+  }, {
+    name: "Create",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Create",
+        description: "Description: Create",
+        operationId: "Create"
+      }
+    },
+    I: Ae,
+    O: Ve
+  }, {
+    name: "Update",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Update",
+        description: "Description: Update",
+        operationId: "Update"
+      }
+    },
+    I: ze,
+    O: xe
+  }, {
+    name: "Delete",
+    options: {
+      "grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation": {
+        summary: "Delete",
+        description: "Description: Delete",
+        operationId: "Delete"
+      }
+    },
+    I: Qe,
+    O: Ge
+  }]);
+
+  class Ii {
+    constructor(e) {
+      this._transport = e, this.typeName = Z.typeName, this.methods = Z.methods, this.options = Z.options
+    }
+
+    count(e, t) {
+      const o = this.methods[0], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    range(e, t) {
+      const o = this.methods[1], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    select(e, t) {
+      const o = this.methods[2], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    create(e, t) {
+      const o = this.methods[3], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    update(e, t) {
+      const o = this.methods[4], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+
+    delete(e, t) {
+      const o = this.methods[5], i = this._transport.mergeOptions(t);
+      return u.stackIntercept("unary", this._transport, o, i, e)
+    }
+  }
+
+  class Ci extends m.Service {
+    constructor(e) {
+      super("https://room." + e.userModule.data._host.val(), Jt, e.userModule.data._token)
+    }
+
+    context$(e) {
+      return this.sendRequest(this.service.context, e).pipe(f.map(t => t.context), f.map(t => ({
+        room: {...t.room},
+        roomTimeframe: {...t.roomTimeframe},
+        chat: {...t.chat},
+        chatTimeframe: {...t.chatTimeframe},
+        member: {...t.member},
+        memberTimeframe: {...t.memberTimeframe},
+        members: t.members.map(o => ({...o})),
+        membersTimeframe: {...t.membersTimeframe},
+        streams: t.streams.map(o => ({...o})),
+        streamsTimeframe: {...t.streamsTimeframe},
+        connections: t.connections.map(o => ({...o})),
+        connectionsTimeframe: {...t.connectionsTimeframe},
+        restrictions: t.restrictions.map(o => ({...o})),
+        restrictionsTimeframe: {...t.restrictionsTimeframe}
+      })))
+    }
+
+    selectRoomsById$(e) {
+      const t = {query: {order: le.Unknown, limit: BigInt(50), offset: BigInt(0), condition: {ids: e}}};
+      return this.sendRequest(this.service.select, t).pipe(f.map(o => o.rooms))
+    }
+  }
+
+  class Si extends m.ModuleActions {
+    constructor(e) {
+      super(e), this._setRoomModuleToIdle = () => {
+        g.runInAction(() => {
+          this.parent.state.moduleStatus = "idle", this.parent.state.syncStatuses = {
+            room: "idle",
+            members: "idle",
+            restrictions: "idle"
+          }, this.parent.state.roomChatId = void 0, this.parent.state.room = void 0, this.parent.state.roomTimeframe = void 0, this.parent.state.members = void 0, this.parent.state.membersTimeframe = void 0, this.parent.state.restrictions = void 0, this.parent.state.restrictionsTimeframe = void 0
+        })
+      }, this._setRoomModuleToLoading = t => {
+        g.runInAction(() => {
+          this.parent.state.moduleStatus = "loading", this.parent.state.room = {id: t}
+        })
+      }, this._setRoomModuleToReady = t => {
+        g.runInAction(() => {
+          this.parent.state.moduleStatus = "ready", this.parent.state.roomChatId = t.chat.id, this.parent.state.room = t.room, this.parent.state.roomTimeframe = t.roomTimeframe, this.parent.state.members = t.members, this.parent.state.membersTimeframe = t.membersTimeframe, this.parent.state.restrictions = t.restrictions, this.parent.state.restrictionsTimeframe = t.restrictionsTimeframe
+        })
+      }
+    }
+
+    async joinRoom(e, t = !1) {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (joinRoom) while module is not connected with WebSocket.");
+      if (this.parent.state.room?.id === e) throw new m.ActionCallError("You've already joined a room");
+      await this._leaveRoomIfNeed(e), this._setRoomModuleToLoading(e), await this._sendJoinPacketIfNeed(e, t).catch(i => {
+        throw this._setRoomModuleToIdle(), i
+      });
+      const o = await f.firstValueFrom(this.parent.roomService.context$({id: e})).catch(i => {
+        throw this._setRoomModuleToIdle(), i
+      });
+      g.runInAction(() => this.parent.state.latestRoomContextResponse = o), this._setRoomModuleToReady(o)
+    }
+
+    async leaveRoom() {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (leaveRoom) while module is not connected with WebSocket.");
+      if (!this.parent.state.room) throw new m.ActionCallError("Can not perform this action (leaveRoom) because you are not in any room.");
+      this.parent.webSocketRoomBridge.actions._sendLeaveRoomPacket(this.parent.state.room.id), this._setRoomModuleToIdle()
+    }
+
+    async sendCustomRoomPacket(e, t) {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (sendCustomRoomPacket) while module is not connected with WebSocket.");
+      if (this.parent.state.moduleStatus === "idle" || this.parent.state.moduleStatus === "loading") throw new m.ActionCallError("Can not perform this action (sendCustomRoomPacket) because you did not join any room.");
+      await this.parent.webSocketRoomBridge.actions._sendInvokeRoomActionPacket({name: e, data: t})
+    }
+
+    async kickMember(e, t = "") {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (kickMember) while module is not connected with WebSocket.");
+      if (this.parent.state.moduleStatus === "idle" || this.parent.state.moduleStatus === "loading") throw new m.ActionCallError("Can not perform this action (kickMember) because you did not join any room.");
+      if (this.parent.userModule.data.clientId.val() === e) throw new m.ActionCallError("Can not perform this action (kickMember) on yourself.");
+      await f.firstValueFrom(this.parent.roomMemberService.kickMember$(this.parent.state.room.id, e, t))
+    }
+
+    async blockMember(e, t, o = "") {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (blockMember) while module is not connected with WebSocket.");
+      if (this.parent.state.moduleStatus === "idle" || this.parent.state.moduleStatus === "loading") throw new m.ActionCallError("Can not perform this action (blockMember) because you did not join any room.");
+      if (this.parent.userModule.data.clientId.val() === e) throw new m.ActionCallError("Can not perform this action (blockMember) on yourself.");
+      await f.firstValueFrom(this.parent.roomRestrictionsService.createRestriction$(this.parent.state.room.id, e, D.Enter, t, o))
+    }
+
+    async unblockMember(e) {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (unblockMember) while module is not connected with WebSocket.");
+      if (this.parent.state.moduleStatus === "idle" || this.parent.state.moduleStatus === "loading") throw new m.ActionCallError("Can not perform this action (unblockMember) because you did not join any room.");
+      if (this.parent.userModule.data.clientId.val() === e) throw new m.ActionCallError("Can not perform this action (unblockMember) on yourself.");
+      const t = this.parent.state.restrictions?.find(o => o.userId === e && o.roomId === this.parent.state.room?.id && o.kind === D.Enter);
+      if (!t) throw new m.ActionCallError("Can not perform this action (unblockMember) on member which is not blocked.");
+      await f.firstValueFrom(this.parent.roomRestrictionsService.removeRestriction$(t.id))
+    }
+
+    async _reconnect() {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (reconnectWithRoom) while module is not connected with WebSocket.");
+      if (!this.parent.state.room) throw new m.ActionCallError("Can not reconnect with room, because you did not joined any room before.");
+      g.runInAction(() => this.parent.state.moduleStatus = "reloading"), await this._sendJoinPacketIfNeed(this.parent.state.room.id, !1);
+      const e = await f.firstValueFrom(this.parent.roomService.context$({id: this.parent.state.room.id}));
+      g.runInAction(() => this.parent.state.latestRoomContextResponse = e), this._setRoomModuleToReady(e)
+    }
+
+    async _sendJoinPacketIfNeed(e, t) {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (_sendJoinPacketIfNeed) while module is not connected with WebSocket.");
+      const o = this.parent.webSocketModule.data._subjects.val().filter(i => i.includes("room/")).find(i => i.includes(e));
+      (t || !o) && await this.parent.webSocketRoomBridge.actions._sendEnterRoomPacket({id: e, override: t})
+    }
+
+    async _leaveRoomIfNeed(e) {
+      if (this.parent.data._serviceConnectionStatus.val() === "disconnected") throw new m.ActionCallError("Can not perform this action (_leaveRoomIfNeed) while module is not connected with WebSocket.");
+      this.parent.state.room && this.parent.state.room.id !== e && await this.leaveRoom()
+    }
+  }
+
+  class Di extends m.ModuleData {
+    constructor(e) {
+      super(e), this.chatId = new m.Getter(() => this.parent.state.roomChatId), this.roomId = new m.Getter(() => this.parent.state.room?.id), this.status = new m.Getter(() => this.parent.state.moduleStatus), this.members = new m.Getter(() => this.parent.state.members || []), this.membersAmount = new m.Getter(() => this.parent.state.members?.length || 0), this.membersIds = new m.Getter(() => this.parent.state.members?.map(t => t.userId) || [], g.comparer.shallow), this.blockedMembersIds = new m.Getter(() => this.parent.state.restrictions?.filter(t => t.kind === D.Enter).map(t => t.userId) || [], g.comparer.shallow), this.capacity = new m.Getter(() => this.parent.state.room?.capacity), this.isRoomSyncing = new m.Getter(() => {
+        const t = this._roomSyncStatuses.valProxy();
+        return t?.room === "loading" || t?.members === "loading"
+      }), this._latestRoomContextResponse = new m.Getter(() => this.parent.state.latestRoomContextResponse), this._roomSyncStatuses = new m.Getter(() => this.parent.state.syncStatuses), this._serviceConnectionStatus = new m.Getter(() => this.parent.state.serviceConnectionStatus)
+    }
+  }
+
+  class Li extends m.ModuleEvents {
+    constructor(e) {
+      super(e), this._onBufferedEnterRoomPacket$$ = new f.Subject, this._onBufferedLeaveRoomPacket$$ = new f.Subject, this._onBufferedUpdateRoomPacket$$ = new f.Subject, this._onBufferedKickMemberPacket$$ = new f.Subject, this._onBufferedUpdateMemberPacket$$ = new f.Subject, this._onBufferedCreateRestrictionPacket$$ = new f.Subject, this._onBufferedDeleteRestrictionPacket$$ = new f.Subject, this._isRoomJoined$ = m.Getter.asObservable(!0, this.parent.data.status).pipe(f.map(t => t === "ready" || t === "reloading"), f.distinctUntilChanged()), this.onCustomRoomPacket = m.asListenerCreator(this.parent.webSocketRoomBridge.events._onInvokeRoomActionPacket$.pipe(f.map(t => ({
+        userId: t.userId,
+        name: t.name,
+        data: t.data
+      })))), this.onUserEntered = m.asListenerCreator(this._onBufferedEnterRoomPacket$$.asObservable()), this.onUserLeft = m.asListenerCreator(this._onBufferedLeaveRoomPacket$$.asObservable()), this.onUserKicked = m.asListenerCreator(this._onBufferedKickMemberPacket$$.asObservable().pipe(f.map(t => ({
+        userId: t.userId,
+        roomId: t.roomId,
+        reason: t.reason
+      }))))
+    }
+  }
+
+  function Hi(c) {
+    return c.webSocketModule.data.status.onAutoChange(t => {
+      t !== "connected" ? c.state.serviceConnectionStatus !== "disconnected" && g.runInAction(() => c.state.serviceConnectionStatus = "disconnected") : c.state.serviceConnectionStatus !== "connected" && (g.runInAction(() => c.state.serviceConnectionStatus = "connected"), c.state.room?.id && c.actions._reconnect())
+    })
+  }
+
+  function C(c) {
+    return c ? c.moduleStatus === "ready" || c.moduleStatus === "reloading" : !1
+  }
+
+  function Oi(c) {
+    const e = c.events._onBufferedEnterRoomPacket$$.pipe(f.tap(r => {
+      const s = c.state;
+      !C(s) || s.members.find(h => h.id === r.member.id) || g.runInAction(() => s.members.push(r.member))
+    })), t = c.events._onBufferedLeaveRoomPacket$$.pipe(f.tap(r => {
+      const s = c.state;
+      if (!C(s)) return;
+      const p = s.members.findIndex(h => h.id === r.member.id);
+      p < 0 || g.runInAction(() => {
+        s.members.splice(p, 1)
+      })
+    })), o = c.events._onBufferedUpdateRoomPacket$$.pipe(f.tap(r => {
+      const s = r.timeframe.complete / BigInt(1e6), p = r.metadata, h = r.capacity;
+      if (!p && !h) return;
+      const k = c.state;
+      C(k) && g.runInAction(() => {
+        h && (k.room.capacity = h.value), p && (k.room.metadata = p.value), k.room.updateTime = s
+      })
+    })), i = c.events._onBufferedKickMemberPacket$$.pipe(f.tap(r => {
+      const s = c.state;
+      if (!C(s)) return;
+      if (c.userModule.data.clientId.val() === r.userId) {
+        c.actions._setRoomModuleToIdle();
+        return
+      }
+      const p = s.members.findIndex(h => h.userId === r.userId);
+      p < 0 || g.runInAction(() => {
+        s.members.splice(p, 1)
+      })
+    })), n = c.events._onBufferedUpdateMemberPacket$$.pipe(f.tap(r => {
+      const s = r.timeframe.complete / BigInt(1e6), p = r.metadata;
+      if (!p) return;
+      const h = c.state;
+      if (!C(h)) return;
+      const k = h.members.find(b => b.userId === r.userId);
+      k && g.runInAction(() => {
+        k.metadata = p.value, k.updateTime = s
+      })
+    })), d = c.events._onBufferedCreateRestrictionPacket$$.pipe(f.tap(r => {
+      const s = c.state;
+      C(s) && g.runInAction(() => s.restrictions.push(r.restriction))
+    })), l = c.events._onBufferedDeleteRestrictionPacket$$.pipe(f.tap(r => {
+      const s = c.state;
+      if (!C(s)) return;
+      const p = s.restrictions.findIndex(h => h.id === r.id);
+      p < 0 || g.runInAction(() => s.restrictions.splice(p, 1))
+    }));
+    return f.merge(e, t, o, i, n, d, l).subscribe()
+  }
+
+  function Ei(c) {
+    const e = f.merge(c.webSocketRoomBridge.events._onEnterRoomPacket$.pipe(f.map(h => ({
+      ...h,
+      type: "EnterRoomPacket"
+    }))), c.webSocketRoomBridge.events._onLeaveRoomPacket$.pipe(f.map(h => ({
+      ...h,
+      type: "LeaveRoomPacket"
+    }))), c.webSocketRoomBridge.events._onUpdateMemberPacket$.pipe(f.map(h => ({
+      ...h,
+      type: "UpdateMemberPacket"
+    }))), c.webSocketRoomBridge.events._onKickMemberPacket$.pipe(f.map(h => ({...h, type: "KickMemberPacket"})))), t = () => f.filter(h => {
+      const k = c.state.membersTimeframe.commence;
+      return h.timeframe.complete > k
+    }), o = () => f.map(h => {
+      const k = c.state.membersTimeframe.commence, b = c.state.membersTimeframe.complete, S = h.timeframe.commence,
+        me = h.timeframe.complete, ye = S <= b && k <= me;
+      return {...h, timeConflicted: ye}
+    });
+
+    function i() {
+      return function (h) {
+        return h.pipe(f.mergeMap(k => {
+          if (!k.timeConflicted) return f.of(k);
+          switch (k.type) {
+            case"UpdateMemberPacket":
+              return f.of(k).pipe(f.mergeMap(() => d()), f.mergeMap(() => f.EMPTY));
+            default:
+              return f.of(k)
+          }
+        }))
+      }
+    }
+
+    const n = new f.Subject, d = () => {
+        const h = c.state.syncStatuses;
+        if (h.members === "loading") return n.next(), f.EMPTY;
+        const k = c.state.room?.id;
+        return k ? (g.runInAction(() => h.members = "loading"), f.combineLatest([n, m.Getter.asObservable(!0, c.data._serviceConnectionStatus)]).pipe(f.map(b => b[1]), f.switchMap(b => b === "connected" ? c.roomMemberService.selectRoomMembersByRoomId$(k) : f.EMPTY), f.tap({
+          next: b => g.runInAction(() => c.state.members = b),
+          complete: () => g.runInAction(() => h.members = "idle")
+        }))) : (g.runInAction(() => h.members = "idle"), f.EMPTY)
+      }, l = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(h => h === "ready")),
+      r = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(h => h !== "ready")),
+      s = f.merge(e.pipe(f.switchMap(h => c.data.status.val() === "ready" ? f.of(h).pipe(t(), o(), i()) : f.EMPTY)), e.pipe(f.bufferToggle(r, () => l), f.switchMap(h => f.from(h).pipe(t(), o(), i())), f.tap({
+        next: h => {
+          console.log(`%c Packet from buffer (user: ${c.userModule.data.clientNickname.val()})`, "background: black; color: orange; padding: 2px"), console.log(h)
+        }
+      }))).pipe(f.tap({
+        next: h => {
+          switch (h.type) {
+            case"EnterRoomPacket": {
+              c.events._onBufferedEnterRoomPacket$$.next(h);
+              break
+            }
+            case"LeaveRoomPacket": {
+              c.events._onBufferedLeaveRoomPacket$$.next(h);
+              break
+            }
+            case"UpdateMemberPacket": {
+              c.events._onBufferedUpdateMemberPacket$$.next(h);
+              break
+            }
+            case"KickMemberPacket": {
+              c.events._onBufferedKickMemberPacket$$.next(h);
+              break
+            }
+          }
+        }
+      })).subscribe();
+    return () => {
+      s.unsubscribe()
+    }
+  }
+
+  class qi extends m.Service {
+    constructor(e) {
+      super("https://room." + e.userModule.data._host.val(), Wn, e.userModule.data._token)
+    }
+
+    selectRoomMembersByIds$(e) {
+      const t = {query: {order: x.Unknown, limit: BigInt(50), offset: BigInt(0), condition: {ids: e, roomIds: [], statuses: []}}};
+      return this.sendRequest(this.service.select, t).pipe(f.map(o => o.members))
+    }
+
+    selectRoomMembersByRoomId$(e) {
+      const t = {query: {order: x.Unknown, limit: BigInt(50), offset: BigInt(0), condition: {ids: [], roomIds: [e], statuses: []}}};
+      return this.sendRequest(this.service.select, t).pipe(f.map(o => o.members))
+    }
+
+    kickMember$(e, t, o = "") {
+      const i = {userId: t, roomId: e, reason: o};
+      return this.sendRequest(this.service.kick, i)
+    }
+  }
+
+  function ji(c) {
+    const e = f.merge(c.webSocketRoomBridge.events._onCreateRestrictionPacket$.pipe(f.map(s => ({
+        ...s,
+        type: "CreateRestrictionPacket"
+      }))), c.webSocketRoomBridge.events._onDeleteRestrictionPacket$.pipe(f.map(s => ({...s, type: "DeleteRestrictionPacket"})))),
+      t = () => f.filter(s => {
+        const p = c.state.restrictionsTimeframe.commence;
+        return s.timeframe.complete > p
+      }), o = () => f.map(s => {
+        const p = c.state.restrictionsTimeframe.commence, h = c.state.restrictionsTimeframe.complete, k = s.timeframe.commence,
+          b = s.timeframe.complete, S = k <= h && p <= b;
+        return {...s, timeConflicted: S}
+      });
+
+    function i() {
+      return function (s) {
+        return s.pipe(f.mergeMap(p => f.of(p)))
+      }
+    }
+
+    const n = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(s => s === "ready")),
+      d = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(s => s !== "ready")),
+      l = f.merge(e.pipe(f.switchMap(s => c.data.status.val() === "ready" ? f.of(s).pipe(t(), o(), i()) : f.EMPTY)), e.pipe(f.bufferToggle(d, () => n), f.switchMap(s => f.from(s).pipe(t(), o(), i())), f.tap({
+        next: s => {
+          console.log(`%c Packet from buffer (user: ${c.userModule.data.clientNickname.val()})`, "background: black; color: orange; padding: 2px"), console.log(s)
+        }
+      }))).pipe(f.tap({
+        next: s => {
+          switch (s.type) {
+            case"CreateRestrictionPacket": {
+              c.events._onBufferedCreateRestrictionPacket$$.next(s);
+              break
+            }
+            case"DeleteRestrictionPacket": {
+              c.events._onBufferedDeleteRestrictionPacket$$.next(s);
+              break
+            }
+          }
+        }
+      })).subscribe();
+    return () => {
+      l.unsubscribe()
+    }
+  }
+
+  function Ai(c) {
+    const e = f.merge(c.webSocketRoomBridge.events._onUpdateRoomPacket$.pipe(f.map(h => ({...h, type: "UpdateRoomPacket"})))),
+      t = () => f.filter(h => {
+        const k = c.state.roomTimeframe.commence;
+        return h.timeframe.complete > k
+      }), o = () => f.map(h => {
+        const k = c.state.roomTimeframe.commence, b = c.state.roomTimeframe.complete, S = h.timeframe.commence, me = h.timeframe.complete,
+          ye = S <= b && k <= me;
+        return {...h, timeConflicted: ye}
+      });
+
+    function i() {
+      return function (h) {
+        return h.pipe(f.mergeMap(k => {
+          if (!k.timeConflicted) return f.of(k);
+          switch (k.type) {
+            case"UpdateRoomPacket":
+              return f.of(k).pipe(f.mergeMap(() => d()), f.mergeMap(() => f.EMPTY));
+            default:
+              return f.of(k)
+          }
+        }))
+      }
+    }
+
+    const n = new f.Subject, d = () => {
+        const h = c.state.syncStatuses;
+        if (h.room === "loading") return n.next(), f.EMPTY;
+        const k = c.state.room?.id;
+        return k ? (g.runInAction(() => h.room = "loading"), f.combineLatest([n, m.Getter.asObservable(!0, c.data._serviceConnectionStatus)]).pipe(f.map(b => b[1]), f.switchMap(b => b === "connected" ? c.roomService.selectRoomsById$([k]).pipe(f.map(S => S[0])) : f.EMPTY), f.tap({
+          next: b => g.runInAction(() => c.state.room = b),
+          complete: () => g.runInAction(() => h.room = "idle")
+        }))) : (g.runInAction(() => h.room = "idle"), f.EMPTY)
+      }, l = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(h => h === "ready")),
+      r = m.Getter.asObservable(!0, c.data.status).pipe(f.filter(h => h !== "ready")),
+      s = f.merge(e.pipe(f.switchMap(h => c.data.status.val() === "ready" ? f.of(h).pipe(t(), o(), i()) : f.EMPTY)), e.pipe(f.bufferToggle(r, () => l), f.switchMap(h => f.from(h).pipe(t(), o(), i())), f.tap({
+        next: h => {
+          console.log(`%c Packet from buffer (user: ${c.userModule.data.clientNickname.val()})`, "background: black; color: orange; padding: 2px"), console.log(h)
+        }
+      }))).pipe(f.tap({
+        next: h => {
+          switch (h.type) {
+            case"UpdateRoomPacket": {
+              c.events._onBufferedUpdateRoomPacket$$.next(h);
+              break
+            }
+          }
+        }
+      })).subscribe();
+    return () => {
+      s.unsubscribe()
+    }
+  }
+
+  class Vi extends m.Service {
+    constructor(e) {
+      super("https://room." + e.userModule.data._host.val(), Kn, e.userModule.data._token)
+    }
+
+    createRestriction$(e, t, o, i, n = "") {
+      const d = {userId: t, roomId: e, reason: n, kind: o, duration: i};
+      return this.sendRequest(this.service.create, d)
+    }
+
+    removeRestriction$(e) {
+      const t = {id: e};
+      return this.sendRequest(this.service.delete, t)
+    }
+  }
+
+  function zi(c) {
+    return c.transport.events._onMessage(e => {
+      switch (e.name) {
+        case we.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, we);
+          c.events._onEnterRoomPacket$$.next(t);
+          break
+        }
+        case Te.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Te);
+          c.events._onLeaveRoomPacket$$.next(t);
+          break
+        }
+        case Re.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Re);
+          c.events._onUpdateRoomPacket$$.next(t);
+          break
+        }
+        case be.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, be);
+          c.events._onCreateRoomPacket$$.next(t);
+          break
+        }
+        case $e.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, $e);
+          c.events._onDeleteRoomPacket$$.next(t);
+          break
+        }
+        case ve.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, ve);
+          c.events._onInvokeRoomActionPacket$$.next(t);
+          break
+        }
+        case Ue.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Ue);
+          c.events._onCreateMemberPacket$$.next(t);
+          break
+        }
+        case Be.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Be);
+          c.events._onDeleteMemberPacket$$.next(t);
+          break
+        }
+        case We.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, We);
+          c.events._onUpdateMemberPacket$$.next(t);
+          break
+        }
+        case Ne.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Ne);
+          c.events._onKickMemberPacket$$.next(t);
+          break
+        }
+        case Pe.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Pe);
+          c.events._onCreateRestrictionPacket$$.next(t);
+          break
+        }
+        case Fe.typeName: {
+          const t = c.transport.actions._deserializeMessage(e, Fe);
+          c.events._onDeleteRestrictionPacket$$.next(t);
+          break
+        }
+      }
+    })
+  }
+
+  class xi extends m.Bridge {
+    constructor(e) {
+      super({
+        name: "WebSocketRoomBridge", transport: e,
+        events: Qi, actions: Gi
+      }), this.unlisteners.set("messagesHandlers", zi(this))
+    }
+  }
+
+  class Qi extends m.BridgeEvents {
+    constructor(e) {
+      super(e), this._onEnterRoomPacket$$ = new f.Subject, this._onLeaveRoomPacket$$ = new f.Subject, this._onUpdateRoomPacket$$ = new f.Subject, this._onInvokeRoomActionPacket$$ = new f.Subject, this._onUpdateMemberPacket$$ = new f.Subject, this._onKickMemberPacket$$ = new f.Subject, this._onCreateRestrictionPacket$$ = new f.Subject, this._onDeleteRestrictionPacket$$ = new f.Subject, this._onCreateRoomPacket$$ = new f.Subject, this._onDeleteRoomPacket$$ = new f.Subject, this._onCreateMemberPacket$$ = new f.Subject, this._onDeleteMemberPacket$$ = new f.Subject, this._onEnterRoomPacket$ = this._onEnterRoomPacket$$.asObservable(), this._onLeaveRoomPacket$ = this._onLeaveRoomPacket$$.asObservable(), this._onUpdateRoomPacket$ = this._onUpdateRoomPacket$$.asObservable(), this._onInvokeRoomActionPacket$ = this._onInvokeRoomActionPacket$$.asObservable(), this._onUpdateMemberPacket$ = this._onUpdateMemberPacket$$.asObservable(), this._onKickMemberPacket$ = this._onKickMemberPacket$$.asObservable(), this._onCreateRestrictionPacket$ = this._onCreateRestrictionPacket$$.asObservable(), this._onDeleteRestrictionPacket$ = this._onDeleteRestrictionPacket$$.asObservable()
+    }
+  }
+
+  class Gi extends m.BridgeActions {
+    constructor(e) {
+      super(e)
+    }
+
+    async _sendInvokeRoomActionPacket(e) {
+      const t = on.create();
+      return t.data = e.data, t.name = e.name, this.parent.transport.actions._sendPacket(t)
+    }
+
+    async _sendEnterRoomPacket(e) {
+      const t = Zt.create();
+      return t.id = e.id, t.override = e.override, this.parent.transport.actions._sendPacket(t)
+    }
+
+    async _sendLeaveRoomPacket(e) {
+      const t = tn.create();
+      return t.id = e, this.parent.transport.actions._sendPacket(t)
+    }
+  }
+
+  function Ki(c) {
+    return new xi(c)
+  }
+
+  const Yi = {
+    serviceConnectionStatus: "disconnected",
+    moduleStatus: "idle",
+    syncStatuses: {room: "idle", members: "idle", restrictions: "idle"}
+  };
+
+  class Ji extends m.Module {
+    constructor(e) {
+      super({
+        beforeSuper: t => {
+          t.userModule = e.userModule, t.webSocketModule = e.webSocketModule, t.webSocketRoomBridge = Ki(e.webSocketModule)
+        }, name: "Room", initialState: Yi, config: void 0, data: Di, events: Li, actions: Si, statePriority: {}
+      }), this.args = e, window.zdkLatestModules ? window.zdkLatestModules[this.name] = this : window.zdkLatestModules = {[this.name]: this}, this.roomService = new Ci(this), this.roomMemberService = new qi(this), this.roomRestrictionsService = new Vi(this), this.unlisteners.set("handleQueuedPackets", Oi(this)), this.unlisteners.set("membersSyncQueue", Ei(this)), this.unlisteners.set("restrictionsSyncQueue", ji(this)), this.unlisteners.set("roomSyncQueue", Ai(this)), this.unlisteners.set("initRoomReconnection", Hi(this))
+    }
+  }
+
+  function Xi(c) {
+    return new Ji(c)
+  }
+
+  return $.RoomConnections_Entities = lt, $.RoomConnections_Enums = nt, $.RoomConnections_Packets = ii, $.RoomConnections_Procedures = di, $.RoomConnections_Services = X, $.RoomConnections_ServicesClient = pi, $.RoomMembers_Entities = bt, $.RoomServer_Entities = Nt, $.RoomStreams_Entities = yt, $.RoomStreams_Enums = ct, $.RoomStreams_Packets = wi, $.RoomStreams_Procedures = _i, $.RoomStreams_Services = Z, $.RoomStreams_ServicesClient = Ii, $.createRoom = Xi, Object.defineProperty($, Symbol.toStringTag, {value: "Module"}), $
+}({}, core, core.rxjs, core.protobuf_ts_runtime, chats, core.protobuf_ts_runtime_rpc, core.mobx);

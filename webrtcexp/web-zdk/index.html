@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>ZDK</title>
-  <script crossorigin>
+  <script>
       window.onerror = function (message, file, line, col, error) {
          const errMsg = `${message} (${file}:${line}:${col})`;
          window.webkit.messageHandlers.coreHandler.postMessage({name: "error", data: errMsg});
@@ -17,8 +17,8 @@
   <script type="text/javascript" src="./lib/core/index.iife.js"></script>
   <script type="text/javascript" src="./lib/user/index.iife.js"></script>
   <script type="text/javascript" src="./lib/webSocket/index.iife.js"></script>
-  <script type="text/javascript" src="./lib/room/index.iife.js"></script>
   <script type="text/javascript" src="./lib/chats/index.iife.js"></script>
+  <script type="text/javascript" src="./lib/room/index.iife.js"></script>
   <script type="text/javascript" src="./lib/roomChat/index.iife.js"></script>
   <script type="text/javascript" src="./lib/conferenceProxy/index.iife.js"></script>
   <script>

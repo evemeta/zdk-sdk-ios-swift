@@ -15,7 +15,7 @@ import os
 
 internal let defaultIceServers = ["stun:stun.l.google.com:19302"]
 
-func createDefaultPeerConnection(device: Device, iceServers: [String]) -> RTCPeerConnection {
+func createDefaultPeerConnection(device: DeviceModule, iceServers: [String]) -> RTCPeerConnection {
     let config = RTCConfiguration()
     config.iceServers = [RTCIceServer(urlStrings: iceServers)]
     config.sdpSemantics = .unifiedPlan
@@ -50,7 +50,7 @@ class CorePeerConnection: NSObject {
     let concurrentQueue = DispatchQueue(label: "concurrent", qos: .default, attributes: [.concurrent])
     let packetHandler = CorePacketHandler()
     
-    let websocket: _InternalWebSocket
+    let websocket: _InternalWebSocketModule
     let data: ConferenceData
     let peerConnection: RTCPeerConnection
     let serverDataChannel: RTCDataChannel
@@ -86,7 +86,7 @@ class CorePeerConnection: NSObject {
         }
     }
     
-    init(websocket: _InternalWebSocket, peerConnection: RTCPeerConnection, roomId: String, data: ConferenceData) {
+    init(websocket: _InternalWebSocketModule, peerConnection: RTCPeerConnection, roomId: String, data: ConferenceData) {
         self.websocket = websocket
         self.peerConnection = peerConnection
         self.roomId = roomId

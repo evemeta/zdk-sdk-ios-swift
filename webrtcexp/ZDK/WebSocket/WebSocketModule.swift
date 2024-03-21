@@ -22,27 +22,27 @@ public enum WebSockerError: Error {
     case ackError(error: String)
 }
 
-func createWebSocket(core: Core, user: User) -> WebSocket {
-    return WKWebViewWebSocket(core: core)
+func createWebSocketModule(core: CoreModule, user: UserModule) -> WebSocketModule {
+    return WKWebViewWebSocketModule(core: core)
 }
 
 public protocol WebSocketData {
     var status: ReadOnlyCurrentValueSubject<TransportStatus, Never> { get }
 }
 
-public protocol WebSocket {
+public protocol WebSocketModule {
     var data: WebSocketData { get }
     var actions: WebSocketActions { get }
     //    func attach(_ webview: WKWebView) throws
 }
 
-protocol _InternalWebSocket: WebSocket{
+protocol _InternalWebSocketModule: WebSocketModule{
     func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
 }
 
 
-class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
+class WKWebViewWebSocketModule: Module<WebSocketEvents>, _InternalWebSocketModule {
     
     let wsph: WebSocketPacketHandler
     let nws: NativeWebSocketBridge
@@ -57,13 +57,13 @@ class WKWebViewWebSocket: Module<WebSocketEvents>, _InternalWebSocket {
         }
     }
     
-    init(core: Core){
+    init(core: CoreModule){
         print("WKWebViewWebSocket:init")
         self.wsph = WebSocketPacketHandler()
         self._data._status.value = .idle
         
-        self.nws = NativeWebSocketBridge(webview: (core as! WebViewCore).webview)
-        self.wvmh = WebViewMessageHandler(webview: (core as! WebViewCore).webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
+        self.nws = NativeWebSocketBridge(webview: (core as! WebViewCoreModule).webview)
+        self.wvmh = WebViewMessageHandler(webview: (core as! WebViewCoreModule).webview, data: self._data, onAcknowledgePacket: self.onAcknowledgePacket, messageHandlerFunc: self.wsph.handleIncomingPacket)
     }
     
     func addPacketHandler<T : SwiftProtobuf.Message>(_ handlerFunc: @escaping (T) -> ()) -> AnyCancellable {

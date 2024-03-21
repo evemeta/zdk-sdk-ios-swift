@@ -10,23 +10,23 @@ import Combine
 import zdkpb
 import WebRTC
 
-extension _Conference {
+extension _ConferenceModule {
     
     func startMembersWithMediaManager(){
         MembersWithMediaManager.start(conference: self).sink { completion in
-            _Conference.logger.debug("!!£@@@@!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-            _Conference.logger.debug("TrackManager completion ->")
+            _ConferenceModule.logger.debug("!!£@@@@!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+            _ConferenceModule.logger.debug("TrackManager completion ->")
             switch completion{
             case .finished:
-                _Conference.logger.debug("TrackManager finished")
+                _ConferenceModule.logger.debug("TrackManager finished")
                 break
             case .failure(let error):
-                _Conference.logger.debug("TrackManager finished with failure \(error)")
+                _ConferenceModule.logger.debug("TrackManager finished with failure \(error)")
                 break
             }
         } receiveValue: { membersWithMedia in
             self.data.membersWithMedia = membersWithMedia
-            _Conference.logger.debug("TrackManager receiveValue!!!!!!!!!!")
+            _ConferenceModule.logger.debug("TrackManager receiveValue!!!!!!!!!!")
         }.store(in: &self.cancellableSet)
         
         self.data.streams.sink { completion in
@@ -38,7 +38,7 @@ extension _Conference {
 }
 
 class MembersWithMediaManager {
-    static func start(conference: _Conference) -> AnyPublisher<[MemberWithMedia], Never> {
+    static func start(conference: _ConferenceModule) -> AnyPublisher<[MemberWithMedia], Never> {
         let localTracksPublisher = Publishers.CombineLatest(conference.device.data.$localAudioTrack, conference.device.data.$localVideoTrack)
             .map {
                 return $0

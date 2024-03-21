@@ -164,7 +164,8 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
         }
     }
     
-    fileprivate func close(instanceNumber: Int){
+    fileprivate func close(instanceNumber: Int, hadError: Bool = false){
+        print("CLOSED WS CONN")
         guard let wsInstance = self.instanceMap[instanceNumber] else { return }
         wsInstance.cancel()
         self.instanceMap.removeValue(forKey: instanceNumber)
@@ -173,10 +174,10 @@ class NativeWebSocketBridge: NSObject, WKScriptMessageHandler {
             wsInstance.readyState = 2;
             window.wsInstancesMap.delete(instanceNumber);
             wsInstance.readyState = 3;
-            wsInstance.onclose({code: 1, reason: "", wasClean: true});
+            wsInstance.onclose({code: 0, reason: "", wasClean: !hadError});
         """
         Task{
-            try await self.webview.callAsyncJavaScript(call, arguments: ["instanceNumber": instanceNumber], contentWorld: .page)
+            try await self.webview.callAsyncJavaScript(call, arguments: ["instanceNumber": instanceNumber, "hadError": hadError], contentWorld: .page)
         }
     }
     

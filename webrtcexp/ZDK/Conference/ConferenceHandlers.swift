@@ -8,7 +8,7 @@
 import Foundation
 import zdkpb
 
-extension _Conference {
+extension _ConferenceModule {
     func setupHandlers(){
         [
             self.websocket.addPacketHandler(self.handleSfuIceCandidatePacket),
@@ -21,6 +21,7 @@ extension _Conference {
             self.websocket.addPacketHandler(self.handleRoomConnectionCreatePacket),
             self.websocket.addPacketHandler(self.handleRoomConnectionUpdatePacket),
             self.websocket.addPacketHandler(self.handleRoomConnectionDeletePacket),
+            self.websocket.addPacketHandler(self.handleKickMemberPacket),
         ].forEach { $0.store(in: &cancellableSet) }
     }
     
@@ -35,8 +36,7 @@ extension _Conference {
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
-        self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .unknown, connections: self.data.conferenceSyncStatuses.connections)
-        //(self.actions as! _ConferenceActions).connect()
+        self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .unknown, connections: .unknown)
     }
     
     private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
@@ -49,7 +49,7 @@ extension _Conference {
             sender.close()
             self.data.sender = nil
         }
-
+        
         self.data.streams.value = []
         self.data.connections.value = []
     }
@@ -76,5 +76,10 @@ extension _Conference {
     
     private func handleRoomConnectionDeletePacket(_ packet: Room_Connections_Public_Server_V1_DeleteConnectionPacket){
         self.data.connectionPackets.send(.delete(packet))
+    }
+    
+    private func handleKickMemberPacket(_ packet: Room_Members_Public_Server_V1_KickMemberPacket){
+        self.connectionsManager.handleMemberKick(userId: packet.userID)
+        self.streamsManager.handleMemberKick(userId: packet.userID)
     }
 }

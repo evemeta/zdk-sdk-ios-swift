@@ -11,14 +11,12 @@ import WebRTC
 import zdkpb
 
 struct ContentView: View {
-//    private let websocket: WebSocket
-//    private let device: Device
-//    private let conference: Conference
-//    private let user: User
-//    private let room: Room
-//    private let chat: Chat
-//    private var wv: WebView
-
+    private let websocket: WebSocketModule
+    private let device: DeviceModule
+    private let conference: ConferenceModule
+    private let user: UserModule
+    private let room: RoomModule
+    
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
@@ -36,14 +34,13 @@ struct ContentView: View {
     @State var membersWithMedia: [MemberWithMedia] = []
     @State var roomChatId: String? = nil
 
-//    init(_ websocket: WebSocket, _ device: Device, _ conference: Conference, _ user: User, _ room: Room, _ chat: Chat) {
-//        self.websocket = websocket
-//        self.device = device
-//        self.conference = conference
-//        self.user = user
-//        self.room = room
-//        self.chat = chat
-//    }
+    init(_ websocket: WebSocketModule, _ device: DeviceModule, _ conference: ConferenceModule, _ user: UserModule, _ room: RoomModule) {
+        self.websocket = websocket
+        self.device = device
+        self.conference = conference
+        self.user = user
+        self.room = room
+    }
 
     var conferenceStatuses: some View {
         HStack{
@@ -54,7 +51,7 @@ struct ContentView: View {
             Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
         }
     }
-
+    
 
     var camButtons: some View {
         HStack{
@@ -88,7 +85,7 @@ struct ContentView: View {
             }
         }
     }
-
+    
     var micButtons: some View {
         HStack{
             localAudioTrack == nil ? Button("mic on"){
@@ -120,7 +117,7 @@ struct ContentView: View {
                             .foregroundStyle(.tint)
                     }
                 }.frame(width: 150)
-
+                
                 VStack(alignment: .leading){
                     Text("User ID: \(member.member.userID)")
                     Text("Video Status: \(member.video.status.rawValue)")
@@ -173,10 +170,6 @@ struct ContentView: View {
                 Text("MODULE STATUS: \(wsStatus.rawValue)").onReceive(websocket.data.status.receive(on: DispatchQueue.main)){ x in self.wsStatus = x}
                 Text("---- Room ----")
                 Text("MODULE STATUS: \(roomStatus.rawValue)").onReceive(room.data.$status.receive(on: DispatchQueue.main)){ x in self.roomStatus = x}
-                Text("---- CHATS ----")
-                Text("MODULE STATUS: \(chatsIds.count)").onReceive(chat.data.chatsIds.receive(on: DispatchQueue.main)){ x in self.chatsIds = x}
-                Text("---- ROOM CHAT ID ----")
-                Text("MODULE STATUS: \((roomChatId != nil ? roomChatId! : ""))").onReceive(roomChat.data.chatId.receive(on: DispatchQueue.main)){ x in self.roomChatId = x}
                 TextField("Enter roomId", text: $roomId)
                     .disableAutocorrection(true)
                     .border(.secondary)
@@ -185,7 +178,7 @@ struct ContentView: View {
                     Button("join") {
                         Task<Void, Never> {
                             do {
-                                try await room.actions.joinRoom(roomId: self.roomId)
+                                try await self.room.actions.joinRoom(roomId: self.roomId)
                             } catch {
                                 printError("failed to join to room: \(error)")
                             }
@@ -194,7 +187,7 @@ struct ContentView: View {
                     Button("leave", role: .cancel) {
                         Task<Void, Never> {
                             do {
-                                try await room.actions.leaveRoom()
+                                try await self.room.actions.leaveRoom()
                             } catch {
                                 printError("failed to leave room: \(error)")
                             }
@@ -230,13 +223,12 @@ struct ContentView: View {
 
     func activateDemo() async throws {
         let token = try await getToken()
-        try await user.actions.open(token: token)
-        try await websocket.actions.open()
-        try await room.actions.joinRoom(roomId: self.roomId)
-//        try await chat.actions.joinChat(chatId: "0876250e-f3e1-4ba8-9754-bd43e6b6b80a")
+        try await self.user.actions.open(token: token)
+        try await self.websocket.actions.open()
+        try await self.room.actions.joinRoom(roomId: self.roomId)
         //print("joined room!")
     }
-
+    
     func printError(_ msg: String) {
         print(msg)
         errorMessage = msg

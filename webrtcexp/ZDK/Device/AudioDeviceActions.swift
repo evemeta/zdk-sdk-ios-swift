@@ -31,6 +31,8 @@ public struct AudioConstraints {
 }
 
 public protocol AudioDeviceActions {
+    func setSpeaker(speakerType: SpeakerType) throws
+    func setMicrophone(microphoneId: String) throws
     func muteMic()
     func unmuteMic()
     func turnOffMic()
@@ -45,6 +47,35 @@ extension _DeviceActions: AudioDeviceActions {
     private func createLocalAudioTrack(constraints: AudioConstraints = AudioConstraints()) -> RTCAudioTrack {
         let audioSource = self.parent.data.factory.audioSource(with: constraints.toRTCMediaConstraints())
         return self.parent.data.factory.audioTrack(with: audioSource, trackId: "zdk_audio_track_01")
+    }
+    
+    public func setMicrophone(microphoneId: String) throws {
+        if self.parent.data.selectedMicrophone?.deviceId == microphoneId {
+            return
+        }
+        
+        let microphone = self.parent.data.availableMicrophones.first { microphone in
+            microphone.deviceId == microphoneId
+        }
+        
+        guard let microphone = microphone else { throw DeviceError.deviceNotFound }
+        
+        let oldDevice = self.parent.data.selectedMicrophone
+        self.parent.data.selectedMicrophone = microphone
+        self.parent.updateAudioSession()
+        
+        self.parent.events.forEach { delegate in
+            delegate.onMicrophoneDeviceChange(oldDevice: oldDevice, currentDevice: self.parent.data.selectedMicrophone!, changedBySystem: false)
+        }
+    }
+    
+    public func setSpeaker(speakerType: SpeakerType) throws {
+        if self.parent.data.customAudioDevice != nil {
+            throw DeviceError.notSupportedWithCustomAudioDevice
+        }
+        
+        self.parent.data.selectedSpeaker = speakerType
+        (self.parent as! _DeviceModule).updateAudioSession()
     }
     
     public func muteMic(){
@@ -81,6 +112,8 @@ extension _DeviceActions: AudioDeviceActions {
         self.parent.data.localAudioTrack = audioTrack
         self.parent.data.localMediaStream.addAudioTrack(audioTrack)
         print("turnOnMic done")
+        
+        try self.setMicrophone(microphoneId: self.parent._data.availableMicrophones.first!.deviceId)
     }
     
     public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), onCompletion: @escaping (Result<Void, Error>) -> Void){

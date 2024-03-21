@@ -30,8 +30,8 @@ internal class ReceiverPeerConnection: CorePeerConnection {
     }
     internal static let _logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: ReceiverPeerConnection.self))
     
-    let device: Device
-    let room: Room
+    let device: DeviceModule
+    let room: RoomModule
     
     var unusedTranscivers: [RTCRtpMediaType:[RTCRtpTransceiver]] = [
         .audio: [],
@@ -61,7 +61,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         }
     }
     
-    init(websocket: _InternalWebSocket, device: Device, room: Room, iceServers: [String] = defaultIceServers, data: ConferenceData){
+    init(websocket: _InternalWebSocketModule, device: DeviceModule, room: RoomModule, iceServers: [String] = defaultIceServers, data: ConferenceData){
         
         let peerConnection = createDefaultPeerConnection(device: device, iceServers: iceServers)
         let transceiverInit = RTCRtpTransceiverInit()

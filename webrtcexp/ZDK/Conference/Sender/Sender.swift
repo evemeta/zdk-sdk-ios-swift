@@ -20,7 +20,7 @@ internal class SenderPeerConnection: CorePeerConnection {
     }
     internal static let _logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: SenderPeerConnection.self))
     
-    internal let device: Device
+    internal let device: DeviceModule
     internal let cameraTransceiver: RTCRtpTransceiver
     internal let microphoneTransceiver: RTCRtpTransceiver
     internal let streamsService: StreamsService
@@ -45,7 +45,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         }
     }
     
-    init(websocket: _InternalWebSocket, device: Device, iceServers: [String] = defaultIceServers, streamsService: StreamsService, data: ConferenceData){
+    init(websocket: _InternalWebSocketModule, device: DeviceModule, iceServers: [String] = defaultIceServers, streamsService: StreamsService, data: ConferenceData){
         self.device = device
         self.streamsService = streamsService
         
@@ -54,6 +54,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         transceiverInit.direction = .sendOnly
         self.cameraTransceiver = peerConnection.addTransceiver(of: .video, init: transceiverInit)!
         self.microphoneTransceiver = peerConnection.addTransceiver(of: .audio, init: transceiverInit)!
+        
         
         self.cameraTransceiver.sender.parameters.encodings[0].maxBitrateBps = (data.maxCameraSenderBitrate) as NSNumber
         super.init(websocket: websocket, peerConnection: peerConnection, roomId: data.roomData.roomId!, data: data)
@@ -84,6 +85,7 @@ internal class SenderPeerConnection: CorePeerConnection {
         
         return RTCSessionDescription(type: description.type, sdp: sdp.toSDP())
     }
+    
     
     private func handleNoDataPacket(_ packet: Sfu_Public_Server_V1_NoDataPacket) {
         

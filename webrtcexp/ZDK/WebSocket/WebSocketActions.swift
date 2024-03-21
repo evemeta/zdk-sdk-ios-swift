@@ -16,17 +16,19 @@ public protocol WebSocketActions {
 }
 
 class _WebSocketActions: WebSocketActions {
-    let parent: WKWebViewWebSocket
+    let parent: WKWebViewWebSocketModule
     
-    init(parent: WKWebViewWebSocket) {
+    init(parent: WKWebViewWebSocketModule) {
         self.parent = parent
     }
     
     func open() async throws {
-        if self.parent._data.status.value == .connected {
+        let currentStatus = self.parent._data.status.value
+        if currentStatus == .connected || currentStatus == .loading {
             throw WebSockerError.alreadyOpened
         }
         
+        self.parent._data._status.value = .loading
         let sendCall = """
                 try {
                   await window.wsModuleInstance.actions.open();

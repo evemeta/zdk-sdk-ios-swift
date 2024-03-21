@@ -8,22 +8,21 @@
 import SwiftUI
 import Combine
 
-func createDeviceClass() -> Device {
+func createDeviceClass() -> DeviceModule {
     do {
-        return try createDevice();
+        return try createDeviceModule();
     } catch {
         fatalError("failed to init device module")
     }
 }
 
-let zdk: ZDK = ZDK(host: "dev.zu.casa")
-let user: User = zdk.user
-let websocket: WebSocket = zdk.websocket
-let room: Room = zdk.room
-let device: Device = zdk.device
-let conference: Conference = zdk.conference
-let chat: Chat = zdk.chat
-let roomChat: RoomChat = zdk.roomChat
+let core: CoreModule = createCoreModule(host: "dev.zu.casa")
+let user: UserModule = createUserModule(core: core)
+let websocket: WebSocketModule = createWebSocketModule(core: core, user: user)
+let room: RoomModule = createRoomModule(core: core, websocket: websocket, user: user)
+let deviceM: DeviceModule = createDeviceClass()
+let conference: ConferenceModule = createConferenceModule(core: core, websocket: websocket, device: deviceM, user: user, room: room)
+
 
 @main
 struct webrtcexpApp: App {
