@@ -13,7 +13,6 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
     private let data: ChatData
     private let js = """
-    console.log("dupa");
     let chatsListeners = []
     
     window.chatModuleInstance = chats.createChats({
@@ -28,52 +27,45 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
       console.log(chatIds);
       chatHandler.postMessage({ name: "chatsIds", data: chatIds.map(val => val)});
 
-      console.log(chatsListeners);
+      chatsListeners.forEach(l => l())
       chatsListeners = [];
       chatsListeners = chatIds.map(chatId => {
         chatHandler.postMessage({ name: "chatId", data: chatId })
-        const chatStatusSub = window.chatModuleInstance.data.getChatStatus(chatId);
-        chatStatusSub.onAutoChange((value) => {
+        const chatStatusSub = window.chatModuleInstance.data.getChatStatus(chatId).onAutoChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "chatStatus", data: {[chatId]: value}});
           }
         });
-        const chatMembersSub = window.chatModuleInstance.data.getChatMembersAmount(chatId);
-        chatMembersSub.onChange((value) => {
+        const chatMembersSub = window.chatModuleInstance.data.getChatMembersAmount(chatId).onChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "chatMembers", data: {[chatId]: String(value)}});
           }
         });
 
-        const chatMessagesSub = window.chatModuleInstance.data.getChatMessages(chatId);
-        chatMessagesSub.onChange((value) => {
+        const chatMessagesSub = window.chatModuleInstance.data.getChatMessages(chatId).onChange((value) => {
             chatHandler.postMessage({ name: "chatMessages", data: {[chatId]: (value ?? [])}});
         });
 
-        const chatMetadataSub = window.chatModuleInstance.data.getChatMetadata(chatId);
-        chatMetadataSub.onChange((value) => {
+        const chatMetadataSub = window.chatModuleInstance.data.getChatMetadata(chatId).onChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "chatMetadata", data: value});
           }
         });
 
 
-        const chatSyncStatusesSub = window.chatModuleInstance.data.getChatSyncStatuses(chatId);
-        chatSyncStatusesSub.onChange((value) => {
+        const chatSyncStatusesSub = window.chatModuleInstance.data.getChatSyncStatuses(chatId).onChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "chatSyncStatuses", data: {[chatId]: value}});
           }
         });
 
-        const clientChatMemberMetadataSub = window.chatModuleInstance.data.getClientChatMemberMetadata(chatId);
-        clientChatMemberMetadataSub.onChange((value) => {
+        const clientChatMemberMetadataSub = window.chatModuleInstance.data.getClientChatMemberMetadata(chatId).onChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "clientChatMemberMetadata", data: {[chatId]: value}});
           }
         });
 
-        const clientChatMemberRestrictionsSub = window.chatModuleInstance.data.getClientChatMemberRestrictions(chatId);
-        clientChatMemberRestrictionsSub.onChange((value) => {
+        const clientChatMemberRestrictionsSub = window.chatModuleInstance.data.getClientChatMemberRestrictions(chatId).onChange((value) => {
           if(!!chatId && !!value) {
             chatHandler.postMessage({ name: "clientChatMemberRestrictions", data: {[chatId]: value}});
           }
