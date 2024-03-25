@@ -62,7 +62,7 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
         self.setupHandlers()
         
         self.startMembersWithMediaManager()
-        self.startConnectionManager()
+        //self.startConnectionManager()
         self.startStreamsManager()
         self.startConnectionsManager()
     }
