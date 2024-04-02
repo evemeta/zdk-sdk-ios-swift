@@ -38,7 +38,6 @@ class WebViewCoreModule: CoreModule {
     private var onWebViewAttach: [(WKWebView) -> ()] = []
     
     init(host: String) {
-        let clock = ContinuousClock()
         let webConfiguration = WKWebViewConfiguration()
         webConfiguration.setValue(true, forKey: "_allowUniversalAccessFromFileURLs")
         self._data = CoreData(host: host)

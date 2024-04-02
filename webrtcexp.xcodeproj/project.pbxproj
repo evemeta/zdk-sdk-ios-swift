@@ -10,6 +10,7 @@
 		5E0277642B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */; };
 		5E088A2B2B448AD300DAC8F8 /* Transceivers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */; };
 		5E088A2D2B449D3400DAC8F8 /* CombineEmptySink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */; };
+		5E09A2602BAC928D00FFC3B3 /* ConferenceStreamTrackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E09A25F2BAC928D00FFC3B3 /* ConferenceStreamTrackManager.swift */; };
 		5E1A7D302B4459930000CCCF /* SubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */; };
 		5E2766C92BA48EB500EA5182 /* CombineCBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2766C82BA48EB500EA5182 /* CombineCBuffer.swift */; };
 		5E2766CC2BA4CC6100EA5182 /* Nanoseconds in Frameworks */ = {isa = PBXBuildFile; productRef = 5E2766CB2BA4CC6100EA5182 /* Nanoseconds */; };
@@ -32,6 +33,7 @@
 		5E51CEA12B3B4FD000B9C86A /* StreamTrackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E51CEA02B3B4FD000B9C86A /* StreamTrackManager.swift */; };
 		5E51CEA42B3C68AD00B9C86A /* CombineExt in Frameworks */ = {isa = PBXBuildFile; productRef = 5E51CEA32B3C68AD00B9C86A /* CombineExt */; };
 		5E5594D02B27986700F8E486 /* SDP.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5594CF2B27986700F8E486 /* SDP.swift */; };
+		5E65280D2BB5D5F200DDE872 /* TrackInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E65280C2BB5D5F200DDE872 /* TrackInfo.swift */; };
 		5E6B5B2A2B29E9FF00C3909C /* CombineAsync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */; };
 		5E6B5B2F2B2A00A200C3909C /* DataCompression in Frameworks */ = {isa = PBXBuildFile; productRef = 5E6B5B2E2B2A00A200C3909C /* DataCompression */; };
 		5E6B5B312B2A033900C3909C /* RTCExt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E6B5B302B2A033900C3909C /* RTCExt.swift */; };
@@ -48,7 +50,10 @@
 		5E76B6092B8F566F0036D2A4 /* ConferenceConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E76B6082B8F566F0036D2A4 /* ConferenceConnectionManager.swift */; };
 		5E76B60B2B922DA10036D2A4 /* ConferenceStreamsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E76B60A2B922DA10036D2A4 /* ConferenceStreamsManager.swift */; };
 		5E96D1552B3DCCA2004B0292 /* Receiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E96D1542B3DCCA2004B0292 /* Receiver.swift */; };
-		5EB7A07D2BA9EEA7000E2F1D /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 5EB7A07C2BA9EEA7000E2F1D /* WebRTC */; };
+		5EB07CB82BBC2A9800A62BB6 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB07CB72BBC2A9800A62BB6 /* Speaker.swift */; };
+		5EB07CBA2BBC328A00A62BB6 /* ConferenceSpeakersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB07CB92BBC328A00A62BB6 /* ConferenceSpeakersManager.swift */; };
+		5EB07CBC2BBC37E700A62BB6 /* MemberView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB07CBB2BBC37E700A62BB6 /* MemberView.swift */; };
+		5EB07CBE2BBC4E8500A62BB6 /* TrackSizeRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB07CBD2BBC4E8500A62BB6 /* TrackSizeRepository.swift */; };
 		5EB7A0802BA9EFFB000E2F1D /* AUAudioUnitRTCAudioDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB7A07F2BA9EFFB000E2F1D /* AUAudioUnitRTCAudioDevice.swift */; };
 		5EB7A0822BA9F232000E2F1D /* AudioSessionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB7A0812BA9F232000E2F1D /* AudioSessionHandler.swift */; };
 		5EBF5EFA2B6AE6E1007D7A7A /* UserModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EBF5EF92B6AE6E1007D7A7A /* UserModule.swift */; };
@@ -69,6 +74,7 @@
 		5EC2C5302B17885E003F360A /* zdkpb in Frameworks */ = {isa = PBXBuildFile; productRef = 5EC2C52F2B17885E003F360A /* zdkpb */; };
 		5EC2C5332B18A83F003F360A /* ConferenceModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5322B18A83F003F360A /* ConferenceModule.swift */; };
 		5EC2C5352B18BDA1003F360A /* WebSocketModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC2C5342B18BDA1003F360A /* WebSocketModule.swift */; };
+		5EC49D8A2BB2F4B400493638 /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = 5EC49D892BB2F4B400493638 /* WebRTC */; };
 		5EDB164F2B9A2BB900B22E78 /* web-zdk in Resources */ = {isa = PBXBuildFile; fileRef = 5EDB164E2B9A2BB900B22E78 /* web-zdk */; };
 		5EE7BA922B1A21200028EB3B /* DeviceModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE7BA912B1A21200028EB3B /* DeviceModule.swift */; };
 		5EF3C53E2B86397E007F06D0 /* BlockedMembersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EF3C53D2B86397E007F06D0 /* BlockedMembersView.swift */; };
@@ -95,6 +101,8 @@
 		5E0277632B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadOnlyCurrentValueSubject.swift; sourceTree = "<group>"; };
 		5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transceivers.swift; sourceTree = "<group>"; };
 		5E088A2C2B449D3400DAC8F8 /* CombineEmptySink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineEmptySink.swift; sourceTree = "<group>"; };
+		5E09A25E2BAC8EE900FFC3B3 /* webrtcexpRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = webrtcexpRelease.entitlements; sourceTree = "<group>"; };
+		5E09A25F2BAC928D00FFC3B3 /* ConferenceStreamTrackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConferenceStreamTrackManager.swift; sourceTree = "<group>"; };
 		5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionManager.swift; sourceTree = "<group>"; };
 		5E2766C82BA48EB500EA5182 /* CombineCBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineCBuffer.swift; sourceTree = "<group>"; };
 		5E2766CD2BA4CDDD00EA5182 /* UnixNanoToDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnixNanoToDate.swift; sourceTree = "<group>"; };
@@ -115,6 +123,7 @@
 		5E51CE9E2B3B34C800B9C86A /* ServiceConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceConfiguration.swift; sourceTree = "<group>"; };
 		5E51CEA02B3B4FD000B9C86A /* StreamTrackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTrackManager.swift; sourceTree = "<group>"; };
 		5E5594CF2B27986700F8E486 /* SDP.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDP.swift; sourceTree = "<group>"; };
+		5E65280C2BB5D5F200DDE872 /* TrackInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackInfo.swift; sourceTree = "<group>"; };
 		5E6B5B292B29E9FF00C3909C /* CombineAsync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineAsync.swift; sourceTree = "<group>"; };
 		5E6B5B302B2A033900C3909C /* RTCExt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTCExt.swift; sourceTree = "<group>"; };
 		5E6B5B322B2A1A9900C3909C /* WebSocketPacketHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketPacketHandler.swift; sourceTree = "<group>"; };
@@ -130,6 +139,10 @@
 		5E76B6082B8F566F0036D2A4 /* ConferenceConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConferenceConnectionManager.swift; sourceTree = "<group>"; };
 		5E76B60A2B922DA10036D2A4 /* ConferenceStreamsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConferenceStreamsManager.swift; sourceTree = "<group>"; };
 		5E96D1542B3DCCA2004B0292 /* Receiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Receiver.swift; sourceTree = "<group>"; };
+		5EB07CB72BBC2A9800A62BB6 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
+		5EB07CB92BBC328A00A62BB6 /* ConferenceSpeakersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConferenceSpeakersManager.swift; sourceTree = "<group>"; };
+		5EB07CBB2BBC37E700A62BB6 /* MemberView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberView.swift; sourceTree = "<group>"; };
+		5EB07CBD2BBC4E8500A62BB6 /* TrackSizeRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackSizeRepository.swift; sourceTree = "<group>"; };
 		5EB7A07F2BA9EFFB000E2F1D /* AUAudioUnitRTCAudioDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AUAudioUnitRTCAudioDevice.swift; sourceTree = "<group>"; };
 		5EB7A0812BA9F232000E2F1D /* AudioSessionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionHandler.swift; sourceTree = "<group>"; };
 		5EBF5EF92B6AE6E1007D7A7A /* UserModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserModule.swift; sourceTree = "<group>"; };
@@ -178,7 +191,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5EB7A07D2BA9EEA7000E2F1D /* WebRTC in Frameworks */,
+				5EC49D8A2BB2F4B400493638 /* WebRTC in Frameworks */,
 				5E51CEA42B3C68AD00B9C86A /* CombineExt in Frameworks */,
 				5E2766CC2BA4CC6100EA5182 /* Nanoseconds in Frameworks */,
 				5EC2C5302B17885E003F360A /* zdkpb in Frameworks */,
@@ -300,15 +313,17 @@
 		5EC2C51F2B17847B003F360A /* webrtcexp */ = {
 			isa = PBXGroup;
 			children = (
+				5E09A25E2BAC8EE900FFC3B3 /* webrtcexpRelease.entitlements */,
 				5EDB164E2B9A2BB900B22E78 /* web-zdk */,
 				5EE7BA8C2B1A203B0028EB3B /* ZDK */,
 				5EC2C5312B17B0BD003F360A /* Info.plist */,
-				5EC2C5202B17847B003F360A /* webrtcexpApp.swift */,
-				5EC2C5222B17847B003F360A /* ContentView.swift */,
 				5EC2C5242B17847C003F360A /* Assets.xcassets */,
 				5EC2C5262B17847C003F360A /* Preview Content */,
+				5EC2C5202B17847B003F360A /* webrtcexpApp.swift */,
+				5EC2C5222B17847B003F360A /* ContentView.swift */,
 				5EF3C53D2B86397E007F06D0 /* BlockedMembersView.swift */,
 				5E49FCC22B8CE2FC005F0B92 /* AppDelegate.swift */,
+				5EB07CBB2BBC37E700A62BB6 /* MemberView.swift */,
 			);
 			path = webrtcexp;
 			sourceTree = "<group>";
@@ -367,6 +382,9 @@
 				5E76B6082B8F566F0036D2A4 /* ConferenceConnectionManager.swift */,
 				5E76B60A2B922DA10036D2A4 /* ConferenceStreamsManager.swift */,
 				5E2766D12BA9A7C800EA5182 /* ConferenceConnectionsManager.swift */,
+				5E09A25F2BAC928D00FFC3B3 /* ConferenceStreamTrackManager.swift */,
+				5EB07CB92BBC328A00A62BB6 /* ConferenceSpeakersManager.swift */,
+				5EB07CBD2BBC4E8500A62BB6 /* TrackSizeRepository.swift */,
 			);
 			path = Conference;
 			sourceTree = "<group>";
@@ -400,6 +418,7 @@
 				5E96D1542B3DCCA2004B0292 /* Receiver.swift */,
 				5E1A7D2F2B4459930000CCCF /* SubscriptionManager.swift */,
 				5E088A2A2B448AD300DAC8F8 /* Transceivers.swift */,
+				5E65280C2BB5D5F200DDE872 /* TrackInfo.swift */,
 			);
 			path = Receiver;
 			sourceTree = "<group>";
@@ -415,6 +434,7 @@
 				5E6B5B442B2B7A4200C3909C /* CorePeerConnectionHandlers.swift */,
 				5E6B5B462B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift */,
 				5E49FCC62B8E40CA005F0B92 /* CorePeerConnectionIce.swift */,
+				5EB07CB72BBC2A9800A62BB6 /* Speaker.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -448,7 +468,7 @@
 				5E6B5B2E2B2A00A200C3909C /* DataCompression */,
 				5E51CEA32B3C68AD00B9C86A /* CombineExt */,
 				5E2766CB2BA4CC6100EA5182 /* Nanoseconds */,
-				5EB7A07C2BA9EEA7000E2F1D /* WebRTC */,
+				5EC49D892BB2F4B400493638 /* WebRTC */,
 			);
 			productName = webrtcexp;
 			productReference = 5EC2C51D2B17847B003F360A /* webrtcexp.app */;
@@ -483,7 +503,7 @@
 				5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */,
 				5E51CEA22B3C68AD00B9C86A /* XCRemoteSwiftPackageReference "CombineExt" */,
 				5E2766CA2BA4CC6100EA5182 /* XCRemoteSwiftPackageReference "Nanoseconds" */,
-				5EB7A07B2BA9EEA7000E2F1D /* XCRemoteSwiftPackageReference "WebRTC" */,
+				5EC49D882BB2F4B400493638 /* XCRemoteSwiftPackageReference "webrtc-sdk-swift" */,
 			);
 			productRefGroup = 5EC2C51E2B17847B003F360A /* Products */;
 			projectDirPath = "";
@@ -515,11 +535,14 @@
 				5E2766D42BA9AA2500EA5182 /* ConnectionsService.swift in Sources */,
 				5EF3C5522B87AB37007F06D0 /* WebSocketEvents.swift in Sources */,
 				5E6B5B2A2B29E9FF00C3909C /* CombineAsync.swift in Sources */,
+				5E65280D2BB5D5F200DDE872 /* TrackInfo.swift in Sources */,
 				5EF3C53E2B86397E007F06D0 /* BlockedMembersView.swift in Sources */,
+				5EB07CBC2BBC37E700A62BB6 /* MemberView.swift in Sources */,
 				5E51CE9D2B3B1C2A00B9C86A /* Service.swift in Sources */,
 				5EF3C54C2B87AA44007F06D0 /* UserEvents.swift in Sources */,
 				5EF3C5462B878B89007F06D0 /* Events.swift in Sources */,
 				5E76B60B2B922DA10036D2A4 /* ConferenceStreamsManager.swift in Sources */,
+				5EB07CBA2BBC328A00A62BB6 /* ConferenceSpeakersManager.swift in Sources */,
 				5E0277642B28B14A00513436 /* ReadOnlyCurrentValueSubject.swift in Sources */,
 				5EBF5F042B6C4E00007D7A7A /* CoreData.swift in Sources */,
 				5EFA4C1C2B1A4BE000C128AE /* VideoDeviceActions.swift in Sources */,
@@ -561,6 +584,7 @@
 				5EC2C5232B17847B003F360A /* ContentView.swift in Sources */,
 				5E49FCC32B8CE2FC005F0B92 /* AppDelegate.swift in Sources */,
 				5EF3C5422B878A1C007F06D0 /* WeakPropertyWrapper.swift in Sources */,
+				5EB07CBE2BBC4E8500A62BB6 /* TrackSizeRepository.swift in Sources */,
 				5E6B5B492B2CB82200C3909C /* ConferenceData.swift in Sources */,
 				5E4F839C2B61B01E00DD0DE1 /* Data.swift in Sources */,
 				5EB7A0802BA9EFFB000E2F1D /* AUAudioUnitRTCAudioDevice.swift in Sources */,
@@ -571,6 +595,7 @@
 				5E6B5B412B2B776400C3909C /* PacketHandler.swift in Sources */,
 				5EC2C5212B17847B003F360A /* webrtcexpApp.swift in Sources */,
 				5EFA4C1E2B1CC7E500C128AE /* VideoTrackView.swift in Sources */,
+				5EB07CB82BBC2A9800A62BB6 /* Speaker.swift in Sources */,
 				5E6B5B472B2B7A7900C3909C /* CorePeerConnectionDataChannelDelegate.swift in Sources */,
 				5E76B6072B8F55650036D2A4 /* ConfereceMembersWithMediaManager.swift in Sources */,
 				5E4F83982B614CC300DD0DE1 /* RoomData.swift in Sources */,
@@ -580,6 +605,7 @@
 				5EBF5F0A2B6FB85A007D7A7A /* RoomActions.swift in Sources */,
 				5E49FCC52B8CF668005F0B92 /* NativeWebSocket.swift in Sources */,
 				5E5594D02B27986700F8E486 /* SDP.swift in Sources */,
+				5E09A2602BAC928D00FFC3B3 /* ConferenceStreamTrackManager.swift in Sources */,
 				5E4F839A2B614D7600DD0DE1 /* WebViewRoomBridge.swift in Sources */,
 				5EBF5F0C2B6FCE02007D7A7A /* SyncStatus.swift in Sources */,
 				5EF3C5542B88D7A4007F06D0 /* ConferenceActions.swift in Sources */,
@@ -719,7 +745,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"webrtcexp/Preview Content\"";
-				DEVELOPMENT_TEAM = C89VR3Q23X;
+				DEVELOPMENT_TEAM = UR8YFYJ72W;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = webrtcexp/Info.plist;
@@ -736,7 +762,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.demo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -749,10 +775,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = webrtcexp/webrtcexpRelease.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"webrtcexp/Preview Content\"";
-				DEVELOPMENT_TEAM = C89VR3Q23X;
+				DEVELOPMENT_TEAM = UR8YFYJ72W;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = webrtcexp/Info.plist;
@@ -769,8 +797,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.webrtcexp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.evemeta.zdk.demo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -825,20 +854,20 @@
 				minimumVersion = 3.8.0;
 			};
 		};
-		5EB7A07B2BA9EEA7000E2F1D /* XCRemoteSwiftPackageReference "WebRTC" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/stasel/WebRTC.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 119.0.0;
-			};
-		};
 		5EC2C52E2B17885E003F360A /* XCRemoteSwiftPackageReference "pb" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://gitlab.com/evemeta/zdk/pb";
 			requirement = {
 				kind = exactVersion;
 				version = 1.0.57;
+			};
+		};
+		5EC49D882BB2F4B400493638 /* XCRemoteSwiftPackageReference "webrtc-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://gitlab.com/evemeta/zdk/webrtc-sdk-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 114.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -859,15 +888,15 @@
 			package = 5E6B5B2D2B2A00A200C3909C /* XCRemoteSwiftPackageReference "DataCompression" */;
 			productName = DataCompression;
 		};
-		5EB7A07C2BA9EEA7000E2F1D /* WebRTC */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5EB7A07B2BA9EEA7000E2F1D /* XCRemoteSwiftPackageReference "WebRTC" */;
-			productName = WebRTC;
-		};
 		5EC2C52F2B17885E003F360A /* zdkpb */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5EC2C52E2B17885E003F360A /* XCRemoteSwiftPackageReference "pb" */;
 			productName = zdkpb;
+		};
+		5EC49D892BB2F4B400493638 /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EC49D882BB2F4B400493638 /* XCRemoteSwiftPackageReference "webrtc-sdk-swift" */;
+			productName = WebRTC;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

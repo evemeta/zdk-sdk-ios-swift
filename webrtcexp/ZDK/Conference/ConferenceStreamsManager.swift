@@ -146,7 +146,7 @@ class ConferenceStreamsManager {
                 return status == .idle ? .Passthrough : .Buffer
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
-            .tap { (packets: [StreamPacket]) in
+            .tryTap { (packets: [StreamPacket]) in
                 var values = self.conference.data.streams.value
                 packets.forEach { streamPacket in
                     switch streamPacket {

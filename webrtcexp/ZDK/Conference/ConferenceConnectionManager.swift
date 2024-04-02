@@ -76,6 +76,10 @@ extension _ConferenceModule {
                 
                 _ConferenceModule.logger.debug("ReConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
+        ConferenceConnectionManager
+            .startOnConnectWithAllListener(self, senderSubject: self.data.senderConnectionState, receiverSubject: self.data.receiverConnectionState)
+            .emptySink()
+            .store(in: &self.cancellableSet)
     }
 }
 
@@ -87,11 +91,11 @@ class ConferenceConnectionManager {
             .filter { (roomStatus, connectionState, _) in
                 return connectionState == .failed
             }
-            .map({ (_, _, connection) in
+            .tap{ (_, _, connection) in
                 connection?.close()
                 resetFunc()
-                return ()
-            })
+            }
+            .mapToVoid()
             .delay(for: .milliseconds(1000), scheduler: conference.serialQueue)
             .eraseToAnyPublisher()
     }
@@ -103,10 +107,28 @@ class ConferenceConnectionManager {
             .filter { (roomStatus: RoomStatus, connectionState: RTCPeerConnectionState, connection: CorePeerConnection?) in
                 return connection == nil && roomStatus == .ready && connectionState == .closed
             }
-            .map({ (_, _, _) in
+            .tap{
+                conference.data.status = .reloading
                 connectFunc()
-                return ()
-            })
+            }
+            .mapToVoid()
+            .eraseToAnyPublisher()
+    }
+    
+    static func startOnConnectWithAllListener(_ conference: _ConferenceModule, senderSubject: CurrentValueSubject<RTCPeerConnectionState, Never>, receiverSubject: CurrentValueSubject<RTCPeerConnectionState, Never>) -> AnyPublisher<Void, Never> {
+        return Publishers.CombineLatest(senderSubject, receiverSubject)
+            .receive(on: conference.serialQueue)
+            .debounce(for: .milliseconds(100), scheduler: conference.serialQueue)
+            .tap { (senderConnectionState: RTCPeerConnectionState, receiverConnectionState: RTCPeerConnectionState) in
+                if senderConnectionState == .connected && receiverConnectionState == .connected {
+                    conference.data.status = .ready
+                }else if senderConnectionState == .closed && receiverConnectionState == .closed {
+                    conference.data.status = .idle
+                }else if senderConnectionState != .connected || receiverConnectionState != .connected {
+                    conference.data.status = .loading
+                }
+            }
+            .mapToVoid()
             .eraseToAnyPublisher()
     }
 }

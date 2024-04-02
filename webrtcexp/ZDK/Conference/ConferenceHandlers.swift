@@ -36,22 +36,12 @@ extension _ConferenceModule {
     }
     
     private func handleRoomJoinPacket(_ packet: Room_Rooms_Public_Server_V1_EnterRoomPacket){
+        self.cleanUp()
         self.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .unknown, connections: .unknown)
     }
     
     private func handleRoomLeavePacket(_ packet: Room_Rooms_Public_Server_V1_LeaveRoomPacket){
-        if let receiver = self.data.receiver {
-            receiver.close()
-            self.data.receiver = nil
-        }
-        
-        if let sender = self.data.sender {
-            sender.close()
-            self.data.sender = nil
-        }
-        
-        self.data.streams.value = []
-        self.data.connections.value = []
+        self.cleanUp()
     }
     
     private func handleRoomStreamCreatePacket(_ packet: Room_Streams_Public_Server_V1_CreateStreamPacket){

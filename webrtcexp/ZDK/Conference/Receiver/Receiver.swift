@@ -162,4 +162,42 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         super.close()
     }
     
+    override func onRTCStats(_ stats: RTCStatisticsReport) {
+        super.onRTCStats(stats)
+        var trackInfoMap: [String:TrackInfo] = [:]
+        var remoteSpeakers: [Speaker] = []
+        stats.statistics.forEach { (key: String, value: RTCStatistics) in
+            if value.type != "inbound-rtp" {
+                return
+            }
+            
+            let mid = value.values["mid"]! as! String
+            let ssrc = value.values["ssrc"]! as! Int
+            let trackIdentifier = value.values["trackIdentifier"]! as! String
+            let rtpKind = value.values["kind"]! as! String
+            if rtpKind == "audio" {
+                let totalAudioEnergy = value.values["totalAudioEnergy"]! as! Double
+                let audioLevel = value.values["audioLevel"] as? Double
+                trackInfoMap[trackIdentifier] = TrackInfo.audio(TrackInfo.Audio(mid: mid, ssrc: ssrc, trackIdentifier: trackIdentifier, totalAudioEnergy: totalAudioEnergy, audioLevel: audioLevel ?? 0))
+                
+                let x = self.usedTranscivers[.audio]!.first { (userId: String, transceivers: [RTCRtpTransceiver]) in
+                    transceivers.first { transceiver in
+                        transceiver.mid == mid
+                    } != nil
+                }
+                remoteSpeakers.append(Speaker(userId: x!.key, audioLevel: audioLevel ?? 0, local: false))
+            }else if rtpKind == "video" {
+                let frameHeight = value.values["frameHeight"] as? Int
+                let frameWidth = value.values["frameWidth"] as? Int
+                let framesPerSecond = value.values["framesPerSecond"] as? Int
+                let decoderImplementation = value.values["decoderImplementation"]! as! String
+                let keyFramesDecoded = value.values["keyFramesDecoded"]! as! Int
+                let powerEfficientDecoder = value.values["powerEfficientDecoder"] as? Int
+                trackInfoMap[trackIdentifier] = TrackInfo.video(TrackInfo.Video(mid: mid, ssrc: ssrc, trackIdentifier: trackIdentifier, frameHeight: frameHeight ?? 0, frameWidth: frameWidth ?? 0, framesPerSecond: framesPerSecond ?? 0, decoderImplementation: decoderImplementation, keyFramesDecoded: keyFramesDecoded, powerEfficientDecoder: powerEfficientDecoder == 1))
+            }
+        }
+        
+        self.data.receiveTrackInfos = trackInfoMap
+        self.data.remoteSpeakers = remoteSpeakers
+    }
 }

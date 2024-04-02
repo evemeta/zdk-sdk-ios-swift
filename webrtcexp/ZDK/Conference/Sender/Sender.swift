@@ -95,4 +95,22 @@ internal class SenderPeerConnection: CorePeerConnection {
         print("local input ready received: \(packet.streamType)")
     }
     
+    
+    override func onRTCStats(_ stats: RTCStatisticsReport) {
+        super.onRTCStats(stats)
+        stats.statistics.forEach { (key: String, value: RTCStatistics) in
+            if value.type != "media-source" {
+                return
+            }
+            
+            let rtpKind = value.values["kind"]! as! String
+            if rtpKind != "audio" {
+                return
+            }
+            
+            let audioLevel = value.values["audioLevel"] as? Double
+            self.data.localSpeaker = Speaker(userId: self.data.userData.clientId!, audioLevel: audioLevel ?? 0, local: true)
+        }
+    }
+    
 }

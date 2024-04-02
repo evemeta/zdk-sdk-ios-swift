@@ -65,6 +65,8 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
         self.startConnectionManager()
         self.startStreamsManager()
         self.startConnectionsManager()
+        self.startStreamTrackManager()
+        self.startSpeakersListener()
     }
     
     deinit {
@@ -74,9 +76,30 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
     
     override func destroy() {
         _ConferenceModule.logger.debug("destroy")
-        self.data.sender?.close()
-        self.data.receiver?.close()
+        self.cleanUp()
         super.destroy()
+        
+    }
+    
+    func cleanUp(){
+        if let receiver = self.data.receiver {
+            receiver.close()
+            self.data.receiver = nil
+        }
+        
+        if let sender = self.data.sender {
+            sender.close()
+            self.data.sender = nil
+        }
+        
+        self.data.streams.value = []
+        self.data.connections.value = []
+        self.data.status = .idle
+        self.data.currentSpeaker = nil
+        self.data.speakers = []
+        self.data.remoteSpeakers = []
+        self.data.localSpeaker = nil
+        self.data.receiveTrackInfos = [:]
     }
     
 }

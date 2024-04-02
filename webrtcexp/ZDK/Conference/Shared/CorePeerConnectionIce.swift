@@ -40,7 +40,7 @@ extension CorePeerConnection {
             self.serialQueue.async {
                 Task {
                     do {
-                        try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
+                        try await self.websocket.actions.sendPacket(packet, waitForAcknowledgePacket: true)
                     }catch{
                         _ConferenceModule.logger.error("failed to send icecandidate: \(error)")
                     }

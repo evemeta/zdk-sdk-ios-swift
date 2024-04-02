@@ -146,7 +146,7 @@ class ConferenceConnectionsManager {
                 return status == .idle ? .Passthrough : .Buffer
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
-            .tap { (packets: [ConnectionPacket]) in
+            .tryTap { (packets: [ConnectionPacket]) in
                 var values = self.conference.data.connections.value
                 packets.forEach { packet in
                     switch packet {

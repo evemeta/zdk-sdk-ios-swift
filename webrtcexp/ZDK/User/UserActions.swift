@@ -34,7 +34,7 @@ public class _UserActions: UserActions {
         let jsResult = JSResult<NSArray>(r: result)
         
         if jsResult.error != nil {
-            fatalError("failed to open user: \(jsResult.error)")
+            fatalError("failed to open user: \(jsResult.error ?? "")")
         }
     
         return try User_Users_Public_Server_V1_User(serializedData: Data(jsResult.result as! Array<UInt8>))
@@ -52,7 +52,7 @@ public class _UserActions: UserActions {
         let jsResult = JSResult<NSArray>(r: result)
         
         if jsResult.error != nil {
-            fatalError("failed to open user: \(jsResult.error)")
+            fatalError("failed to open user: \(jsResult.error ?? "")")
         }
     
     }

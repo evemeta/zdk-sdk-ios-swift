@@ -60,7 +60,7 @@ public class DeviceData {
     ]
     @Published public var selectedSpeaker: SpeakerType = .earSpeaker
 
-    var constraints: VideoConstraints? = nil
+    var constraints: CameraConstraints? = nil
     let factory: RTCPeerConnectionFactory
     let localMediaStream: RTCMediaStream
     var localVideoCapturer: RTCVideoCapturer?
@@ -70,18 +70,21 @@ public class DeviceData {
     init(_ customAudioDevice: RTCAudioDevice? = nil) {
 //        RTCSetMinDebugLogLevel(.verbose)
         if customAudioDevice == nil {
-            self.customAudioDevice = nil //AUAudioUnitRTCAudioDevice()
+            self.customAudioDevice = nil//AUAudioUnitRTCAudioDevice()
         }else{
             self.customAudioDevice = customAudioDevice
         }
         
         let videoEncoderFactory = RTCDefaultVideoEncoderFactory()
         let videoDecoderFactory = RTCDefaultVideoDecoderFactory()
-        self.factory = RTCPeerConnectionFactory(encoderFactory: videoEncoderFactory, decoderFactory: videoDecoderFactory, audioDevice: self.customAudioDevice)
+        let simulcastVideoEncoderFactory = RTCVideoEncoderFactorySimulcast(primary: videoEncoderFactory, fallback: videoEncoderFactory)
+        
+        self.factory = RTCPeerConnectionFactory(encoderFactory: simulcastVideoEncoderFactory, decoderFactory: videoDecoderFactory, audioDevice: self.customAudioDevice)
         self.localMediaStream = self.factory.mediaStream(withStreamId: "zdk_mediastream_01")
         if self.customAudioDevice != nil {
             _DeviceModule.logger.info("Device initialized with custom RTCAudioDevice implementation \(self.customAudioDevice!.description)")
         }
+
     }
     
 }

@@ -18,15 +18,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         print("#app is about to die!")
         if room.data.status != .idle {
             conference.destroy()
-            room.actions.leaveRoom { err in
-                if err != nil {
-                    print("left room with a problem \(err)")
-                }else{
-                    print("left room without a problem")
-                }
-                
-            }
-            
+            room.actions.leaveRoom { _ in }
             Task{
                 try await Task.sleep(nanoseconds: UInt64(3 * Double(NSEC_PER_SEC)))
                 print("done!")

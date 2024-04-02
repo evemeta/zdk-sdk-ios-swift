@@ -20,10 +20,11 @@ struct ContentView: View {
     @State private var showingErrorAlert = false
     @State private var errorMessage = ""
 
-    @State private var roomId: String = "35133a7c-a18c-4c00-86e6-6ccf0fe3ea4a"
+    @State private var roomId: String = "a3bfd2c8-ebe3-4df7-b8c7-85f007d1b0bb"
     @State var clientId: String?
     @State var userStatus: UserStatus = .inactive
     @State var roomStatus: RoomStatus = .idle
+    @State var conferenceStatus: ConferenceStatus = .idle
     @State var wsStatus: TransportStatus = .unknown
     @State var senderStatus: RTCPeerConnectionState = .disconnected
     @State var receiverStatus: RTCPeerConnectionState = .disconnected
@@ -31,6 +32,8 @@ struct ContentView: View {
     @State var localAudioTrack: RTCAudioTrack? = nil
     @State var isVideoMuted: Bool = false
     @State var membersWithMedia: [MemberWithMedia] = []
+    @State var trackInfo: [String:TrackInfo] = [:]
+    @State var audios: String = ""
 
     init(_ websocket: WebSocketModule, _ device: DeviceModule, _ conference: ConferenceModule, _ user: UserModule, _ room: RoomModule) {
         self.websocket = websocket
@@ -41,12 +44,12 @@ struct ContentView: View {
     }
 
     var conferenceStatuses: some View {
-        HStack{
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
-            Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
+        VStack{
+            Text("MODULE STATUS: \(conferenceStatus.rawValue)").onReceive(conference.data.$status.receive(on: DispatchQueue.main)){ x in self.conferenceStatus = x}
+            HStack{
+                Text("s: \(senderStatus.description)").onReceive(conference.data.senderConnectionState.receive(on: DispatchQueue.main)){ x in self.senderStatus = x}
+                Text("r: \(receiverStatus.description)").onReceive(conference.data.receiverConnectionState.receive(on: DispatchQueue.main)){ x in self.receiverStatus = x}
+            }
         }
     }
     
@@ -56,7 +59,7 @@ struct ContentView: View {
             localVideoTrack == nil ? Button("cam on"){
                 Task<Void, Never>{
                     do {
-                        try await device.actions.turnOnCam(constraints: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30)))
+                        try await device.actions.turnOnCam(constraints: CameraConstraints(video: VideoConstraints(width: MinIdealMaxValue(ideal: 540), height: MinIdealMaxValue(ideal: 540), frameRate: MinIdealMaxValue(ideal: 30))))
                     }catch{
                         printError("failed to turn on the cam: \(error)")
                     }
@@ -102,49 +105,27 @@ struct ContentView: View {
 
     var membersWithMediaView: some View {
         List(membersWithMedia) { member in
-            HStack{
-                ZStack{
-                    switch member.video.status {
-                    case .Loading:
-                        ProgressView()
-                    case .Ready:
-                        VideoTrackView(track: .constant(member.video.track), videoContentMode: .scaleAspectFit, mirror: user.data.clientId == member.member.userID)
-                    default:
-                        Image(systemName: "network.slash")
-                            .imageScale(.large)
-                            .foregroundStyle(.tint)
+            MemberView(conference: self.conference, member: member) { action in
+                switch action {
+                case .block:
+                    Task<Void, Never>{
+                        do {
+                            try await room.actions.blockMember(userId: member.member.userID, duration: 10, reason: "")
+                        } catch {
+                            printError("failed to block member: \(error)")
+                        }
                     }
-                }.frame(width: 150)
-                
-                VStack(alignment: .leading){
-                    Text("User ID: \(member.member.userID)")
-                    Text("Video Status: \(member.video.status.rawValue)")
-                    Text("Audio Status: \(member.audio.status.rawValue)")
+                    break
+                case .kick:
+                    Task<Void, Never>{
+                        do {
+                            try await room.actions.kickMember(userId: member.member.userID, reason: "")
+                        } catch {
+                            printError("failed to kick member: \(error)")
+                        }
+                    }
+                    break
                 }
-                
-            }
-            if user.data.clientId != member.member.userID {
-                VStack(alignment: .leading) {
-                    Button("kick member") {
-                        Task<Void, Never>{
-                            do {
-                                try await room.actions.kickMember(userId: member.member.userID, reason: "")
-                            } catch {
-                                printError("failed to kick member: \(error)")
-                            }
-                        }
-                    }
-                    Button("block member") {
-                        Task<Void, Never>{
-                            do {
-                                try await room.actions.blockMember(userId: member.member.userID, duration: 10, reason: "")
-                            } catch {
-                                printError("failed to block member: \(error)")
-                            }
-                        }
-                    }
-                    
-                }.buttonStyle(PlainButtonStyle())
             }
         }.listRowBackground(Color.clear)
          .onReceive(conference.data.$membersWithMedia.receive(on: DispatchQueue.main)){ x in self.membersWithMedia = x}
@@ -232,69 +213,3 @@ struct ContentView: View {
 
 
 }
-
-//#Preview {
-//    ContentView()
-//}
-
-//
-//
-//struct WebView: UIViewRepresentable {
-//    private let websocket: WebSocket
-//    private let request: URLRequest
-//    let webview: WKWebView
-//
-//
-//    init(_ websocket: WebSocket, url: URL) {
-//        self.websocket = websocket
-//        let webConfiguration = WKWebViewConfiguration()
-//        webConfiguration.allowsInlineMediaPlayback = true
-//        webConfiguration.mediaTypesRequiringUserActionForPlayback = []
-//        self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
-//        self.webview.isInspectable = true
-//        self.webview.customUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.1 Mobile/15E148 Safari/604.1"
-//        self.request = URLRequest(url: url)
-//    }
-//
-//    func makeUIView(context: Context) -> WKWebView  {
-//
-//        self.webview.uiDelegate = context.coordinator
-//        self.webview.load(self.request)
-//        do{
-//            try (self.websocket as! WKWebViewWebSocket).attach(self.webview)
-//        }catch{
-//            print("Failed to attach websocket to webview: \(error).")
-//        }
-//        return self.webview
-//    }
-//
-//    func updateUIView(_ uiView: WKWebView, context: Context) {
-//
-////        uiView.load(self.request)
-//    }
-//
-//    func makeCoordinator() -> Coordinator {
-//        Coordinator(self)
-//    }
-//
-//
-//
-//    class Coordinator: NSObject, WKUIDelegate {
-//           var parent: WebView
-//
-//           init(_ parent: WebView) {
-//               self.parent = parent
-//           }
-//
-//            func webView(_ webView: WKWebView,
-//                requestMediaCapturePermissionFor
-//                origin: WKSecurityOrigin,initiatedByFrame
-//                frame: WKFrameInfo,type: WKMediaCaptureType,
-//                decisionHandler: @escaping (WKPermissionDecision) -> Void){
-//                 decisionHandler(.grant)
-//             }
-//    }
-//
-//
-//
-//}

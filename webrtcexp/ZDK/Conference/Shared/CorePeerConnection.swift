@@ -66,7 +66,7 @@ class CorePeerConnection: NSObject {
     var sfuPacketTypeNameActionMap: [String:Int32] = [:]
     @Published var remoteCandidateStat: RTCStatistics?
     @Published var localCandidateStat: RTCStatistics?
-    var statsTimer: Timer?
+    var statsTimer: Cancellable?
     
     internal var sfuType: Sfu_Public_Server_V1_SfuType {
         get {
@@ -115,43 +115,49 @@ class CorePeerConnection: NSObject {
         self.logger.debug("deinit")
     }
     
-    private func initStatsTimer() -> Timer {
-        return Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { timer in
+    private func initStatsTimer() -> Cancellable {
+        return self.concurrentQueue.schedule(after: .init(.now()), interval: .milliseconds(500), tolerance: .milliseconds(500), options: .none) {
             Task{
                 let stats = await self.peerConnection.statistics()
-                guard let transportStat = stats.statistics["T01"] else {
-                    return
-                }
-                
-                let selectedCandidatePairId = transportStat.values["selectedCandidatePairId"]! as! String
-                guard let selectedCandidatePairStat = stats.statistics[selectedCandidatePairId] else {
-                    return
-                }
-                
-                let selectedCandidatePairState = selectedCandidatePairStat.values["state"]! as! String
-                let selectedCandidatePairRemoteCandidateId = selectedCandidatePairStat.values["remoteCandidateId"]! as! String
-                let selectedCandidatePairLocalCandidateId = selectedCandidatePairStat.values["localCandidateId"]! as! String
-                
-                guard let remoteCandidateStat = stats.statistics[selectedCandidatePairRemoteCandidateId] else {
-                    return
-                }
-                
-                guard let localCandidateStat = stats.statistics[selectedCandidatePairLocalCandidateId] else {
-                    return
-                }
-                
-                self.remoteCandidateStat = remoteCandidateStat
-                self.localCandidateStat = localCandidateStat
-                //                self.log("Remote: \(remoteCandidateStat.values)")
-                //                self.log("Local: \(localCandidateStat.values)")
-                //                stats.statistics.forEach { (key: String, value: RTCStatistics) in
-                //                    self.log("========")
-                //                    self.log(key)
-                //                    self.log("\(value.values)")
-                //                }
+                self.onRTCStats(stats)
             }
         }
     }
+    
+    func onRTCStats(_ stats: RTCStatisticsReport){
+        self.onRTCStatsLocalRemoteCandidate(stats)
+    }
+    
+    private func onRTCStatsLocalRemoteCandidate(_ stats: RTCStatisticsReport){
+        guard let transportStat = stats.statistics["T01"] else {
+            return
+        }
+        
+        let selectedCandidatePairId = transportStat.values["selectedCandidatePairId"] as? String
+        guard let selectedCandidatePairId = selectedCandidatePairId else {
+            return
+        }
+        
+        guard let selectedCandidatePairStat = stats.statistics[selectedCandidatePairId] else {
+            return
+        }
+        
+        _ = selectedCandidatePairStat.values["state"]! as! String
+        let selectedCandidatePairRemoteCandidateId = selectedCandidatePairStat.values["remoteCandidateId"]! as! String
+        let selectedCandidatePairLocalCandidateId = selectedCandidatePairStat.values["localCandidateId"]! as! String
+        
+        guard let remoteCandidateStat = stats.statistics[selectedCandidatePairRemoteCandidateId] else {
+            return
+        }
+        
+        guard let localCandidateStat = stats.statistics[selectedCandidatePairLocalCandidateId] else {
+            return
+        }
+        
+        self.remoteCandidateStat = remoteCandidateStat
+        self.localCandidateStat = localCandidateStat
+    }
+    
     
     internal func connect(iceRestart: Bool = false) async throws {
         try await Future<Void, Error>{promise in
@@ -170,11 +176,8 @@ class CorePeerConnection: NSObject {
                         }
                         
                         try await self.peerConnection.setLocalDescription(sessionDescription)
-                        print("about to send")
-                        try await self.websocket.sendPacket(packet, waitForAcknowledgePacket: true)
-                        print("sent")
+                        try await self.websocket.actions.sendPacket(packet, waitForAcknowledgePacket: true)
                         promise(.success(()))
-                        print("success")
                     } catch {
                         promise(.failure(error))
                     }
@@ -242,7 +245,7 @@ class CorePeerConnection: NSObject {
     
     func close(){
         try? self.sendPacket(Sfu_Public_Client_V1_DisconnectPacket())
-        self.statsTimer?.invalidate()
+        self.statsTimer?.cancel()
         self.peerConnection.close()
         
         for cancel in cancellableSet {

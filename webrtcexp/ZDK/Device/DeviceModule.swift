@@ -59,7 +59,8 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
             deviceTypes: [
                 .builtInWideAngleCamera,
                 .builtInTelephotoCamera,
-                .external
+                .external,
+                .continuityCamera
             ],
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
@@ -91,7 +92,6 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
             ],
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
-        
         self.events.forEach { delegate in
             delegate.onCameraListChange(cameras: self._data.availableCameras)
         }
@@ -120,7 +120,6 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
         }
     }
 
-    
     func updateAudioSession() {
 //        do {
 //            try self.audioSession.setCategory(.playAndRecord, mode: .videoChat, options: [.allowBluetooth, .allowBluetoothA2DP, .defaultToSpeaker])

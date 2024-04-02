@@ -15,14 +15,34 @@ public extension Publisher where Self.Failure == Never {
 }
 
 extension Publisher {
-    func tap(using action: @escaping (Output) throws -> Void) -> Publishers.TryMap<Self, Output> {
+    func mapToNothing() -> Publishers.Map<Self, Void> {
+        map { _ in
+            return ()
+        }
+    }
+    
+    func tap(using action: @escaping (Output) -> Void) -> Publishers.Map<Self, Output> {
+        map { output in
+            action(output)
+            return output
+        }
+    }
+    
+    func tap(using action: @escaping () -> Void) -> Publishers.Map<Self, Output> {
+        map { output in
+            action()
+            return output
+        }
+    }
+    
+    func tryTap(using action: @escaping (Output) throws -> Void) -> Publishers.TryMap<Self, Output> {
         tryMap { output in
             try action(output)
             return output
         }
     }
     
-    func tap(using action: @escaping () throws -> Void) -> Publishers.TryMap<Self, Output> {
+    func tryTap(using action: @escaping () throws -> Void) -> Publishers.TryMap<Self, Output> {
         tryMap { output in
             try action()
             return output

@@ -7,9 +7,14 @@
 
 import Foundation
 import WebKit
+import SwiftProtobuf
+import zdkpb
+import Combine
 
 public protocol WebSocketActions {
     func open() async throws
+    func close() async throws
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
 }
 
 class _WebSocketActions: WebSocketActions {
@@ -63,5 +68,55 @@ class _WebSocketActions: WebSocketActions {
         """
         
         await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
+    }
+    
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T) async throws {
+        try await self.sendPacket(packet, waitForAcknowledgePacket: false)
+    }
+    
+    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool = true) async throws {
+        if self.parent._data.status.value != .connected {
+            throw WebSockerError.noConnection
+        }
+        
+        guard let message = try? self.prepareMessage(packet) else {
+            throw WebSockerError.failedToPrepareMessage
+        }
+        
+        let sendCall = """
+                try {
+                  zdkLatestModules.WebSocket.webSocket.next(new Uint8Array(data));
+                }
+                catch(err) {
+                  console.log("ws err");
+                  console.log(err);
+                }
+        """
+        try await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: ["data": [UInt8](message.serializedData())], in: nil, in: .page)
+        if waitForAcknowledgePacket {
+            let result = try await Publishers
+                .Merge(
+                    self.parent.onAcknowledgePacket.filter { ack in
+                        ack.tag == message.tag
+                    }.map({v in v as Any}).first(), self.parent._data._status.first(where: {newStatus in newStatus != .connected}).map({v in v as Any})
+                ).async()
+            
+            if let ack = result as? Websocket_Public_Server_V1_AcknowledgePacket {
+                if ack.error != "" {
+                    throw WebSockerError.ackError(error: ack.error)
+                }
+            }else{
+                throw WebSockerError.ackError(error: "State changed to disconnected while waiting for AcknowledgePacket")
+            }
+            
+        }
+    }
+    
+    private func prepareMessage<T : SwiftProtobuf.Message>(_ packet: T) throws -> Websocket_Public_Client_V1_Message {
+        return try Websocket_Public_Client_V1_Message.with {
+            $0.name = T.protoMessageName
+            $0.data = try packet.serializedData()
+            $0.tag = UUID().uuidString
+        }
     }
 }
