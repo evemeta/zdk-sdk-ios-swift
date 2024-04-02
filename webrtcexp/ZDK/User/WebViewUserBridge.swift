@@ -29,6 +29,7 @@ internal class WebViewUserBridgeHandler: NSObject, WKScriptMessageHandler {
         window.userModuleInstance.data.clientId.onAutoChange((value) => {
             handler.postMessage({name: "clientId", data: value});
         });
+    
     """
     
     init(webview: WKWebView, data: UserData) {

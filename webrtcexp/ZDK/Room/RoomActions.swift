@@ -9,13 +9,19 @@ import Foundation
 
 public protocol RoomActions {
     func joinRoom(roomId: String, forceEnter: Bool) async throws
+    func joinRoom(roomId: String, forceEnter: Bool, onCompletion: @escaping (Result<Void, Error>) -> Void)
     func joinRoom(roomId: String) async throws
+    func joinRoom(roomId: String, onCompletion: @escaping (Result<Void, Error>) -> Void)
     func leaveRoom() async throws
-    func leaveRoom(onCompletion: @escaping (Error?) -> Void)
+    func leaveRoom(onCompletion: @escaping (Result<Void, Error>) -> Void)
     func sendCustomRoomPacket(name: String, data: [String: String]) async throws
+    func sendCustomRoomPacket(name: String, data: [String: String], onCompletion: @escaping (Result<Void, Error>) -> Void)
     func kickMember(userId: String, reason: String?) async throws
+    func kickMember(userId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void)
     func blockMember(userId: String, duration: Int64, reason: String?) async throws
+    func blockMember(userId: String, duration: Int64, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void)
     func unblockMember(userId: String) async throws
+    func unblockMember(userId: String, onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 class _RoomActions: RoomActions {
@@ -24,10 +30,6 @@ class _RoomActions: RoomActions {
     
     init(parent: _RoomModule) {
         self.parent = parent
-    }
-    
-    func joinRoom(roomId: String) async throws {
-        try await self.joinRoom(roomId: roomId, forceEnter: false)
     }
     
     func joinRoom(roomId: String, forceEnter: Bool) async throws {
@@ -58,6 +60,33 @@ class _RoomActions: RoomActions {
         
     }
     
+    func joinRoom(roomId: String, forceEnter: Bool, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.joinRoom(roomId: roomId, forceEnter: forceEnter)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+            
+        }
+    }
+    
+    func joinRoom(roomId: String) async throws {
+        try await self.joinRoom(roomId: roomId, forceEnter: false)
+    }
+    
+    func joinRoom(roomId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.joinRoom(roomId: roomId)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
+    }
+    
     func leaveRoom() async throws {
         if self.parent.data.wsData.status.value != .connected {
             throw WebSockerError.noConnection
@@ -82,13 +111,13 @@ class _RoomActions: RoomActions {
         }
     }
     
-    func leaveRoom(onCompletion: @escaping (Error?) -> Void) {
+    func leaveRoom(onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.leaveRoom()
-                onCompletion(nil)
+                onCompletion(.success(()))
             } catch {
-                onCompletion(error)
+                onCompletion(.failure(error))
             }
             
         }
@@ -119,6 +148,17 @@ class _RoomActions: RoomActions {
         let jsResult = JSResult<String>(r: result)
         if jsResult.error != nil {
             throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+
+    func sendCustomRoomPacket(name: String, data: [String: String], onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.sendCustomRoomPacket(name: name, data: data)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
         }
     }
     
@@ -156,6 +196,17 @@ class _RoomActions: RoomActions {
             throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
         }
     }
+
+    func kickMember(userId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.kickMember(userId: userId, reason: reason)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
+    }
     
     func blockMember(userId: String, duration: Int64, reason: String? = "") async throws {
         
@@ -187,6 +238,17 @@ class _RoomActions: RoomActions {
         let jsResult = JSResult<String>(r: result)
         if jsResult.error != nil {
             throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+
+    func blockMember(userId: String, duration: Int64, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.blockMember(userId: userId, duration: duration, reason: reason)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
         }
     }
     
@@ -223,6 +285,17 @@ class _RoomActions: RoomActions {
         let jsResult = JSResult<String>(r: result)
         if jsResult.error != nil {
             throw RoomError.failedToSendCustomPacket(reason: jsResult.error!)
+        }
+    }
+
+    func unblockMember(userId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.unblockMember(userId: userId)
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
         }
     }
 }

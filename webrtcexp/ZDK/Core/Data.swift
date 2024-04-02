@@ -38,4 +38,15 @@ public class DataRepository {
             subject.send(stringArray)
         }
     }
+    
+    internal func deserialize<T: SwiftProtobuf.Message>(_ arr: NSArray) throws -> [T] where T: Equatable {
+        do {
+            let values: [T] = try (arr as! Array<Array<UInt8>>).map { data in
+                return try T.init(serializedData: Data(data))
+            }
+            return values
+        } catch {
+            fatalError("failed to deserialize objects: \(error) for type \(T.protoMessageName).")
+        }
+    }
 }

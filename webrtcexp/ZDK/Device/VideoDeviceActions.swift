@@ -52,7 +52,7 @@ public struct CameraConstraints {
     let video: VideoConstraints?
     let cameraId: String?
     let multiTaskingCamera: Bool?
-    
+
     init(video: VideoConstraints? = nil, cameraId: String? = nil, multiTaskingCamera: Bool? = nil) {
         self.video = video
         self.cameraId = cameraId
@@ -81,7 +81,7 @@ public protocol VideoDeviceActions {
     func turnOnCam(constraints: CameraConstraints?) async throws
     func turnOnCam(constraints: CameraConstraints?, completionHandler handler: @escaping (Error?) -> Void)
     func switchCam() async throws
-    func switchCam(completionHandler handler: @escaping (Error?) -> Void)
+    func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 extension _DeviceActions: VideoDeviceActions {
@@ -141,7 +141,7 @@ extension _DeviceActions: VideoDeviceActions {
             }
         }
     }
-    
+
     public func turnOnCam(constraints: CameraConstraints? = nil) async throws {
         let currentConstraints = constraints ?? self.parent.data.constraints ?? defaultCameraConstraints
         let currentCamera: AVCaptureDevice?
@@ -151,7 +151,7 @@ extension _DeviceActions: VideoDeviceActions {
         } else {
             currentCamera = self.parent.data.selectedCamera
         }
-        
+
         let currentVideoConstraints = currentConstraints.video ?? self.parent.data.constraints?.video ?? defaultCameraConstraints.video!
 
         try currentVideoConstraints.width.validate()
@@ -181,7 +181,7 @@ extension _DeviceActions: VideoDeviceActions {
         if selectedFormat == nil {
             throw ConstraintError.overConstrained("no format could be found")
         }
-        
+
         #endif
 
 
@@ -205,20 +205,9 @@ extension _DeviceActions: VideoDeviceActions {
         }else{
             _DeviceModule.logger.info("multitasking camera not supported")
         }
-        
+
         try await cameraCapturer.startCapture(with: self.parent.data.selectedCamera!, format: selectedFormat!, fps: Int(currentVideoConstraints.frameRate.max))
         #endif
-    }
-
-    public func switchCam(completionHandler handler: @escaping (Error?) -> Void) {
-        Task {
-              do {
-                  try await self.switchCam()
-                  handler(nil)
-              } catch {
-                  handler(error)
-              }
-          }
     }
 
     public func switchCam() async throws {
@@ -230,6 +219,17 @@ extension _DeviceActions: VideoDeviceActions {
 
         try await self.turnOnCam()
 
+    }
+
+    public func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+              do {
+                  try await self.switchCam()
+                  onCompletion(.success(()))
+              } catch {
+                  onCompletion(.failure(error))
+              }
+          }
     }
 
 }

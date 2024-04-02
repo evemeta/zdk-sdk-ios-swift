@@ -10,7 +10,9 @@ import zdkpb
 
 public protocol UserActions {
     func open(token: String) async throws -> User_Users_Public_Server_V1_User
+    func open(token: String, onCompletion: @escaping (Result<User_Users_Public_Server_V1_User, Error>) -> Void)
     func close() async throws
+    func close(onCompletion: @escaping (Result<Void, Error>) -> Void)
 }
 
 public class _UserActions: UserActions {
@@ -40,6 +42,17 @@ public class _UserActions: UserActions {
         return try User_Users_Public_Server_V1_User(serializedData: Data(jsResult.result as! Array<UInt8>))
     }
     
+    public func open(token: String, onCompletion: @escaping (Result<User_Users_Public_Server_V1_User, Error>) -> Void) {
+        Task {
+            do {
+                let result = try await self.open(token: token)
+                onCompletion(.success(result))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
+    }
+    
     public func close() async throws {
         let call = """
         try {
@@ -54,6 +67,16 @@ public class _UserActions: UserActions {
         if jsResult.error != nil {
             fatalError("failed to open user: \(jsResult.error ?? "")")
         }
+    }
     
+    public func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+        Task {
+            do {
+                try await self.close()
+                onCompletion(.success(()))
+            } catch {
+                onCompletion(.failure(error))
+            }
+        }
     }
 }
