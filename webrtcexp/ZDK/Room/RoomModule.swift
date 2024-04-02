@@ -45,7 +45,7 @@ class _RoomModule: Module<RoomEvents>, RoomModule {
     init(core: CoreModule, websocket: WebSocketModule, user: UserModule) {
         self.websocket = (websocket as! _InternalWebSocketModule)
         self.user = (user as! _UserModule)
-        self.data = RoomData(wsData: websocket.data)
+        self.data = RoomData(wsData: websocket.data, userData: user.data)
         self.webviewBridge = WebViewRoomBridgeHandler(webview: (core as! WebViewCoreModule).webview, data: self.data)
         super.init()
         self.setupHandlers()

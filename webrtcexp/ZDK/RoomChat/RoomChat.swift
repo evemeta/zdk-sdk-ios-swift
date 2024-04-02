@@ -9,20 +9,20 @@ import Foundation
 import Combine
 import os
 
-public func createRoomChat(core: Core, websocket: WebSocket, chat: Chat, room: Room) -> RoomChat {
-    return _RoomChat(core: core, websocket: websocket, chat: chat, room: room)
+public func createRoomChatModule(core: CoreModule, websocket: WebSocketModule, chat: ChatModule, room: RoomModule) -> RoomChatModule {
+    return _RoomChatModule(core: core, websocket: websocket, chat: chat, room: room)
 }
 
-public protocol RoomChat {
+public protocol RoomChatModule {
     var data: RoomChatData { get }
     var actions: RoomChatActions { get }
 }
 
-class _RoomChat: RoomChat {
-    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: User.self))
+class _RoomChatModule: RoomChatModule {
+    private static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: RoomChatModule.self))
     
-    private let websocket: _InternalWebSocket
-    internal let chat: Chat
+    private let websocket: _InternalWebSocketModule
+    internal let chat: ChatModule
     private var cancellableSet: Set<AnyCancellable> = []
     let _data: RoomChatData
     public internal(set) lazy var actions: RoomChatActions = { _RoomChatActions(parent: self) }()
@@ -34,12 +34,11 @@ class _RoomChat: RoomChat {
         }
     }
     
-    init(core: Core, websocket: WebSocket, chat: Chat, room: Room) {
-        print("room chat haj haj")
-        self.websocket = (websocket as! _InternalWebSocket)
+    init(core: CoreModule, websocket: WebSocketModule, chat: ChatModule, room: RoomModule) {
+        self.websocket = (websocket as! _InternalWebSocketModule)
         self.chat = chat
         self._data = RoomChatData(coreData: core.data, wsData: websocket.data, chatData: chat.data, roomData: room.data)
-        self.webviewBridge = WebViewRoomChatBridgeHandler(webview: (core as! WebViewCore).webview)
+        self.webviewBridge = WebViewRoomChatBridgeHandler(webview: (core as! WebViewCoreModule).webview)
     }
     
     deinit {

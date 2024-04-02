@@ -11,9 +11,9 @@ import Foundation
 //
 //}
 
-func createDeviceClass() -> Device {
+func createDeviceClass() -> DeviceModule {
     do {
-        return try createDevice();
+        return try createDeviceModule();
     } catch {
         fatalError("failed to init device module: \(error)")
     }
@@ -35,14 +35,14 @@ public class ZDK {
     let host: String
     let modules: [ZDK.Module]
     
-    public internal(set) lazy var core = { createCore(host: host) }()
-    public internal(set) lazy var user = { checkIfSelected(module: .User); return createUser(core: core) }()
-    public internal(set) lazy var websocket = { checkIfSelected(module: .WebSocket); return createWebSocket(core: core, user: user) }()
-    public internal(set) lazy var room = { checkIfSelected(module: .Room); return createRoom(core: core, websocket: websocket, user: user) }()
+    public internal(set) lazy var core = { createCoreModule(host: host) }()
+    public internal(set) lazy var user = { checkIfSelected(module: .User); return createUserModule(core: core) }()
+    public internal(set) lazy var websocket = { checkIfSelected(module: .WebSocket); return createWebSocketModule(core: core, user: user) }()
+    public internal(set) lazy var room = { checkIfSelected(module: .Room); return createRoomModule(core: core, websocket: websocket, user: user) }()
     public internal(set) lazy var device = { checkIfSelected(module: .Device); return createDeviceClass() }()
-    public internal(set) lazy var conference = { checkIfSelected(module: .Conference); return createConference(core: core, websocket: websocket, device: device, user: user, room: room) }()
-    public internal(set) lazy var chat = { checkIfSelected(module: .Chat); return createChat(core: core, websocket: websocket) }()
-    public internal(set) lazy var roomChat = { checkIfSelected(module: .RoomChat); return createRoomChat(core: core, websocket: websocket, chat: chat, room: room) }()
+    public internal(set) lazy var conference = { checkIfSelected(module: .Conference); return createConferenceModule(core: core, websocket: websocket, device: device, user: user, room: room) }()
+    public internal(set) lazy var chat = { checkIfSelected(module: .Chat); return createChatModule(core: core, websocket: websocket) }()
+    public internal(set) lazy var roomChat = { checkIfSelected(module: .RoomChat); return createRoomChatModule(core: core, websocket: websocket, chat: chat, room: room) }()
     
     init(host: String, modules: [ZDK.Module]? = nil) {
         let modules = modules ?? [.User, .WebSocket, .Room, .Device, .Conference, .Chat, .RoomChat]

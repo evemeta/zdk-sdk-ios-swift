@@ -9,13 +9,13 @@ import SwiftUI
 import Combine
 
 let zdk: ZDK = ZDK(host: "dev.zu.casa")
-let user: User = zdk.user
-let websocket: WebSocket = zdk.websocket
-let room: Room = zdk.room
-let device: Device = zdk.device
-let conference: Conference = zdk.conference
-let chat: Chat = zdk.chat
-let roomChat: RoomChat = zdk.roomChat
+let user: UserModule = zdk.user
+let websocket: WebSocketModule = zdk.websocket
+let room: RoomModule = zdk.room
+let device: DeviceModule = zdk.device
+let conference: ConferenceModule = zdk.conference
+let chat: ChatModule = zdk.chat
+let roomChat: RoomChatModule = zdk.roomChat
 
 @main
 struct webrtcexpApp: App {
