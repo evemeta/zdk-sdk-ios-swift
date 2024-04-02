@@ -13,8 +13,6 @@ enum MemberClickAction {
 }
 
 struct MemberView: View {
-    let conference: ConferenceModule
-    
     let member: MemberWithMedia
     let onClick: (MemberClickAction) -> Void
     

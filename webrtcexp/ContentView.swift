@@ -95,7 +95,7 @@ struct ContentView: View {
 
     var membersWithMediaView: some View {
         List(membersWithMedia) { member in
-            MemberView(conference: self.conference, member: member) { action in
+            MemberView(member: member) { action in
                 switch action {
                 case .block:
                     Task<Void, Never>{

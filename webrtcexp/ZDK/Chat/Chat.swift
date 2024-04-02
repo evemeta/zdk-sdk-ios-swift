@@ -27,19 +27,19 @@ public enum ChatError: Error {
     case failedToKick(reason: String)
 }
 
-public protocol Chat {
+public protocol ChatModule {
     var data: ChatData { get }
     var actions: ChatActions { get }
 }
 
-public func createChat(core: Core, websocket: WebSocket) -> Chat {
-    return _Chat(core: core, websocket: websocket)
+public func createChatModule(core: CoreModule, websocket: WebSocketModule) -> ChatModule {
+    return _ChatModule(core: core, websocket: websocket)
 }
 
-class _Chat: Module<ChatEvents>, Chat {
-    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: Chat.self))
+class _ChatModule: Module<ChatEvents>, ChatModule {
+    static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: ChatModule.self))
     
-    let websocket: _InternalWebSocket
+    let websocket: _InternalWebSocketModule
     let _data: ChatData
     public internal(set) lazy var actions: ChatActions = { _ChatActions(parent: self) }()
     var webviewBridge: WebViewChatBridgeHandler
@@ -50,10 +50,10 @@ class _Chat: Module<ChatEvents>, Chat {
         }
     }
     
-    init(core: Core, websocket: WebSocket) {
+    init(core: CoreModule, websocket: WebSocketModule) {
         print("CREATE CHAT")
-        self.websocket = (websocket as! _InternalWebSocket)
+        self.websocket = (websocket as! _InternalWebSocketModule)
         self._data = ChatData(coreData: core.data, wsData: websocket.data)
-        self.webviewBridge = WebViewChatBridgeHandler(webview: (core as! WebViewCore).webview, data: self._data)
+        self.webviewBridge = WebViewChatBridgeHandler(webview: (core as! WebViewCoreModule).webview, data: self._data)
     }
 }

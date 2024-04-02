@@ -35,9 +35,9 @@ public protocol RoomChatActions {
 }
 
 public class _RoomChatActions: RoomChatActions {
-    let parent: _RoomChat
+    let parent: _RoomChatModule
     
-    init(parent: _RoomChat) {
+    init(parent: _RoomChatModule) {
         self.parent = parent
     }
     

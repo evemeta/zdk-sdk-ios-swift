@@ -39,9 +39,9 @@ public protocol ChatActions {
 }
 
 public class _ChatActions: ChatActions {
-    let parent: _Chat
+    let parent: _ChatModule
     
-    init(parent: _Chat) {
+    init(parent: _ChatModule) {
         self.parent = parent
     }
     
