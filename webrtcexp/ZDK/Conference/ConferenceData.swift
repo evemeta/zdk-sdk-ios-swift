@@ -34,6 +34,13 @@ enum StreamPacket {
     case update(Room_Streams_Public_Server_V1_UpdateStreamPacket)
 }
 
+public enum ConferenceStatus: String {
+    case idle = "idle"
+    case loading = "loading"
+    case ready = "ready"
+    case reloading = "reloading"
+}
+
 public class ConferenceData: DataRepository {
     @Published var sender: SenderPeerConnection? = nil
     @Published var receiver: ReceiverPeerConnection? = nil
@@ -45,6 +52,7 @@ public class ConferenceData: DataRepository {
     let receiverConnectionState = CurrentValueSubject<RTCPeerConnectionState, Never>(.closed)
     let receiverICEConnectionState = CurrentValueSubject<RTCIceConnectionState, Never>(.closed)
     
+    @Published public internal(set) var status: ConferenceStatus = .idle
     @Published public internal(set) var videoCodecs: [Codec] = defaultVideoCodecs
     @Published public internal(set) var audioCodecs: [Codec] = defaultAudioCodecs
     @Published public internal(set) var maxCameraSenderBitrate = defaultMaxCameraSenderBitrate
@@ -54,6 +62,12 @@ public class ConferenceData: DataRepository {
     public let connections = CurrentValueSubject<[Room_Connections_Public_Server_V1_Connection], Never>([])
     @Published var activeSfuSubs: [SfuSub] = []
     @Published public internal(set) var membersWithMedia: [MemberWithMedia] = []
+    @Published public internal(set) var receiveTrackInfos: [String:TrackInfo] = [:]
+    @Published public internal(set) var currentSpeaker: Speaker? = nil
+    @Published var remoteSpeakers: [Speaker] = []
+    @Published var localSpeaker: Speaker? = nil
+    @Published public internal(set) var speakers: [Speaker] = []
+    public var speakerAudioLevelThreshold: Double = 0.025
     
     let streamPackets = PassthroughSubject<StreamPacket, Never>()
     let connectionPackets = PassthroughSubject<ConnectionPacket, Never>()
