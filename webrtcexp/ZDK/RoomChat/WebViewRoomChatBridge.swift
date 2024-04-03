@@ -19,15 +19,7 @@ internal class WebViewRoomChatBridgeHandler: NSObject, WKScriptMessageHandler {
         chatsModule: window.chatModuleInstance
     });
     
-    const roomChatHandler = window.webkit.messageHandlers.roomChatHandler;
-        
-    window.roomChatModuleInstance.data._fullState.val(x => {
-        console.log(x)
-    })
-    
-    const initIntervalChat = setInterval(() => {
-    }, 100);
-
+    const roomChatHandler = window.webkit.messageHandlers.roomChatHandler;    
     """
     
     init(webview: WKWebView) {

@@ -35,14 +35,10 @@ class _RoomChatModule: RoomChatModule {
     }
     
     init(core: CoreModule, websocket: WebSocketModule, chat: ChatModule, room: RoomModule) {
-        print("room chat haj haj")
         self.websocket = (websocket as! _InternalWebSocketModule)
         self.chat = chat
         self._data = RoomChatData(coreData: core.data, wsData: websocket.data, chatData: chat.data, roomData: room.data)
         self.webviewBridge = WebViewRoomChatBridgeHandler(webview: (core as! WebViewCoreModule).webview)
     }
-    
-    deinit {
-        print("room chat baj baj")
-    }
+
 }

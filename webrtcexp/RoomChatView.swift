@@ -81,7 +81,7 @@ struct RoomChatView: View {
     
     var chat: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let chatInfo = chatInfo {
+            if chatInfo != nil {
                 VStack(alignment: .center) {
                     Text("Chat status: \(chatStatus?.rawValue ?? "Unknown")")
                         .font(.headline).onReceive(roomChat.data.getChatStatus()){x in self.chatStatus = x}
