@@ -674,7 +674,7 @@
 				5EBF5F022B6C4A00007D7A7A /* WebViewCoreModule.swift in Sources */,
 				5E51CE972B3B171E00B9C86A /* WebSocketData.swift in Sources */,
 				B6DE572E2B9B16C700531F70 /* RoomChat.swift in Sources */,
-                B6EB84182B7CAD9200ECFBA1 /* WebViewChatBridge.swift in Sources */,
+				B6EB84182B7CAD9200ECFBA1 /* WebViewChatBridge.swift in Sources */,
 				B6EB84162B7CAD7A00ECFBA1 /* ChatData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
