@@ -197,13 +197,15 @@ extension _DeviceActions: VideoDeviceActions {
         (capturer as! RTCFileVideoCapturer).startCapturing(fromFileNamed: "")
         #else
         let cameraCapturer = capturer as! RTCCameraVideoCapturer
-        if cameraCapturer.captureSession.isMultitaskingCameraAccessSupported && currentConstraints.multiTaskingCamera! {
-            cameraCapturer.captureSession.beginConfiguration()
-            cameraCapturer.captureSession.isMultitaskingCameraAccessEnabled = true
-            cameraCapturer.captureSession.commitConfiguration()
-            _DeviceModule.logger.info("multitasking camera enabled")
-        }else{
-            _DeviceModule.logger.info("multitasking camera not supported")
+        if #available(iOS 16.0, *) {
+            if cameraCapturer.captureSession.isMultitaskingCameraAccessSupported && currentConstraints.multiTaskingCamera! {
+                cameraCapturer.captureSession.beginConfiguration()
+                cameraCapturer.captureSession.isMultitaskingCameraAccessEnabled = true
+                cameraCapturer.captureSession.commitConfiguration()
+                _DeviceModule.logger.info("multitasking camera enabled")
+            }else{
+                _DeviceModule.logger.info("multitasking camera not supported")
+            }
         }
 
         try await cameraCapturer.startCapture(with: self.parent.data.selectedCamera!, format: selectedFormat!, fps: Int(currentVideoConstraints.frameRate.max))

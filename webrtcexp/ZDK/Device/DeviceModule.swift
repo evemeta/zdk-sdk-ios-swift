@@ -38,6 +38,23 @@ public func createDeviceModule(customAudioDevice: RTCAudioDevice? = nil) throws 
 }
 
 
+var deviceTypes: [AVCaptureDevice.DeviceType] {
+    get {
+        var deviceTypes: [AVCaptureDevice.DeviceType] = [
+            .builtInWideAngleCamera,
+            .builtInTelephotoCamera,
+        ]
+        if #available(iOS 17.0, *) {
+            deviceTypes += [
+                .external,
+                .continuityCamera
+            ]
+        }
+        
+        return deviceTypes
+    }
+}
+
 class _DeviceModule: Module<DeviceEvents>, DeviceModule {
     static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: DeviceModule.self))
     
@@ -56,12 +73,7 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
         self._data = DeviceData(customAudioDevice)
         
         self._data.availableCameras = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [
-                .builtInWideAngleCamera,
-                .builtInTelephotoCamera,
-                .external,
-                .continuityCamera
-            ],
+            deviceTypes: deviceTypes,
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
         if let frontCamera = self._data.availableCameras.first(where: { $0.device.position == .front })?.device {
@@ -85,11 +97,7 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
     
     @objc private func handleCamerasUpdated(notification: Notification) {
         self._data.availableCameras = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [
-                .builtInWideAngleCamera,
-                .builtInTelephotoCamera,
-                .external
-            ],
+            deviceTypes: deviceTypes,
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
         self.events.forEach { delegate in

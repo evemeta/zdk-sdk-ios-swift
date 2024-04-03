@@ -43,10 +43,12 @@ class WebViewCoreModule: CoreModule {
         self._data = CoreData(host: host)
         self._serviceConfiguration = ServiceConfiguration(hostAddress: host, coreData: self._data, group: PlatformSupport.makeEventLoopGroup(loopCount: 1))
         self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
-        self.webview.isInspectable = true
+        if #available(iOS 16.4, *) {
+            self.webview.isInspectable = true
+        }
         self.webview.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         self.webviewBridge = WebViewCoreBridgeHandler(webview: self.webview)
-        let indexURL = Bundle.main.url(forResource: "index", withExtension: ".html", subdirectory: "web-zdk")!
+        let indexURL = Bundle.module.url(forResource: "index", withExtension: ".html", subdirectory: "Web")!
         self.webview.loadFileURL(indexURL, allowingReadAccessTo: indexURL.deletingLastPathComponent())
     }
     
