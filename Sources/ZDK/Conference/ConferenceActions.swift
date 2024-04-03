@@ -1,0 +1,115 @@
+//
+//  ConferenceActions.swift
+//  webrtcexp
+//
+//  Created by Patryk Rogalski on 23/02/2024.
+//
+
+import Foundation
+
+public protocol ConferenceActions {
+    func setAudioCodecs(codecs: [Codec]?) throws
+    func setVideoCodecs(codecs: [Codec]?) throws
+    func setClientMaxBitrate(bitrate: Int?) throws
+    func setUserVolume(userId: String, volume: Double) throws
+}
+
+class _ConferenceActions: ConferenceActions {
+    
+    let parent: _ConferenceModule
+    
+    init(parent: _ConferenceModule) {
+        self.parent = parent
+    }
+    
+    internal func connect(sender: Bool = true, receiver: Bool = true){
+        self.parent.concurrentQueue.async {
+            Task {
+                do {
+                    try await withThrowingTaskGroup(of: (Void).self) { group in
+                        if self.parent.data.receiver == nil && receiver {
+                            let receiver = ReceiverPeerConnection(websocket: self.parent.websocket, device: self.parent.device, room: self.parent.room, data: self.parent.data)
+                            self.parent.data.receiver = receiver
+                            group.addTask {
+                                do {
+                                    try await receiver.connect()
+                                } catch {
+                                    _ConferenceModule.logger.error("[receiver] failed to connect with sfu: \(error)")
+                                    receiver.close()
+                                    self.parent.data.receiver = nil
+                                }
+                                
+                                return
+                            }
+                        }
+                        
+                        if self.parent.data.sender == nil && sender {
+                            let sender = SenderPeerConnection(websocket: self.parent.websocket, device: self.parent.device, streamsService: self.parent.streamsService, data: self.parent.data)
+                            self.parent.data.sender = sender
+                            group.addTask {
+                                do {
+                                    try await sender.connect()
+                                } catch {
+                                    _ConferenceModule.logger.error("[sender] failed to connect with sfu: \(error)")
+                                    sender.close()
+                                    self.parent.data.sender = nil
+                                }
+                            }
+                        }
+                        
+                        for try await (_) in group {}
+                        
+                    }
+                }catch{
+                    print("_ConferenceActions connect failed: \(error)");
+                }
+                
+                
+            }
+        }
+    }
+    
+    func setAudioCodecs(codecs: [Codec]?) throws {
+        let codecs = codecs ?? defaultAudioCodecs
+        if codecs.count < 1 {
+            throw ConferenceError.setCodecs(error: "At least one audio codec is required.")
+        }
+        
+        self.parent.data.audioCodecs = codecs
+    }
+    
+    func setVideoCodecs(codecs: [Codec]?) throws {
+        let codecs = codecs ?? defaultVideoCodecs
+        if codecs.count < 1 {
+            throw ConferenceError.setCodecs(error: "At least one video codec is required.")
+        }
+        
+        self.parent.data.videoCodecs = codecs
+    }
+    
+    func setClientMaxBitrate(bitrate: Int?) throws {
+        if let bitrate = bitrate {
+            if bitrate < 1 || bitrate > 4_000_000 {
+                throw ConferenceError.setClientMaxBitrate(error: "Value out of range. The value must be between 1 - 4_000_000")
+            }
+        }
+        
+        self.parent.data.maxCameraSenderBitrate = bitrate ?? defaultMaxCameraSenderBitrate
+    }
+    
+    func setUserVolume(userId: String, volume: Double) throws {
+        if self.parent.data.userData.clientId == userId {
+            throw ConferenceError.setVolume(error: "Can not perform this action on yourself.")
+        }
+        
+        if (volume > 1 || volume < 0) {
+              throw ConferenceError.setVolume(error: "Can not perform this action (setUserVolume) using value out of range.")
+        }
+        
+        guard let memberWithMedia = (self.parent.data.membersWithMedia.first { mwm in mwm.member.userID == userId }) else {
+            throw ConferenceError.setVolume(error: "User not found")
+        }
+        
+        memberWithMedia.audio.track?.source.volume = volume
+    }
+}
