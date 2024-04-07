@@ -1,15 +1,11 @@
 //
 //  ZDK.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Sylwia Fluder on 20/03/2024.
 //
 
 import Foundation
-
-//public enum Module {
-//
-//}
 
 func createDeviceClass() -> DeviceModule {
     do {
@@ -21,16 +17,32 @@ func createDeviceClass() -> DeviceModule {
 
 extension ZDK{
     public enum Module: String {
+        /// UserModule
         case User = "User"
+        /// WebSocketModule
         case WebSocket = "WebSocket"
+        /// ChatModule
         case Chat = "Chat"
+        /// RoomModule
         case Room = "Room"
+        /// RoomChatModule
         case RoomChat = "RoomChat"
+        /// DeviceModule
         case Device = "Device"
+        /// ConferenceModule
         case Conference = "Conference"
     }
 }
-
+/// ZDK Helper
+///
+/// This is a convience class to speed up the implementation od ZDK.
+/// Once modules are selected all of them will be initilized and shortly after that ready to use. Technically there is no need to use this class, as all modules can be initialized manually.
+/// For example:
+/// ```swift
+/// let coreModule = createCoreModule(host: "zdk.zu.casa")
+/// let userModule = createUserModule(core: coreModule)
+/// let websocketModule = createWebSocketModule(core: coreModule, user: userModule)
+/// ```
 public class ZDK {
     let host: String
     let modules: [ZDK.Module]
@@ -44,6 +56,18 @@ public class ZDK {
     public internal(set) lazy var chat = { checkIfSelected(module: .Chat); return createChatModule(core: core, websocket: websocket) }()
     public internal(set) lazy var roomChat = { checkIfSelected(module: .RoomChat); return createRoomChatModule(core: core, websocket: websocket, chat: chat, room: room) }()
     
+    /// ZDK Helper
+    ///
+    ///  Helps to initilize all ZDK modules.
+    ///  Example of use:
+    ///  ```swift
+    ///     // this will only initilize UserModule, and WebSocketModule
+    ///     let zdkModules = ZDK(host: "zdk.zu.casa", modules: [.User, .WebSocket])
+    ///  ```
+    ///
+    /// - Parameters:
+    ///     - host: Host is a string representing the URL used to establish a connection to a specified environment within the ZDK system.
+    ///     - modules: List of modules to be initilized, by default if `nil` is passed to `modules` the ZDK Helper will assume we want all modules.
     public init(host: String, modules: [ZDK.Module]? = nil) {
         let modules = modules ?? [.User, .WebSocket, .Room, .Device, .Conference, .Chat, .RoomChat]
         self.host = host

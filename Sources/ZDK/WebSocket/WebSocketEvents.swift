@@ -1,6 +1,6 @@
 //
 //  WebSocketEvents.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 22/02/2024.
 //

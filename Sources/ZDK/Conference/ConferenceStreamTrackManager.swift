@@ -1,6 +1,6 @@
 //
 //  ConferenceStreamTrackManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 21/03/2024.
 //

@@ -1,17 +1,62 @@
 //
 //  ConferenceActions.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 23/02/2024.
 //
 
 import Foundation
 
+@globalActor public actor ConferenceActionsActor {
+    public static var shared = ConferenceActionsActor()
+}
+
 public protocol ConferenceActions {
-    func setAudioCodecs(codecs: [Codec]?) throws
-    func setVideoCodecs(codecs: [Codec]?) throws
-    func setClientMaxBitrate(bitrate: Int?) throws
-    func setUserVolume(userId: String, volume: Double) throws
+    /// Sets audio codecs
+    ///
+    /// Configures the audio codecs for media transmission, affecting stream quality and device compatibility.
+    ///
+    /// - Parameters:
+    ///     - codecs: List of codecs in order of preference, if set to nil the list of codecs will reset to default.
+    ///
+    /// - Throws: `ConferenceError.setCodecs` if the new list of codecs is empty.
+    @ConferenceActionsActor func setAudioCodecs(codecs: [Codec]?) throws
+    
+    /// Sets video codecs
+    ///
+    /// Configures the videos codecs for media transmission, affecting stream quality and device compatibility.
+    /// For example:
+    /// ```swift
+    /// try? conference.actions.setVideoCodecs([.AV1, .VP9, .VP8])
+    /// ```
+    /// If the `codecs` is set to `[.AV1, .VP9, .VP8]` by default all devices capable of using AV1 codec will use it.
+    /// In case if a new user joins with a device not capable of using AV1, all users will automatically be downgraded to VP9, or VP8 depending on the circumstances.
+    ///
+    /// - Parameters:
+    ///     - codecs: List of codecs in order of preference, if set to nil the list of codecs will reset to default.
+    ///
+    /// - Throws: `ConferenceError.setCodecs` if the new list of codecs is empty.
+    @ConferenceActionsActor func setVideoCodecs(codecs: [Codec]?) throws
+    
+    /// Sets max upload bitrate
+    ///
+    /// Adjusts the maximum bitrate for the client's outgoing media streams, optimizing bandwidth usage and maintaining stream quality.
+    ///
+    /// - Parameters:
+    ///     - bitrate: The maximum streaming rate in bits per second, min value is `1` and max is `4_000_000`.
+    ///
+    /// - Throws: `ConferenceError.setClientMaxBitrate` if the new bitrate falls outside the constraints.
+    @ConferenceActionsActor func setClientMaxBitrate(bitrate: Int?) throws
+    
+    /// Sets User Volume
+    ///
+    /// It gives the client possibility to change base volume of conference participants.
+    ///
+    /// - Parameters:
+    ///     - userId: Id of the targeted user.
+    ///     - volume: Value in range 0 - 1.
+    /// - Throws: `ConferenceError.setVolume` if value is out of range, or user is not found, or it was attempted to be used on the local user.
+    @ConferenceActionsActor func setUserVolume(userId: String, volume: Double) throws
 }
 
 class _ConferenceActions: ConferenceActions {

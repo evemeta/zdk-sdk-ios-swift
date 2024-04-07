@@ -1,6 +1,6 @@
 //
 //  WebSocketActions.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 04/02/2024.
 //
@@ -11,12 +11,34 @@ import SwiftProtobuf
 import zdkpb
 import Combine
 
+@globalActor public actor WebSocketActionsActor {
+    public static var shared = WebSocketActionsActor()
+}
+
 public protocol WebSocketActions {
-    func open() async throws
-    func open(onCompletion: @escaping (Result<Void, Error>) -> Void)
-    func close() async throws
-    func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
-    func close(onCompletion: @escaping (Result<Void, Error>) -> Void)
+    /// Attempts to open connection with the server.
+    ///
+    /// Executes the process to establish a WebSocket connection.
+    /// It is essential to ensure that the User Module is correctly configured prior to invoking this action.
+    ///
+    /// - Returns: Nothing is returned if connection had been established.
+    ///
+    /// - Throws: `WebSockerError.alreadyOpened` if connection is already open, or `WebSockerError.connectionFailed` is connection couldn't be established.
+    @WebSocketActionsActor func open() async throws
+    
+    /// Closes connection with the server.
+    ///
+    /// Initiates the closure or termination of the active WebSocket connection.
+    /// This action should be used to explicitly close the connection when it is no longer needed or when the application is preparing to shut down or restart its connection processes.
+    ///
+    /// - Throws: `WebSockerError.noConnection` if connection is already closed.
+    @WebSocketActionsActor func close() async throws
+    
+    /// Sends packet if connection is open
+    ///
+    /// - Throws: `WebSockerError.noConnection`if not connected with the server, or `WebSockerError.failedToPrepareMessage` if the packet cannot be prepared, or `WebSockerError.ackError` if the packet wasn't acknowledged by the server.
+    @WebSocketActionsActor func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool) async throws
+    
 }
 
 class _WebSocketActions: WebSocketActions {
@@ -27,12 +49,14 @@ class _WebSocketActions: WebSocketActions {
     }
     
     func open() async throws {
-        let currentStatus = self.parent._data.status.value
+        self.parent.amIDead()
+        
+        let currentStatus = self.parent.data.status
         if currentStatus == .connected || currentStatus == .loading {
             throw WebSockerError.alreadyOpened
         }
         
-        self.parent._data._status.value = .loading
+        self.parent.data.status = .loading
         let sendCall = """
                 try {
                   await window.wsModuleInstance.actions.open();
@@ -45,7 +69,7 @@ class _WebSocketActions: WebSocketActions {
         
         await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
         
-        let status = try await self.parent._data._status.filter({ s in
+        let status = try await self.parent.data.$status.filter({ s in
             return s == .connected || s == .interrupted
         }).async()
         
@@ -53,20 +77,11 @@ class _WebSocketActions: WebSocketActions {
             throw WebSockerError.connectionFailed
         }
     }
-    
-    public func open(onCompletion: @escaping (Result<Void, Error>) -> Void) {
-        Task {
-            do {
-                try await self.open()
-                onCompletion(.success(()))
-            } catch {
-                onCompletion(.failure(error))
-            }
-        }
-    }
 
     func close() async throws {
-        if self.parent._data.status.value == .idle {
+        self.parent.amIDead()
+        
+        if self.parent.data.status == .idle {
             throw WebSockerError.noConnection
         }
         
@@ -83,23 +98,14 @@ class _WebSocketActions: WebSocketActions {
         await self.parent.wvmh.webview.callAsyncJavaScript(sendCall, arguments: [:], in: nil, in: .page)
     }
 
-    public func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
-        Task {
-            do {
-                try await self.close()
-                onCompletion(.success(()))
-            } catch {
-                onCompletion(.failure(error))
-            }
-        }
-    }
-
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T) async throws {
         try await self.sendPacket(packet, waitForAcknowledgePacket: false)
     }
 
     func sendPacket<T : SwiftProtobuf.Message>(_ packet: T, waitForAcknowledgePacket: Bool = true) async throws {
-        if self.parent._data.status.value != .connected {
+        self.parent.amIDead()
+        
+        if self.parent.data.status != .connected {
             throw WebSockerError.noConnection
         }
 
@@ -122,7 +128,7 @@ class _WebSocketActions: WebSocketActions {
                 .Merge(
                     self.parent.onAcknowledgePacket.filter { ack in
                         ack.tag == message.tag
-                    }.map({v in v as Any}).first(), self.parent._data._status.first(where: {newStatus in newStatus != .connected}).map({v in v as Any})
+                    }.map({v in v as Any}).first(), self.parent.data.$status.first(where: {newStatus in newStatus != .connected}).map({v in v as Any})
                 ).async()
 
             if let ack = result as? Websocket_Public_Server_V1_AcknowledgePacket {

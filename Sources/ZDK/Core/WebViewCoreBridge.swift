@@ -1,6 +1,6 @@
 //
 //  WebViewCoreBridge.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 18/03/2024.
 //

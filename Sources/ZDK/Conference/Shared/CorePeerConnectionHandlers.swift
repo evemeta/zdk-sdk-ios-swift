@@ -1,6 +1,6 @@
 //
 //  CorePeerConnectionHandlers.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 14/12/2023.
 //

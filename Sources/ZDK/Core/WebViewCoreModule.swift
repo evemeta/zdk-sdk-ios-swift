@@ -1,6 +1,6 @@
 //
 //  WebViewCore.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 01/02/2024.
 //
@@ -11,6 +11,13 @@ import WebKit
 import GRPC
 import os
 
+/// Creates instance of the Core module.
+///
+/// Core module is required by all other modules, as they all depend on the functionality it provides.
+///
+/// - Parameters:
+///    - host: Host is a string representing the URL used to establish a connection to a specified environment within the ZDK system.
+///
 public func createCoreModule(host: String) -> CoreModule {
     return WebViewCoreModule(host: host)
 }

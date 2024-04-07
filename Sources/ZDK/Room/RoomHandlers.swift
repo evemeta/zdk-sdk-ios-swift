@@ -1,6 +1,6 @@
 //
 //  RoomHandlers.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 23/02/2024.
 //
@@ -32,7 +32,7 @@ extension _RoomModule {
         _RoomModule.logger.debug("handleKickMemberPacket")
         defer {
             self.events.forEach { delegate in
-                delegate.onUserKicked(packet)
+                delegate.onUserKicked(userId: packet.userID, reason: packet.reason)
             }
         }
     
@@ -42,7 +42,7 @@ extension _RoomModule {
         _RoomModule.logger.debug("handleRoomJoinPacket")
         defer {
             self.events.forEach { delegate in
-                delegate.onUserEntered(packet)
+                delegate.onUserEntered(packet.member)
             }
         }
         
@@ -57,7 +57,7 @@ extension _RoomModule {
         _RoomModule.logger.debug("handleRoomLeavePacket")
         defer {
             self.events.forEach { delegate in
-                delegate.onUserLeft(packet)
+                delegate.onUserLeft(packet.member)
             }
         }
         

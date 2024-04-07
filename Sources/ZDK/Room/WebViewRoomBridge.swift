@@ -1,6 +1,6 @@
 //
 //  WebViewRoomBridge.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 24/01/2024.
 //
@@ -45,6 +45,10 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     window.roomModuleInstance.data.chatId.onAutoChange((value) => {
        window.webkit.messageHandlers.roomHandler.postMessage({name: "chatId", data: value || undefined});
     });
+    
+    window.roomModuleInstance.data.capacity.onAutoChange((value) => {
+       window.webkit.messageHandlers.roomHandler.postMessage({name: "capacity", data: value || -1});
+    });
     """
     
     init(webview: WKWebView, data: RoomData) {
@@ -74,14 +78,14 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.members, fromJSON: true)
+            self.data.handleUpdate(data, variable: &self.data.members, fromJSON: true)
             break
         case "blockedMembersIds":
             guard let data = dict["data"]! as? NSArray else {
                 return
             }
             
-            self.data.handleUpdate(data, subject: self.data.blockedMembersIds)
+            self.data.handleUpdate(data, variable: &self.data.blockedMembersIds)
             break
         case "status":
             let newStatus = RoomStatus(rawValue: dict["data"]! as! String)!
@@ -94,7 +98,14 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             
-            self.data.chatId.value = data
+            self.data.chatId = data
+            return
+        case "capacity":
+            guard let data = dict["data"] as? Int else {
+                return
+            }
+            
+            self.data.capacity = data
             return
         default:
             print("unhandled data in roomHandler")

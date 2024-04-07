@@ -1,6 +1,6 @@
 //
 //  ConfereceMembersWithMediaManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 28/02/2024.
 //
@@ -28,12 +28,6 @@ extension _ConferenceModule {
             self.data.membersWithMedia = membersWithMedia
             _ConferenceModule.logger.debug("TrackManager receiveValue!!!!!!!!!!")
         }.store(in: &self.cancellableSet)
-        
-        self.data.streams.sink { completion in
-
-        } receiveValue: { _ in
-
-        }.store(in: &self.cancellableSet)
     }
 }
 
@@ -44,7 +38,7 @@ class MembersWithMediaManager {
                 return $0
             }
         
-        return Publishers.CombineLatest4(conference.data.streams, conference.data.connections, conference.data.$activeSfuSubs, localTracksPublisher)
+        return Publishers.CombineLatest4(conference.data.$streams, conference.data.$connections, conference.data.$activeSfuSubs, localTracksPublisher)
             .receive(on: conference.serialQueue)
             .debounce(for: .milliseconds(100), scheduler: conference.serialQueue)
             .map({ streams, connections, _, _ in
@@ -52,11 +46,11 @@ class MembersWithMediaManager {
                 let clientVideoTrack = conference.device.data.localVideoTrack
                 let clientAudioTrack = conference.device.data.localAudioTrack
 
-                let members = conference.data.roomData.members.value
+                let members = conference.data.roomData.members
                 let clientAudio = conference.data.getClientStream(.audio)
                 let clientVideo = conference.data.getClientStream(.video)
                 
-                let getStatus: (String, Room_Streams_Public_Server_V1_Kind) -> (MediaStatus, RTCMediaStreamTrack?) = { userId, kind in
+                let getStatus: (String, StreamKind) -> (MediaStatus, RTCMediaStreamTrack?) = { userId, kind in
                     let stream = clientId == userId ? (kind == .audio ? clientAudio : clientVideo) : streams.first(where: {$0.userID == userId && $0.kind == kind})
                     let track = conference.data.getTrackFor(mediaType: kind == .audio ? .audio : .video, userId: userId)
                     let clientTrack = kind == .audio ? clientAudioTrack : clientVideoTrack

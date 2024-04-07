@@ -1,6 +1,6 @@
 //
 //  CombineEmptySink.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 02/01/2024.
 //

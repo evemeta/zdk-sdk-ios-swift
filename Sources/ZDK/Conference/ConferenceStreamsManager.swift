@@ -1,6 +1,6 @@
 //
 //  ConferenceStreamsManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 01/03/2024.
 //
@@ -65,7 +65,7 @@ class ConferenceStreamsManager {
     }
     
     func handleMemberKick(userId: String){
-        self.conference.data.streams.value
+        self.conference.data.streams
             .filter { value in
                 value.userID == userId
             }
@@ -84,8 +84,8 @@ class ConferenceStreamsManager {
             }
     }
     
-    func loadInitialState() -> Future<[Room_Streams_Public_Server_V1_Stream], Error> {
-        return Future<[Room_Streams_Public_Server_V1_Stream], Error> { promise in
+    func loadInitialState() -> Future<[RoomStream], Error> {
+        return Future<[RoomStream], Error> { promise in
             Task {
                 do {
                     let streams = try await self.conference.streamsService.select(Room_Streams_Public_Server_V1_SelectRequest.with({
@@ -130,7 +130,7 @@ class ConferenceStreamsManager {
                         let oldStatues = self.conference.data.conferenceSyncStatuses
                         self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: oldStatues.connections)
                         self.lastUpdate = Date()
-                        self.conference.data.streams.value = streams
+                        self.conference.data.streams = streams
                     }
             })
             .map({
@@ -147,7 +147,7 @@ class ConferenceStreamsManager {
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
             .tryTap { (packets: [StreamPacket]) in
-                var values = self.conference.data.streams.value
+                var values = self.conference.data.streams
                 packets.forEach { streamPacket in
                     switch streamPacket {
                     case .delete(let deletePacket):
@@ -188,11 +188,9 @@ class ConferenceStreamsManager {
                         break
                     }
                 }
-                self.conference.data.streams.value = values
+                self.conference.data.streams = values
             }
-            .map({ _ in
-                return ()
-            })
+            .mapToVoid()
             .eraseToAnyPublisher()
     }
 }

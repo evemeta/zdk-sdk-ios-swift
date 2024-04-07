@@ -1,6 +1,6 @@
 //
 //  DeviceActions.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Sylwia Fluder on 06/02/2024.
 //
@@ -8,7 +8,12 @@
 import Foundation
 import WebRTC
 
+@globalActor public actor DeviceActionsActor {
+    public static var shared = DeviceActionsActor()
+}
+
 public protocol DeviceActions {
+    
 }
 
 public class _DeviceActions: DeviceActions {

@@ -1,6 +1,6 @@
 //
 //  ConferenceSpeakersManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 02/04/2024.
 //

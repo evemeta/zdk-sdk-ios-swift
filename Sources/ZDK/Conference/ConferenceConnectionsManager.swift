@@ -1,6 +1,6 @@
 //
 //  ConferenceConnectionsManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 19/03/2024.
 //
@@ -64,7 +64,7 @@ class ConferenceConnectionsManager {
     }
     
     func handleMemberKick(userId: String){
-        self.conference.data.connections.value
+        self.conference.data.connections
             .filter { value in
                 value.userID == userId
             }
@@ -83,8 +83,8 @@ class ConferenceConnectionsManager {
             }
     }
     
-    func loadInitialState() -> Future<[Room_Connections_Public_Server_V1_Connection], Error> {
-        return Future<[Room_Connections_Public_Server_V1_Connection], Error> { promise in
+    func loadInitialState() -> Future<[RoomConnection], Error> {
+        return Future<[RoomConnection], Error> { promise in
             Task {
                 do {
                     let streams = try await self.conference.connectionsService.select(Room_Connections_Public_Server_V1_SelectRequest.with({
@@ -129,7 +129,7 @@ class ConferenceConnectionsManager {
                         let oldStatues = self.conference.data.conferenceSyncStatuses
                         self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: oldStatues.streams, connections: .idle)
                         self.lastUpdate = Date()
-                        self.conference.data.connections.value = connections
+                        self.conference.data.connections = connections
                     }
             })
             .map({
@@ -146,7 +146,7 @@ class ConferenceConnectionsManager {
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
             .tryTap { (packets: [ConnectionPacket]) in
-                var values = self.conference.data.connections.value
+                var values = self.conference.data.connections
                 packets.forEach { packet in
                     switch packet {
                     case .delete(let deletePacket):
@@ -187,7 +187,7 @@ class ConferenceConnectionsManager {
                         break
                     }
                 }
-                self.conference.data.connections.value = values
+                self.conference.data.connections = values
             }
             .map({ _ in
                 return ()

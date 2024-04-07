@@ -1,6 +1,6 @@
 //
 //  AudioSessionHandler.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 19/03/2024.
 //

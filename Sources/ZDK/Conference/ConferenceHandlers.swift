@@ -1,6 +1,6 @@
 //
 //  ConferenceHandlers.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 23/02/2024.
 //

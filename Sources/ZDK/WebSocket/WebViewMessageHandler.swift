@@ -1,6 +1,6 @@
 //
 //  WebViewMessageHandler.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 13/12/2023.
 //
@@ -12,7 +12,7 @@ import zdkpb
 
 internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
-    private let data: WKWebViewWebSocketData
+    private let data: WebSocketData
     private let onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>
     private let messageHandlerFunc: (String, NSArray) -> ()
     private let js = """
@@ -31,7 +31,7 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
     });
     """
     
-    init(webview: WKWebView, data: WKWebViewWebSocketData, onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>, messageHandlerFunc: @escaping (String, NSArray) -> ()) {
+    init(webview: WKWebView, data: WebSocketData, onAcknowledgePacket: PassthroughSubject<Websocket_Public_Server_V1_AcknowledgePacket, Never>, messageHandlerFunc: @escaping (String, NSArray) -> ()) {
         self.webview = webview
         self.data = data
         self.onAcknowledgePacket = onAcknowledgePacket
@@ -59,8 +59,8 @@ internal class WebViewMessageHandler: NSObject, WKScriptMessageHandler {
             return
         case "status":
             let newStatus = TransportStatus(rawValue: dict["data"]! as! String)!
-            if newStatus != data._status.value {
-                data._status.value = newStatus
+            if newStatus != data.status {
+                data.status = newStatus
             }
             return
         case "host":

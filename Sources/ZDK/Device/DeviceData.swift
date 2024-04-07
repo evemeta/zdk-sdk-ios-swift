@@ -1,6 +1,6 @@
 //
 //  DeviceData.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Sylwia Fluder on 05/02/2024.
 //

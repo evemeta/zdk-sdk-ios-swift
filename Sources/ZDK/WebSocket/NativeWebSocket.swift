@@ -1,6 +1,6 @@
 //
 //  NativeWebSocket.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 26/02/2024.
 //

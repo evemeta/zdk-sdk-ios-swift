@@ -1,6 +1,6 @@
 //
 //  Sender.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 04/12/2023.
 //

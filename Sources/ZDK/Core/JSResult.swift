@@ -1,6 +1,6 @@
 //
 //  JSResult.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 04/02/2024.
 //

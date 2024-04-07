@@ -1,6 +1,6 @@
 //
-//  Device.swift
-//  webrtcexp
+//  DeviceModule.swift
+//  ZDK
 //
 //  Created by Patryk Rogalski on 01/12/2023.
 //
@@ -23,11 +23,32 @@ private let x = RTCInitializeSSL()
 
 public typealias CombinedDeviceActions = DeviceActions & AudioDeviceActions & VideoDeviceActions
 
+/// DeviceModule
+///
+/// The DeviceManager module in ZDK is dedicated to managing a device's microphones and cameras.
+/// It provides users with the capability to switch among available cameras or microphones as needed.
+/// This module furnishes developers with straightforward access to these feeds, allowing them to integrate and present them as desired in their applications.
+/// If any permission-related issues arise, the module produces clear error messages, ensuring that developers can relay user-friendly notifications to end-users, guiding them to address any access concerns.
 public protocol DeviceModule {
     var data: DeviceData { get }
     var actions: CombinedDeviceActions { get }
+    
+    /// Destroys Module
+    ///
+    /// Use this function if you're planning to not use any of the functions in this module.
+    /// This will clean up everything to the state as if it was never used.
+    /// However, keep in mind that if you destroy a module that is used by another one as a dependency it will break.
+    func destroy()
 }
 
+/// Creates device module.
+///
+/// Creates and initilizes the device module which takes care or video & audio in a nice and simple to use package.
+/// For more complex cases the user of this SDK can provide the DeviceModule with a custom implementation of `RTCAudioDevice`
+/// which is responsible for handling the recording and playback of all audio provided by ZDK.
+///
+/// - Parameters:
+///     - customAudioDevice: Custom implementation of `RTCAudioDevice`, by default `nil`.
 public func createDeviceModule(customAudioDevice: RTCAudioDevice? = nil) throws -> DeviceModule  {
     do {
         return try _DeviceModule(customAudioDevice: customAudioDevice)

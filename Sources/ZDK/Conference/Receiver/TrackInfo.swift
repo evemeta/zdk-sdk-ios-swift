@@ -1,6 +1,6 @@
 //
 //  TrackInfo.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 28/03/2024.
 //

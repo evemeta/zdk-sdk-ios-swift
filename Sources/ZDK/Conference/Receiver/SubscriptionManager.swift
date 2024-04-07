@@ -1,6 +1,6 @@
 //
 //  SubscriptionManager.swift
-//  webrtcexp
+//  ZDK
 //
 //  Created by Patryk Rogalski on 02/01/2024.
 //
@@ -83,13 +83,13 @@ class SubscriptionManager {
     static func start(receiverConnection: ReceiverPeerConnection) -> AnyPublisher<[SfuSub], Error> {
         let userId = receiverConnection.data.userData.clientId
         let resubPublisher = CurrentValueSubject<Void, Never>(())
-        let otherMemberStreams = Publishers.CombineLatest(receiverConnection.data.streams, resubPublisher).map { (streams, _) in
+        let otherMemberStreams = Publishers.CombineLatest(receiverConnection.data.$streams, resubPublisher).map { (streams, _) in
             return streams.filter { stream in
                 return stream.userID != userId
             }
         }
         
-        let otherMemberTransmitConnections = receiverConnection.data.connections.map { connections in
+        let otherMemberTransmitConnections = receiverConnection.data.$connections.map { connections in
             connections.filter { connection in
                 connection.userID != userId && connection.kind == .transmit
             }
@@ -147,46 +147,5 @@ class SubscriptionManager {
             }
             .delay(for: .milliseconds(500), scheduler: receiverConnection.serialQueue)
             .eraseToAnyPublisher()
-        
-//        return Publishers.CombineLatest3(otherMemberStreams, otherMemberTransmitConnections, receiverConnection.$communicationReady)
-//            .receive(on: receiverConnection.serialQueue)
-//            .filter { (_, _, communicationReady) in return communicationReady }
-//            .debounce(for: .milliseconds(50), scheduler: receiverConnection.serialQueue)
-//            .map { (streams, connections, connectionState) in
-//                let streamsWithConnections = streams.filter { stream in
-//                    return connections.first { connection in return connection.userID == stream.userID } != nil
-//                }
-//                let newSubs = streamsWithConnections.toSfuSubs()
-//                let activeSubs = receiverConnection.activeSfuSubs
-//                let changes: AddedRemoved = createComparisonOfSfuSubs(newSubs: newSubs, activeSubs: activeSubs)
-//                return (changes)
-//            }
-//            .removeDuplicates()
-//            .filter { (ar: AddedRemoved) in
-//                return !ar.added.isEmpty || !ar.removed.isEmpty
-//            }
-//            .buffer(size: 1, prefetch: .byRequest, whenFull: .dropOldest)
-//            .map { (ar: AddedRemoved) in
-//                receiverConnection.logger.debug("started subscribing. Changes: \n\n[+]\(ar.added)\n\n[-]\(ar.removed)")
-//                let changesInStreamInfo = Transceivers.adjust(receiverConnection: receiverConnection, toAdd: ar.added, toRemove: ar.removed)
-//                return changesInStreamInfo
-//            }
-//            .flatMap(maxPublishers: .max(1)) { (addRequests: [Sfu_Public_Server_V1_StreamInfo], removalRequests: [Sfu_Public_Server_V1_StreamInfo]) in
-//                receiverConnection.logger.debug("flatMap")
-//                return receiverConnection.renegotiate(addRequests: addRequests, removeRequests: removalRequests)
-//            }
-//            .map { (streams: Sfu_Public_Server_V1_StreamsPacket) in
-//                let addedInSubs = streams.addRequests.toSfuSubs()
-//                let removedInSubs = streams.removalRequests.toSfuSubs()
-//                receiverConnection.logger.debug("activeSfuSubs updated, acceptedChanges: \n\n[+]\(addedInSubs)\n\n[-]\(removedInSubs)")
-//                var updatedRemoved = receiverConnection.activeSfuSubs.filter { currentSfuSub in
-//                    return !removedInSubs.contains { removedSub in return removedSub == currentSfuSub }
-//                }
-//                addedInSubs.forEach { newSub in updatedRemoved.append(newSub) }
-//                receiverConnection.activeSfuSubs = updatedRemoved
-//                return updatedRemoved
-//            }
-//            .delay(for: .milliseconds(500), scheduler: receiverConnection.serialQueue)
-//            .eraseToAnyPublisher()
     }
 }
