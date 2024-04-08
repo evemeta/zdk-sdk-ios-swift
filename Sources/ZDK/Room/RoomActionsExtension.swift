@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension RoomActions {
+public extension RoomActions {
     
     func joinRoom(roomId: String, forceEnter: Bool, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {

@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension WebSocketActions {
+public extension WebSocketActions {
     
     /// Attempts to open connection with the server.
     ///
@@ -18,7 +18,7 @@ extension WebSocketActions {
     ///     - onCompletion: A closure that will execute with either Void on success or Error on failure.
     ///
     /// - Throws: `WebSockerError.alreadyOpened` if connection is already open, or `WebSockerError.connectionFailed` is connection couldn't be established.
-    public func open(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func open(onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.open()
@@ -36,7 +36,7 @@ extension WebSocketActions {
     ///
     /// - Parameters:
     ///     - onCompletion: A closure that will execute with either Void on success or Error on failure.
-    public func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.close()

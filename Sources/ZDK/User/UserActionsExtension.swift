@@ -8,7 +8,7 @@
 import Foundation
 import zdkpb
 
-extension UserActions {
+public extension UserActions {
     
     /// Initiaties user, using the `token` as identification.
     ///
@@ -18,7 +18,7 @@ extension UserActions {
     /// - Parameters:
     ///   - token: A unique string that validates and represents a user in the ZDK framework.
     ///   - onCompletion: A closure that will execute with either "Authenticated user's information" or an error after completion.
-    public func open(token: String, onCompletion: @escaping (Result<User, Error>) -> Void) {
+    func open(token: String, onCompletion: @escaping (Result<User, Error>) -> Void) {
         Task {
             do {
                 let result = try await self.open(token: token)
@@ -36,7 +36,7 @@ extension UserActions {
     ///
     /// - Parameters:
     ///   - onCompletion: A closure that will execute upon completion.
-    public func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func close(onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.close()

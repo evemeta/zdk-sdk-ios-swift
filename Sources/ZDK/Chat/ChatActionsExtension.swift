@@ -7,8 +7,8 @@
 
 import Foundation
 
-extension ChatActions {
-    public func joinChat(chatId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+public extension ChatActions {
+    func joinChat(chatId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.joinChat(chatId: chatId)
@@ -20,7 +20,7 @@ extension ChatActions {
         }
     }
     
-    public func leaveChat(chatId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func leaveChat(chatId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.leaveChat(chatId: chatId)
@@ -31,7 +31,7 @@ extension ChatActions {
         }
     }
     
-    public func sendMessage(chatId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func sendMessage(chatId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.sendMessage(chatId: chatId, content: content)
@@ -42,7 +42,7 @@ extension ChatActions {
         }
     }
     
-    public func updateMessage(chatId: String, messageId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func updateMessage(chatId: String, messageId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.updateMessage(chatId: chatId, messageId: messageId, content: content)
@@ -53,7 +53,7 @@ extension ChatActions {
         }
     }
     
-    public func deleteMessage(chatId: String, messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func deleteMessage(chatId: String, messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.deleteMessage(chatId: chatId, messageId: messageId)
@@ -64,7 +64,7 @@ extension ChatActions {
         }
     }
     
-    public func resendMessage(chatId: String, messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func resendMessage(chatId: String, messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.resendMessage(chatId: chatId, messageId: messageId)
@@ -75,7 +75,7 @@ extension ChatActions {
         }
     }
     
-    public func blockChatMember(chatId: String, chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func blockChatMember(chatId: String, chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.blockChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: duration, reason: reason)
@@ -86,7 +86,7 @@ extension ChatActions {
         }
     }
     
-    public func blockChatMember(chatId: String, chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func blockChatMember(chatId: String, chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.blockChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: duration)
@@ -97,7 +97,7 @@ extension ChatActions {
         }
     }
     
-    public func unblockChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func unblockChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.unblockChatMember(chatId: chatId, chatMemberId: chatMemberId)
@@ -108,7 +108,7 @@ extension ChatActions {
         }
     }
     
-    public func muteChatMember(chatId: String, chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func muteChatMember(chatId: String, chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.muteChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: duration, reason: reason)
@@ -119,7 +119,7 @@ extension ChatActions {
         }
     }
     
-    public func muteChatMember(chatId: String, chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func muteChatMember(chatId: String, chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.muteChatMember(chatId: chatId, chatMemberId: chatMemberId, duration: duration)
@@ -130,7 +130,7 @@ extension ChatActions {
         }
     }
     
-    public func unmuteChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func unmuteChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.unmuteChatMember(chatId: chatId, chatMemberId: chatMemberId)
@@ -141,7 +141,7 @@ extension ChatActions {
         }
     }
     
-    public func kickChatMember(chatId: String, chatMemberId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func kickChatMember(chatId: String, chatMemberId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.kickChatMember(chatId: chatId, chatMemberId: chatMemberId, reason: reason)
@@ -152,7 +152,7 @@ extension ChatActions {
         }
     }
     
-    public func kickChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func kickChatMember(chatId: String, chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.kickChatMember(chatId: chatId, chatMemberId: chatMemberId)

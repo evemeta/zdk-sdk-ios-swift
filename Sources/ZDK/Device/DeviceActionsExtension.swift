@@ -7,9 +7,9 @@
 
 import Foundation
 
-extension AudioDeviceActions {
+public extension AudioDeviceActions {
     
-    public func turnOnMic(constraints: AudioConstraints = AudioConstraints(), onCompletion: @escaping (Result<Void, Error>) -> Void){
+    func turnOnMic(constraints: AudioConstraints = AudioConstraints(), onCompletion: @escaping (Result<Void, Error>) -> Void){
         Task{
             do {
                 try await self.turnOnMic(constraints: constraints)
@@ -22,9 +22,9 @@ extension AudioDeviceActions {
     
 }
 
-extension VideoDeviceActions {
+public extension VideoDeviceActions {
     
-    public func turnOnCam(constraints: CameraConstraints? = nil, completionHandler handler: @escaping (Error?) -> Void){
+    func turnOnCam(constraints: CameraConstraints? = nil, completionHandler handler: @escaping (Error?) -> Void){
         Task{
             do {
                 try await self.turnOnCam(constraints: constraints)
@@ -35,7 +35,7 @@ extension VideoDeviceActions {
         }
     }
     
-    public func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func switchCam(onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
               do {
                   try await self.switchCam()

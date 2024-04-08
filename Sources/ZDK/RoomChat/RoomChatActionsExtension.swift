@@ -7,8 +7,8 @@
 
 import Foundation
 
-extension RoomChatActions {
-    public func sendMessage(content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+public extension RoomChatActions {
+    func sendMessage(content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.sendMessage(content: content)
@@ -19,7 +19,7 @@ extension RoomChatActions {
         }
     }
     
-    public func updateMessage(messageId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func updateMessage(messageId: String, content: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.updateMessage(messageId: messageId, content: content)
@@ -30,7 +30,7 @@ extension RoomChatActions {
         }
     }
     
-    public func deleteMessage(messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func deleteMessage(messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.deleteMessage(messageId: messageId)
@@ -41,7 +41,7 @@ extension RoomChatActions {
         }
     }
     
-    public func resendMessage(messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func resendMessage(messageId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.resendMessage(messageId: messageId)
@@ -52,7 +52,7 @@ extension RoomChatActions {
         }
     }
     
-    public func blockChatMember(chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func blockChatMember(chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.blockChatMember(chatMemberId: chatMemberId, duration: duration, reason: reason)
@@ -64,7 +64,7 @@ extension RoomChatActions {
         }
     }
     
-    public func blockChatMember(chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func blockChatMember(chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.blockChatMember(chatMemberId: chatMemberId, duration: duration)
@@ -76,7 +76,7 @@ extension RoomChatActions {
         }
     }
     
-    public func unblockChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func unblockChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.unblockChatMember(chatMemberId: chatMemberId)
@@ -88,7 +88,7 @@ extension RoomChatActions {
         }
     }
     
-    public func muteChatMember(chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func muteChatMember(chatMemberId: String, duration: Int, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.muteChatMember(chatMemberId: chatMemberId, duration: duration, reason: reason)
@@ -100,7 +100,7 @@ extension RoomChatActions {
         }
     }
     
-    public func muteChatMember(chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func muteChatMember(chatMemberId: String, duration: Int, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.muteChatMember(chatMemberId: chatMemberId, duration: duration)
@@ -112,7 +112,7 @@ extension RoomChatActions {
         }
     }
     
-    public func unmuteChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func unmuteChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.unmuteChatMember(chatMemberId: chatMemberId)
@@ -124,7 +124,7 @@ extension RoomChatActions {
         }
     }
     
-    public func kickChatMember(chatMemberId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func kickChatMember(chatMemberId: String, reason: String?, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.kickChatMember(chatMemberId: chatMemberId, reason: reason)
@@ -136,7 +136,7 @@ extension RoomChatActions {
         }
     }
     
-    public func kickChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
+    func kickChatMember(chatMemberId: String, onCompletion: @escaping (Result<Void, Error>) -> Void) {
         Task {
             do {
                 try await self.kickChatMember(chatMemberId: chatMemberId)
