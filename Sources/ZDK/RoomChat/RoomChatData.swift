@@ -15,7 +15,7 @@ public class RoomChatData: DataRepository {
     let chatData: ChatData
     let roomData: RoomData
     
-    var chatId: Published<String?>.Publisher {
+    public var chatId: Published<String?>.Publisher {
         get {
             return roomData.$chatId
         }
