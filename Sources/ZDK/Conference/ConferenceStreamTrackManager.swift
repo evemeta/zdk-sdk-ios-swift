@@ -63,8 +63,8 @@ class ConferenceStreamTrackManager {
         
         let serialQueue = conference.serialQueue
         return hasStream
-            .combineLatest(conference.data.$conferenceSyncStatuses)
-            .filter { $1.streams == .idle}
+            .combineLatest(conference.data.$conferenceSyncStatuses, conference.room.data.$roomId)
+            .filter { $1.streams == .idle && $2 != nil}
             .receive(on: serialQueue)
             .debounce(for: .milliseconds(100), scheduler: serialQueue)
             .compactMap { $0.0 }

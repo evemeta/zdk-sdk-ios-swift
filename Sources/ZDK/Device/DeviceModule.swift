@@ -156,14 +156,11 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
 //        }catch{
 //            _Device.logger.error("Error changing AudioSession category: \(error)")
 //        }
-        
-        
 //        self.rtcAudioSession.useManualAudio = true
 //        self.rtcAudioSession.isAudioEnabled = false
-        
-////        self.rtcAudioSession.
+//        self.rtcAudioSession.
 //        print(self.rtcAudioSession.currentRoute)
-////        self.rtcAudioSession.setOutputDataSource(AVAudioSessionDataSourceDescription)
+//        self.rtcAudioSession.setOutputDataSource(AVAudioSessionDataSourceDescription)
         
         self.rtcAudioSession.lockForConfiguration()
         do{

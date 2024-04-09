@@ -238,7 +238,7 @@ func parseSDP(sdp: String) -> SDP {
                 codecLines = []
             }
             
-            let codecInfo = line.components(separatedBy: "a=rtpmap:")[0].split(separator: " ")
+            let codecInfo = line.components(separatedBy: "a=rtpmap:")[1].split(separator: " ")
             codecId = String(codecInfo[0])
             codecName = String(codecInfo[1].split(separator: "/")[0])
         }
@@ -261,7 +261,7 @@ func parseSDP(sdp: String) -> SDP {
         
         if type != "" {
             if line.hasPrefix("a=extmap:") {
-                let ext = line.components(separatedBy: "a=extmap:")[0].components(separatedBy:  " ")
+                let ext = line.components(separatedBy: "a=extmap:")[1].components(separatedBy:  " ")
                 extMap.append((String(ext[0]), String(ext[1])))
             }
             
