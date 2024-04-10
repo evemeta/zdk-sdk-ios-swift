@@ -87,12 +87,18 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
     }
     
     override func destroy() {
-        self.cleanUp()
+        self.onRoomLeave()
         super.destroy()
         
     }
     
-    func cleanUp(){
+    func onRoomJoin(){
+        self.startMembersWithMediaProcessor()
+        self.startStreamTrackManager()
+        self.startSpeakerDataProcessor()
+    }
+    
+    func onRoomLeave(){
         if let receiver = self.data.receiver {
             receiver.close()
             self.data.receiver = nil
@@ -106,6 +112,13 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
         self.data.streams = []
         self.data.connections = []
         self.data.status = .idle
+        
+        for cancel in self.roomCancellableSet {
+            cancel.cancel()
+        }
+        
+        self.roomCancellableSet.removeAll()
+        
         self.data.currentSpeaker = nil
         self.data.speakers = []
         self.data.remoteSpeakers = []
