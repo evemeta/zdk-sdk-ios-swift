@@ -69,7 +69,7 @@ extension _ConferenceModule {
     }
     
     private func handleKickMemberPacket(_ packet: Room_Members_Public_Server_V1_KickMemberPacket){
-        self.connectionsManager.handleMemberKick(userId: packet.userID)
-        self.streamsManager.handleMemberKick(userId: packet.userID)
+        self.connectionsPacketProcessor.handleMemberKick(userId: packet.userID)
+        self.streamsPacketProcessor.handleMemberKick(userId: packet.userID)
     }
 }

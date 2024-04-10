@@ -14,19 +14,19 @@ extension SenderPeerConnection {
     func setupTrackListeners(){
         self.data.$maxCameraSenderBitrate
             .sink { value in
-                print("max bitrate set to: \(value)")
+                _ConferenceModule.logger.debug("Camera Transceiver max bitrate set to: \(value)")
                 self.cameraTransceiver.sender.parameters.encodings[0].maxBitrateBps = value as NSNumber
             }
             .store(in: &self.cancellableSet)
         self.device.data.$localVideoTrack
             .sink { track in
-                print("cameraTransceiver will new be set to: \(String(describing: track))")
+                _ConferenceModule.logger.debug("Camera Transceiver Track is now set to: \(String(describing: track))")
                 self.cameraTransceiver.sender.track = track
             }
             .store(in: &self.cancellableSet)
         self.device.data.$localAudioTrack
             .sink { track in
-                print("microphoneTransceiver will new be set to: \(String(describing: track))")
+                _ConferenceModule.logger.debug("Microphone Transceiver Track is now set to: \(String(describing: track))")
                 self.microphoneTransceiver.sender.track = track
             }
             .store(in: &self.cancellableSet)

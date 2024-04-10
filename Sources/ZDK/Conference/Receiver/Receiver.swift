@@ -76,9 +76,7 @@ internal class ReceiverPeerConnection: CorePeerConnection {
         ].forEach { $0.store(in: &cancellableSet) }
         
         Task{
-//            try await self.connect()
-            self.startSubscriptionManager()
-//            self.setupTrackListeners()
+            self.startSubscriptionProcessor()
         }
         
     }

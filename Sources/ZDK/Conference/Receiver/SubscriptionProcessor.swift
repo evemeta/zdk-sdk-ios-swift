@@ -44,8 +44,8 @@ extension Array where Element == Sfu_Public_Server_V1_StreamInfo {
 
 extension ReceiverPeerConnection {
     
-    func startSubscriptionManager(){
-        SubscriptionManager.start(receiverConnection: self).sink { completion in
+    func startSubscriptionProcessor(){
+        SubscriptionProcessor.start(receiverConnection: self).sink { completion in
             print("!!£@@@@!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
             self.log("SubscriptionManager completion ->")
             switch completion{
@@ -73,7 +73,7 @@ extension AddedRemoved: Equatable {
     }
 }
 
-class SubscriptionManager {
+class SubscriptionProcessor {
     static func createComparisonOfSfuSubs(newSubs: [SfuSub], activeSubs: [SfuSub]) -> AddedRemoved {
         let added = newSubs.filter { sub in !activeSubs.contains { $0 == sub } }
         let removed = activeSubs.filter { sub in !newSubs.contains { $0 == sub } }

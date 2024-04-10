@@ -10,7 +10,7 @@ import Combine
 
 
 extension _ConferenceModule {
-    func startSpeakersListener(){
+    func startSpeakerDataProcessor(){
         self.device.data.$localAudioTrack
             .tap { audioTrack in
                 if audioTrack == nil {
@@ -20,16 +20,16 @@ extension _ConferenceModule {
             .mapToVoid()
             .eraseToAnyPublisher()
             .emptySink()
-            .store(in: &self.cancellableSet)
+            .store(in: &self.roomCancellableSet)
         
-        SpeakersListener
+        SpeakerDataProcessor
             .start(conference: self)
             .emptySink()
-            .store(in: &self.cancellableSet)
+            .store(in: &self.roomCancellableSet)
     }
 }
 
-class SpeakersListener {
+class SpeakerDataProcessor {
     static func start(conference: _ConferenceModule) -> AnyPublisher<Void, Never>{
         Publishers.CombineLatest(conference.data.$localSpeaker, conference.data.$remoteSpeakers)
             .tap { (localSpeaker, remoteSpeakers) in

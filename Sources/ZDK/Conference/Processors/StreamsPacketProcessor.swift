@@ -1,8 +1,8 @@
 //
-//  ConferenceConnectionsManager.swift
+//  ConferenceStreamsManager.swift
 //  ZDK
 //
-//  Created by Patryk Rogalski on 19/03/2024.
+//  Created by Patryk Rogalski on 01/03/2024.
 //
 
 import Foundation
@@ -11,43 +11,44 @@ import Combine
 import Nanoseconds
 
 extension _ConferenceModule {
-    func startConnectionsManager() {
+    
+    func startStreamsPacketProcessor() {
         let statusPublisher = self.data.$conferenceSyncStatuses
             .map({ conferenceSyncStatuses in
-                conferenceSyncStatuses.connections
+                conferenceSyncStatuses.streams
             })
             .removeDuplicates()
             .eraseToAnyPublisher()
         
-        self.connectionsManager
+        self.streamsPacketProcessor
             .startFetcher(statusPublisher: statusPublisher)
             .sink { completion in
-                _ConferenceModule.logger.debug("ConferenceConnectionsManager completion ->")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager completion ->")
                 switch completion{
                 case .finished:
-                    _ConferenceModule.logger.debug("ConferenceConnectionsManager finished")
+                    _ConferenceModule.logger.debug("ConferenceStreamsManager finished")
                     break
                 case .failure(let error):
-                    _ConferenceModule.logger.error("ConferenceConnectionsManager finished with failure \(error)")
+                    _ConferenceModule.logger.error("ConferenceStreamsManager finished with failure \(error)")
                     break
                 }
             } receiveValue: { _ in
-                _ConferenceModule.logger.debug("ConferenceConnectionsManager receiveValue!!!!!!!!!!")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
         
-        self.connectionsManager.startPacketProcessor(statusPublisher: statusPublisher)
+        self.streamsPacketProcessor.startPacketProcessor(statusPublisher: statusPublisher)
             .sink { completion in
-                _ConferenceModule.logger.debug("ConferenceConnectionsManager streams completion ->")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager streams completion ->")
                 switch completion{
                 case .finished:
-                    _ConferenceModule.logger.debug("ConferenceConnectionsManager streams finished")
+                    _ConferenceModule.logger.debug("ConferenceStreamsManager streams finished")
                     break
                 case .failure(let error):
-                    _ConferenceModule.logger.error("ConferenceConnectionsManager streams finished with failure \(error)")
+                    _ConferenceModule.logger.error("ConferenceStreamsManager streams finished with failure \(error)")
                     break
                 }
             } receiveValue: { (_) in
-                _ConferenceModule.logger.debug("ConferenceConnectionsManager streams receiveValue!!!!!!!!!!")
+                _ConferenceModule.logger.debug("ConferenceStreamsManager streams receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
 
     }
@@ -55,7 +56,7 @@ extension _ConferenceModule {
     
 }
 
-class ConferenceConnectionsManager {
+class StreamsPacketProcessor {
     private let conference: _ConferenceModule
     private var lastUpdate = Date()
     
@@ -64,12 +65,12 @@ class ConferenceConnectionsManager {
     }
     
     func handleMemberKick(userId: String){
-        self.conference.data.connections
+        self.conference.data.streams
             .filter { value in
                 value.userID == userId
             }
             .map { value in
-                Room_Connections_Public_Server_V1_DeleteConnectionPacket.with {
+                Room_Streams_Public_Server_V1_DeleteStreamPacket.with {
                     $0.id = value.id
                     $0.roomID = value.roomID
                     $0.timeframe = .with({
@@ -79,26 +80,26 @@ class ConferenceConnectionsManager {
                 }
             }
             .forEach { packet in
-                self.conference.data.connectionPackets.send(.delete(packet))
+                self.conference.data.streamPackets.send(.delete(packet))
             }
     }
     
-    func loadInitialState() -> Future<[RoomConnection], Error> {
-        return Future<[RoomConnection], Error> { promise in
+    func loadInitialState() -> Future<[RoomStream], Error> {
+        return Future<[RoomStream], Error> { promise in
             Task {
                 do {
-                    let streams = try await self.conference.connectionsService.select(Room_Connections_Public_Server_V1_SelectRequest.with({
-                        $0.query = Room_Connections_Public_Server_V1_Query.with({
+                    let streams = try await self.conference.streamsService.select(Room_Streams_Public_Server_V1_SelectRequest.with({
+                        $0.query = Room_Streams_Public_Server_V1_Query.with({
                             $0.limit = 50
                             $0.offset = 0
                             $0.order = .ascending
-                            $0.condition = Room_Connections_Public_Server_V1_Condition.with({
+                            $0.condition = Room_Streams_Public_Server_V1_Condition.with({
                                 $0.roomIds = [self.conference.data.roomData.roomId!]
                             })
                         })
                     }))
 
-                    promise(.success(streams.connections))
+                    promise(.success(streams.streams))
                 } catch {
                     promise(.failure(error))
                 }
@@ -120,16 +121,16 @@ class ConferenceConnectionsManager {
                     .setFailureType(to: Error.self)
                     .tap {
                         let oldStatues = self.conference.data.conferenceSyncStatuses
-                        self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: oldStatues.streams, connections: .loading)
+                        self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .loading, connections: oldStatues.connections)
                     }
                     .flatMap(maxPublishers: .max(1)) { (_) in
                         return self.loadInitialState()
                     }
-                    .tap { (connections) in
+                    .tap { (streams) in
                         let oldStatues = self.conference.data.conferenceSyncStatuses
-                        self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: oldStatues.streams, connections: .idle)
+                        self.conference.data.conferenceSyncStatuses = ConferenceSyncStatuses(streams: .idle, connections: oldStatues.connections)
                         self.lastUpdate = Date()
-                        self.conference.data.connections = connections
+                        self.conference.data.streams = streams
                     }
             })
             .map({
@@ -139,16 +140,16 @@ class ConferenceConnectionsManager {
     }
     
     func startPacketProcessor(statusPublisher: AnyPublisher<SyncStatus, Never>) -> AnyPublisher<Void, Error> {
-        return self.conference.data.connectionPackets
+        return self.conference.data.streamPackets
             .receive(on: self.conference.serialQueue)
             .controlBuffer(statusPublisher) { status in
                 return status == .idle ? .Passthrough : .Buffer
             }
             .collect(.byTime(RunLoop.current, .milliseconds(100)))
-            .tryTap { (packets: [ConnectionPacket]) in
-                var values = self.conference.data.connections
-                packets.forEach { packet in
-                    switch packet {
+            .tryTap { (packets: [StreamPacket]) in
+                var values = self.conference.data.streams
+                packets.forEach { streamPacket in
+                    switch streamPacket {
                     case .delete(let deletePacket):
                         guard let index = (values.firstIndex{ value in return value.id == deletePacket.id }) else {
                             return
@@ -176,23 +177,20 @@ class ConferenceConnectionsManager {
                         break
                     case .create(let createPacket):
                         let index = values.firstIndex{ value in
-                            return value.id == createPacket.connection.id
+                            return value.id == createPacket.stream.id
                         }
                         
                         if index != nil {
                             return
                         }
                         
-                        values.append(createPacket.connection)
+                        values.append(createPacket.stream)
                         break
                     }
                 }
-                self.conference.data.connections = values
+                self.conference.data.streams = values
             }
-            .map({ _ in
-                return ()
-            })
+            .mapToVoid()
             .eraseToAnyPublisher()
     }
 }
-

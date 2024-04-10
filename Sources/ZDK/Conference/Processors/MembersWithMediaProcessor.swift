@@ -12,8 +12,8 @@ import WebRTC
 
 extension _ConferenceModule {
     
-    func startMembersWithMediaManager(){
-        MembersWithMediaManager.start(conference: self).sink { completion in
+    func startMembersWithMediaProcessor(){
+        MembersWithMediaProcessor.start(conference: self).sink { completion in
             _ConferenceModule.logger.debug("!!£@@@@!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
             _ConferenceModule.logger.debug("TrackManager completion ->")
             switch completion{
@@ -27,11 +27,11 @@ extension _ConferenceModule {
         } receiveValue: { membersWithMedia in
             self.data.membersWithMedia = membersWithMedia
             _ConferenceModule.logger.debug("TrackManager receiveValue!!!!!!!!!!")
-        }.store(in: &self.cancellableSet)
+        }.store(in: &self.roomCancellableSet)
     }
 }
 
-class MembersWithMediaManager {
+class MembersWithMediaProcessor {
     static func start(conference: _ConferenceModule) -> AnyPublisher<[MemberWithMedia], Never> {
         let localTracksPublisher = Publishers.CombineLatest(conference.device.data.$localAudioTrack, conference.device.data.$localVideoTrack)
             .map {

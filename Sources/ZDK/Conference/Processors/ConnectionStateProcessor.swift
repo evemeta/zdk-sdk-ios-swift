@@ -11,8 +11,8 @@ import Combine
 import WebRTC
 
 extension _ConferenceModule {
-    func startConnectionManager(){
-        ConferenceConnectionManager
+    func startConnectionStateProcessor(){
+        ConnectionStateProcessor
             .startDeadConnectionListener(self, subject: self.data._receiverConnectionState, connection: self.data.$receiver.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), resetFunc: { self.data.receiver = nil })
             .sink { completion in
                 _ConferenceModule.logger.debug("DeadConnManager completion ->")
@@ -28,7 +28,7 @@ extension _ConferenceModule {
                 
                 _ConferenceModule.logger.debug("DeadConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
-        ConferenceConnectionManager
+        ConnectionStateProcessor
             .startDeadConnectionListener(self, subject: self.data._senderConnectionState, connection: self.data.$sender.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), resetFunc: { self.data.sender = nil })
             .sink { completion in
                 _ConferenceModule.logger.debug("DeadConnManager completion ->")
@@ -44,7 +44,7 @@ extension _ConferenceModule {
                 
                 _ConferenceModule.logger.debug("DeadConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
-        ConferenceConnectionManager
+        ConnectionStateProcessor
             .startReconnectListener(self, subject: self.data._receiverConnectionState, connection: self.data.$receiver.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), connectFunc: { (self.actions as! _ConferenceActions).connect(sender: false) })
             .sink { completion in
                 _ConferenceModule.logger.debug("ReConnManager completion ->")
@@ -60,7 +60,7 @@ extension _ConferenceModule {
                 
                 _ConferenceModule.logger.debug("ReConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
-        ConferenceConnectionManager
+        ConnectionStateProcessor
             .startReconnectListener(self, subject: self.data._senderConnectionState, connection: self.data.$sender.map { $0 as CorePeerConnection?}.eraseToAnyPublisher(), connectFunc: { (self.actions as! _ConferenceActions).connect(receiver: false) })
             .sink { completion in
                 _ConferenceModule.logger.debug("ReConnManager completion ->")
@@ -76,14 +76,14 @@ extension _ConferenceModule {
                 
                 _ConferenceModule.logger.debug("ReConnManager receiveValue!!!!!!!!!!")
             }.store(in: &self.cancellableSet)
-        ConferenceConnectionManager
+        ConnectionStateProcessor
             .startOnConnectWithAllListener(self, senderSubject: self.data._senderConnectionState, receiverSubject: self.data._receiverConnectionState)
             .emptySink()
             .store(in: &self.cancellableSet)
     }
 }
 
-class ConferenceConnectionManager {
+class ConnectionStateProcessor {
     static func startDeadConnectionListener(_ conference: _ConferenceModule, subject: CurrentValueSubject<RTCPeerConnectionState, Never>, connection: AnyPublisher<CorePeerConnection?, Never>, resetFunc: @escaping () -> Void) -> AnyPublisher<Void, Never> {
         return Publishers.CombineLatest3(conference.room.data.$status, subject, connection)
             .receive(on: conference.serialQueue)

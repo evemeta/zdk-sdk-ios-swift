@@ -30,13 +30,13 @@ extension _ConferenceModule {
             .sink(receiveValue:  { status in
                 print("stream status changed (video)")
             })
-            .store(in: &self.cancellableSet)
+            .store(in: &self.roomCancellableSet)
         ConferenceStreamTrackManager
             .start(conference: self, kind: .audio, hasStream: hasAudioStream)
             .sink(receiveValue:  { status in
                 print("stream status changed (audio)")
             })
-            .store(in: &self.cancellableSet)
+            .store(in: &self.roomCancellableSet)
     }
 }
 
@@ -68,7 +68,6 @@ class ConferenceStreamTrackManager {
             .receive(on: serialQueue)
             .debounce(for: .milliseconds(100), scheduler: serialQueue)
             .compactMap { $0.0 }
-            .removeDuplicates()
             .map { hasStream in
                 let newStatus: Room_Streams_Public_Server_V1_Status = hasStream ? .enabled : .disabled
                 let localStream = conference.data.getClientStream(kind)

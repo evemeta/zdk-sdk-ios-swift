@@ -47,6 +47,7 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
     static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: ConferenceModule.self))
     let serialQueue = DispatchQueue(label: "serial")
     let concurrentQueue = DispatchQueue(label: "concurrent", attributes: [.concurrent])
+    var roomCancellableSet: Set<AnyCancellable> = []
     
     let data: ConferenceData
     public internal(set) lazy var actions: ConferenceActions = { _ConferenceActions(parent: self) }()
@@ -59,8 +60,8 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
     let streamsService: StreamsService
     let connectionsService: ConnectionsService
     
-    lazy var streamsManager = { ConferenceStreamsManager(conference: self) }()
-    lazy var connectionsManager = { ConferenceConnectionsManager(conference: self) }()
+    lazy var streamsPacketProcessor = { StreamsPacketProcessor(conference: self) }()
+    lazy var connectionsPacketProcessor = { ConnectionsPacketProcessor(conference: self) }()
     
     
     init(core: CoreModule, websocket: WebSocketModule, device: DeviceModule, user: UserModule, room: RoomModule) {
@@ -74,18 +75,16 @@ class _ConferenceModule : Module<ConferenceEvents>, ConferenceModule {
         super.init()
         self.setupHandlers()
         
-        self.startMembersWithMediaManager()
-        self.startConnectionManager()
-        self.startStreamsManager()
-        self.startConnectionsManager()
-        self.startStreamTrackManager()
-        self.startSpeakersListener()
+       
+        self.startConnectionStateProcessor()
+        self.startStreamsPacketProcessor()
+        self.startConnectionsPacketProcessor()
+        
     }
     
     deinit {
 
     }
-    
     
     override func destroy() {
         self.cleanUp()
