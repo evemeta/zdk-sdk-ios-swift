@@ -129,6 +129,10 @@ extension _DeviceActions: AudioDeviceActions {
     public func setSpeaker(speakerType: SpeakerType) {
         self.parent.amIDead()
         
+        if self.parent.data.selectedSpeaker == speakerType {
+            return
+        }
+        
         self.parent.data.selectedSpeaker = speakerType
         self.parent.updateAudioSession()
     }
