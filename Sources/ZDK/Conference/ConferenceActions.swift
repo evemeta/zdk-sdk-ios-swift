@@ -55,13 +55,27 @@ public protocol ConferenceActions {
     /// - Parameters:
     ///     - userId: Id of the targeted user.
     ///     - volume: Value in range 0 - 1.
-    /// - Throws: `ConferenceError.setVolume` if value is out of range, or user is not found, or it was attempted to be used on the local user.
+    ///
+    /// - Throws: `ConferenceError.setVolume` if value is out of range or it was attempted to be used on the local user, or `ConferenceError.userNotFound` if user is not found.
     @ConferenceActionsActor func setUserVolume(userId: String, volume: Double) throws
+    
+    /// Gets User Volume
+    ///
+    /// It gives the client possibility to get the current volume for their audio track.
+    ///
+    /// - Parameters:
+    ///     - userId: Id of the targeted user.
+    ///
+    /// - Returns: Current volume value for the user. If the selected user is not sending any audio the returned value will always be `1`.
+    ///
+    /// - Throws: `ConferenceError.userNotFound` if user is not found.
+    @ConferenceActionsActor func getUserVolume(userId: String) throws -> Double
 }
 
 class _ConferenceActions: ConferenceActions {
     
     let parent: _ConferenceModule
+    private var trackIdVolumeInitMap: [String:Bool] = [:]
     
     init(parent: _ConferenceModule) {
         self.parent = parent
@@ -152,9 +166,26 @@ class _ConferenceActions: ConferenceActions {
         }
         
         guard let memberWithMedia = (self.parent.data.membersWithMedia.first { mwm in mwm.member.userID == userId }) else {
-            throw ConferenceError.setVolume(error: "User not found")
+            throw ConferenceError.userNotFound
         }
         
         memberWithMedia.audio.track?.source.volume = volume
+    }
+    
+    func getUserVolume(userId: String) throws -> Double {
+        guard let memberWithMedia = (self.parent.data.membersWithMedia.first { mwm in mwm.member.userID == userId }) else {
+            throw ConferenceError.userNotFound
+        }
+        
+        let initilized = self.trackIdVolumeInitMap.contains { (key: String, value: Bool) in
+            return key == memberWithMedia.audio.track?.trackId
+        }
+        
+        if !initilized && memberWithMedia.audio.track != nil {
+            memberWithMedia.audio.track!.source.volume = 1
+            self.trackIdVolumeInitMap[memberWithMedia.audio.track!.trackId] = true
+        }
+        
+        return memberWithMedia.audio.track?.source.volume ?? 1
     }
 }
