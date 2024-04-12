@@ -97,9 +97,9 @@ class _DeviceModule: Module<DeviceEvents>, DeviceModule {
             deviceTypes: deviceTypes,
             mediaType: .video,
             position: .unspecified).devices.map { Camera(device: $0) }
-        if let frontCamera = self._data.availableCameras.first(where: { $0.device.position == .front })?.device {
+        if let frontCamera = self._data.availableCameras.first(where: { $0.device.position == .front }) {
             self._data.selectedCamera = frontCamera
-        } else if let camera = self._data.availableCameras.first?.device {
+        } else if let camera = self._data.availableCameras.first {
             self._data.selectedCamera = camera
         } else {
             #if targetEnvironment(simulator)

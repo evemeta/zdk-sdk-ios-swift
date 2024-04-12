@@ -61,6 +61,15 @@ public protocol VideoDeviceActions {
     ///
     /// - Throws: `DeviceError.permissionUserDenied` if user just now denied access to the camera, or `DeviceError.permissionPreviouslyDenied` if the camera access was denied during the previosu attempt, or `ConstraintError.invalid` if the `constraints` are invalid, or `ConstraintError.overConstrained` if given constraints cannot be used,
     @DeviceActionsActor func switchCam() async throws
+    
+    /// Selects new camera.
+    ///
+    /// This sets the camera using the given `cameraId`. If camera is currently not in use nothing will happen, if it's later enabled by `turnOnCam()` without providing a new `cameraId` the camera that was previously specified in `setCamera` will be used by default. If the camera is in use during the use of `setCamera` the ZDK will switch to the new camera per given `cameraId`.
+    /// Also, if camera is turned on this attempts to use the current constraints that were selected for camera during the last `turnOnCam()` call.
+    /// In addition it's possible that if we selected the back camera to record at 4k then the constraints might be too high for the front camera will will result with exceptions described in `turnOnCam()`
+    ///
+    /// - Throws: `ConstraintError.invalid` if the `constraints` are invalid, or `ConstraintError.overConstrained` if given constraints cannot be used,
+    @DeviceActionsActor func setCamera(cameraId: String?) async throws
 }
 
 let defaultCameraConstraints = CameraConstraints(
@@ -238,10 +247,10 @@ extension _DeviceActions: VideoDeviceActions {
         self.parent.amIDead()
         
         let currentConstraints = constraints ?? self.parent.data.constraints ?? defaultCameraConstraints
-        let currentCamera: AVCaptureDevice?
+        let currentCamera: Camera?
         
         if let cameraId = currentConstraints.cameraId {
-            currentCamera = self.parent.data.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.parent.data.availableCameras.first(where: {$0.device.uniqueID == cameraId})?.device : self.parent.data.selectedCamera
+            currentCamera = self.parent.data.availableCameras.contains(where: {$0.device.uniqueID == cameraId}) ? self.parent.data.availableCameras.first(where: {$0.device.uniqueID == cameraId}) : self.parent.data.selectedCamera
         } else {
             currentCamera = self.parent.data.selectedCamera
         }
@@ -257,7 +266,7 @@ extension _DeviceActions: VideoDeviceActions {
         #if targetEnvironment(simulator)
         print("using file as camera")
         #else
-        var formats = RTCCameraVideoCapturer.supportedFormats(for: currentCamera!)
+        var formats = RTCCameraVideoCapturer.supportedFormats(for: currentCamera!.device)
         formats = formats.filter{ format in
             return currentVideoConstraints.frameRate.min >= Int32(format.videoSupportedFrameRateRanges.last!.minFrameRate) && Int32(format.videoSupportedFrameRateRanges.last!.maxFrameRate) <= currentVideoConstraints.frameRate.max && CMFormatDescriptionGetMediaSubType(format.formatDescription) == 875704422
         }
@@ -302,17 +311,31 @@ extension _DeviceActions: VideoDeviceActions {
             }
         }
 
-        try await cameraCapturer.startCapture(with: self.parent.data.selectedCamera!, format: selectedFormat!, fps: Int(currentVideoConstraints.frameRate.max))
+        try await cameraCapturer.startCapture(with: self.parent.data.selectedCamera!.device, format: selectedFormat!, fps: Int(currentVideoConstraints.frameRate.max))
         #endif
+    }
+    
+    public func setCamera(cameraId: String? = nil) async throws {
+        let cameraId = cameraId == nil ? self.parent.data.availableCameras.first(where: { $0.device.position == .front })!.id : cameraId!
+        let newCamera = self.parent.data.availableCameras.first(where: { $0.id == cameraId })
+        
+        if newCamera == self.parent.data.selectedCamera {
+            return
+        }
+        
+        self.parent.data.selectedCamera = newCamera
+        if self.parent.data.localVideoTrack != nil {
+            try await self.turnOnCam()
+        }
     }
 
     public func switchCam() async throws {
         self.parent.amIDead()
         
-        if self.parent.data.selectedCamera!.position == .front {
-            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .back })?.device
+        if self.parent.data.selectedCamera?.device.position == .front {
+            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .back })
         } else {
-            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .front })?.device
+            self.parent.data.selectedCamera = self.parent.data.availableCameras.first(where: { $0.device.position == .front })
         }
 
         try await self.turnOnCam()

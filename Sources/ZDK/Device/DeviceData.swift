@@ -25,6 +25,22 @@ public struct Camera {
     }
 }
 
+extension Camera: Identifiable, Hashable {
+    public var id: String {
+        get {
+            return self.deviceId
+        }
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        return hasher.combine(id)
+    }
+    
+    public static func == (lhs: Camera, rhs: Camera) -> Bool {
+        return lhs.id == rhs.id
+    }
+}
+
 public struct Microphone {
     public var deviceId: String {
         get { device.uid }
@@ -40,9 +56,25 @@ public struct Microphone {
     }
 }
 
-public enum SpeakerType {
-    case earSpeaker
-    case speaker
+extension Microphone: Identifiable, Hashable {
+    public var id: String {
+        get {
+            return self.deviceId
+        }
+    }
+    
+    public func hash(into hasher: inout Hasher) {
+        return hasher.combine(id)
+    }
+    
+    public static func == (lhs: Microphone, rhs: Microphone) -> Bool {
+        return lhs.id == rhs.id
+    }
+}
+
+public enum SpeakerType: String {
+    case earSpeaker = "Ear Speaker"
+    case speaker = "Speaker"
 }
 
 public class DeviceData {
@@ -52,7 +84,7 @@ public class DeviceData {
     @Published public internal(set) var localVideoMuted: Bool = false
     @Published public internal(set) var availableCameras: [Camera] = []
     @Published public internal(set) var availableMicrophones: [Microphone] = []
-    @Published public internal(set) var selectedCamera: AVCaptureDevice? = nil
+    @Published public internal(set) var selectedCamera: Camera? = nil
     @Published public internal(set) var selectedMicrophone: Microphone? = nil
     @Published var deviceAuth: [AVMediaType:CurrentValueSubject<AVAuthorizationStatus, Never>] = [
         .video: CurrentValueSubject<AVAuthorizationStatus, Never>(.notDetermined),

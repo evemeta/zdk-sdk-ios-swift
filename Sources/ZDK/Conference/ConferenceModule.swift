@@ -16,6 +16,7 @@ public enum ConferenceError: Error {
     case setClientMaxBitrate(error: String)
     case setVolume(error: String)
     case setCodecs(error: String)
+    case userNotFound
 }
 
 /// ConferenceModule
