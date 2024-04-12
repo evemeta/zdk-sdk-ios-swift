@@ -47,7 +47,7 @@ internal class WebViewRoomBridgeHandler: NSObject, WKScriptMessageHandler {
     });
     
     window.roomModuleInstance.data.capacity.onAutoChange((value) => {
-       window.webkit.messageHandlers.roomHandler.postMessage({name: "capacity", data: value || -1});
+       window.webkit.messageHandlers.roomHandler.postMessage({name: "capacity", data: Number(value || -1)});
     });
     """
     
