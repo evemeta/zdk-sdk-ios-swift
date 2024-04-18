@@ -13,6 +13,49 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
     private let data: ChatData
     private let js = """
+    
+    function compareMessagesArrays(oldArray = [], newArray = []) {
+        const oldArrayCopy = oldArray.map(m => m);
+        const newArrayCopy = newArray.map(m => m);
+    
+        const editedMessages = [];
+        const addedMessages = [];
+        const deletedMessages = [];
+
+        oldArrayCopy.forEach(oldMessage => {
+            if (oldMessage.id.includes("-temp")) {
+                const newMessage = newArrayCopy.find(newM =>
+                    newM.content === oldMessage.content &&
+                    newM.userId === oldMessage.userId &&
+                    !newM.id.includes("-temp")
+                );
+                if (newMessage) {
+                    editedMessages.push({id: oldMessage.id, message: newMessage})
+                    oldArrayCopy.splice(oldArrayCopy.findIndex(m => m.id === oldMessage.id), 1);
+                    newArrayCopy.splice(newArrayCopy.findIndex(m => m.id === newMessage.id), 1);
+                }
+            }
+        });
+
+        newArrayCopy.forEach(item => {
+            const oldArrayElement = oldArrayCopy.find(m => m.id === item.id);
+             if(!oldArrayElement) {
+                 addedMessages.push(item)
+             } else if (JSON.stringify(oldArrayElement) !== JSON.stringify(item)) {
+                 editedMessages.push({id: oldArrayElement.id, message: item})
+             }
+        });
+    
+        oldArrayCopy.forEach(item => {
+                const newArrayElement = newArrayCopy.find(m => m.id === item.id);
+                 if(!newArrayElement) {
+                     deletedMessages.push(item.id)
+                 }
+        });
+    
+        return { addedMessages, editedMessages, deletedMessages }
+    }
+    
     let chatsListeners = []
     
     window.chatModuleInstance = chats.createChats({
@@ -42,8 +85,11 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
           }
         });
     
-        const chatMessagesSub = window.chatModuleInstance.data.getChatMessages(chatId).onChange((value) => {
-            chatHandler.postMessage({ name: "chatMessages", data: {[chatId]: (value ?? [])}});
+        const chatMessagesSub = window.chatModuleInstance.data.getChatMessages(chatId).onChange((value, prevValue) => {
+            const {addedMessages, editedMessages, deletedMessages} = compareMessagesArrays(prevValue, value)
+            addedMessages.length && chatHandler.postMessage({ name: "chatMessages/addedMessages", data: {[chatId]: addedMessages}});
+            editedMessages.length && chatHandler.postMessage({ name: "chatMessages/editedMessages", data: {[chatId]: editedMessages}});
+            deletedMessages.length && chatHandler.postMessage({ name: "chatMessages/deletedMessages", data: {[chatId]: deletedMessages}});
         });
     
         const chatMetadataSub = window.chatModuleInstance.data.getChatMetadata(chatId).onChange((value) => {
@@ -194,11 +240,11 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             }
             self.data.chats = self.data.chats
             break
-        case "chatMessages":
+        case "chatMessages/addedMessages":
             guard let data = dict["data"]! as? [String: [[String: AnyObject]]] else {
                 return
             }
-            
+                        
             if let index = self.data.chats.firstIndex(where: { $0.id == data.keys.first }) {
                 let messages = data.values.first!.compactMap { dict -> ChatMessage? in
                     guard let id = dict["id"] as? String,
@@ -211,10 +257,63 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                     else {
                         return nil
                     }
-                    return ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus )
+                    
+                    let message = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus )
+                    return message
                 }
                 
-                self.data.chats[index].messages = messages
+                self.data.chats[index].messages.append(contentsOf: messages)
+            } else {
+                print("no chat of id \(String(describing: data.keys.first)) in chats store")
+            }
+            
+            self.data.chats = self.data.chats
+            break
+        case "chatMessages/editedMessages":
+            guard let data = dict["data"]! as? [String: [[String: AnyObject]]] else {
+                return
+            }
+            
+            if let index = self.data.chats.firstIndex(where: { $0.id == data.keys.first }) {
+                let newMessagesData = data.values.first!
+                for newMessageDict in newMessagesData {
+                    guard let messageDict = newMessageDict["message"] as? [String: AnyObject],
+                                 let id = messageDict["id"] as? String,
+                                 let content = messageDict["content"] as? String,
+                                 let userId = messageDict["userId"] as? String,
+                                 let chatId = messageDict["chatId"] as? String,
+                                 let sendingStatusRawValue = messageDict["sendingStatus"] as? String,
+                                 let sendingStatus = SendingStatus(rawValue: sendingStatusRawValue),
+                                 let metadata = messageDict["metadata"] as? [String: AnyObject] else {
+                               continue
+                           }
+
+                           let newMessage = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus)
+
+                    if let oldMessageIndex = self.data.chats[index].messages.firstIndex(where: { $0.id == newMessageDict["id"] as! String }) {
+                               self.data.chats[index].messages[oldMessageIndex] = newMessage
+                           } else {
+                               print("no message of id \(String(describing: data.keys.first)) in chat")
+                           }
+                }
+                
+            } else {
+                print("no chat of id \(String(describing: data.keys.first)) in chats store")
+            }
+            
+            self.data.chats = self.data.chats
+            break
+        case "chatMessages/deletedMessages":
+            guard let data = dict["data"]! as? [String: [String]] else {
+                return
+            }
+            
+            if let index = self.data.chats.firstIndex(where: { $0.id == data.keys.first }) {
+                let messagesIds = data.values.first!
+                
+                self.data.chats[index].messages = self.data.chats[index].messages.filter { message in
+                    !messagesIds.contains(message.id)
+                    }
             } else {
                 print("no chat of id \(String(describing: data.keys.first)) in chats store")
             }
