@@ -34,7 +34,8 @@ public enum ChatError: Error {
 public protocol ChatModule {
     var data: ChatData { get }
     var actions: ChatActions { get }
-    
+    func addEventListener(_ delegate: ChatEvents)
+
     /// Destroys Module
     ///
     /// Use this function if you're planning to not use any of the functions in this module.
@@ -48,6 +49,7 @@ public func createChatModule(core: CoreModule, websocket: WebSocketModule) -> Ch
 }
 
 class _ChatModule: Module<ChatEvents>, ChatModule {
+    
     static let logger = Logger(subsystem: "com.evemeta.zdk", category: String(describing: ChatModule.self))
     
     let websocket: _InternalWebSocketModule

@@ -15,8 +15,8 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     private let js = """
     
     function compareMessagesArrays(oldArray = [], newArray = []) {
-        const oldArrayCopy = oldArray.map(m => m);
-        const newArrayCopy = newArray.map(m => m);
+        const oldArrayCopy = oldArray.map(m => ({ ...m, createTime: Number(m.createTime)}));
+        const newArrayCopy = newArray.map(m => ({ ...m, createTime: Number(m.createTime)}));
     
         const editedMessages = [];
         const addedMessages = [];
@@ -64,6 +64,10 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
     });
     
     const chatHandler = window.webkit.messageHandlers.chatsHandler;
+    
+    window.chatModuleInstance.events.onNewMessage(message => {
+        chatHandler.postMessage({ name: "newMessage", data: message })
+    })
     
     window.chatModuleInstance.data.chatsIds.onAutoChange(chatIds => {
       console.log("chatsIds");
@@ -116,7 +120,7 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
             chatHandler.postMessage({ name: "clientChatMemberRestrictions", data: {[chatId]: value}});
           }
         });
-    
+        
         return [chatStatusSub, chatMembersSub, chatMessagesSub, chatMetadataSub, chatSyncStatusesSub, clientChatMemberMetadataSub, clientChatMemberRestrictionsSub];
     
       }).flat();
@@ -247,18 +251,21 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                         
             if let index = self.data.chats.firstIndex(where: { $0.id == data.keys.first }) {
                 let messages = data.values.first!.compactMap { dict -> ChatMessage? in
+                    
+                    print(dict);
                     guard let id = dict["id"] as? String,
                           let content = dict["content"] as? String,
                           let userId = dict["userId"] as? String,
                           let chatId = dict["chatId"] as? String,
                           let sendingStatusRawValue = dict["sendingStatus"] as? String,
                           let sendingStatus = SendingStatus(rawValue: sendingStatusRawValue),
-                          let metadata = dict["metadata"]! as? [String: AnyObject]
+                          let metadata = dict["metadata"]! as? [String: AnyObject],
+                          let createTime = dict["createTime"] as? Int64
                     else {
                         return nil
                     }
                     
-                    let message = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus )
+                    let message = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus, createTime: createTime )
                     return message
                 }
                 
@@ -284,11 +291,12 @@ internal class WebViewChatBridgeHandler: NSObject, WKScriptMessageHandler {
                                  let chatId = messageDict["chatId"] as? String,
                                  let sendingStatusRawValue = messageDict["sendingStatus"] as? String,
                                  let sendingStatus = SendingStatus(rawValue: sendingStatusRawValue),
+                                 let createTime = messageDict["createTime"] as? Int64,
                                  let metadata = messageDict["metadata"] as? [String: AnyObject] else {
                                continue
                            }
 
-                           let newMessage = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus)
+                           let newMessage = ChatMessage(chatId: chatId, id: id, userId: userId, content: content, metadata: metadata, sendingStatus: sendingStatus, createTime: createTime)
 
                     if let oldMessageIndex = self.data.chats[index].messages.firstIndex(where: { $0.id == newMessageDict["id"] as! String }) {
                                self.data.chats[index].messages[oldMessageIndex] = newMessage

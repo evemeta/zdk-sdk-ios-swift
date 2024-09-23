@@ -49,8 +49,9 @@ public class ChatMessage: ObservableObject {
     @Published public internal(set) var sendingStatus: SendingStatus
     @Published public internal(set) var updateStatus: UpdateStatus
     @Published public internal(set) var deleteStatus: DeleteStatus
+    @Published public internal(set) var createTime: Int64
     
-    public init(chatId: String, id: String, userId: String, content: String, metadata: [String: AnyObject], sendingStatus: SendingStatus) {
+    public init(chatId: String, id: String, userId: String, content: String, metadata: [String: AnyObject], sendingStatus: SendingStatus, createTime: Int64) {
         self.chatId = chatId
         self.id = id
         self.userId = userId
@@ -59,8 +60,23 @@ public class ChatMessage: ObservableObject {
         self.sendingStatus = sendingStatus
         self.updateStatus = .idle
         self.deleteStatus = .idle
+        self.createTime = createTime
     }
     
+    public func toString() -> String {
+           return """
+           ChatMessage:
+           ID: \(id)
+           Chat ID: \(chatId)
+           User ID: \(userId)
+           Content: \(content)
+           Metadata: \(metadata)
+           Sending Status: \(sendingStatus)
+           Update Status: \(updateStatus)
+           Delete Status: \(deleteStatus)
+           Create Time: \(createTime)
+           """
+       }
 }
 
 extension ChatMessage: Identifiable, Hashable {
@@ -68,6 +84,7 @@ extension ChatMessage: Identifiable, Hashable {
            lhs.id == rhs.id && lhs.chatId == rhs.chatId && lhs.userId == rhs.userId &&
            lhs.content == rhs.content && lhs.sendingStatus == rhs.sendingStatus &&
            lhs.updateStatus == rhs.updateStatus && lhs.deleteStatus == rhs.deleteStatus &&
+           lhs.createTime == rhs.createTime &&
            NSDictionary(dictionary: lhs.metadata).isEqual(to: rhs.metadata)
        }
 
@@ -79,8 +96,26 @@ extension ChatMessage: Identifiable, Hashable {
            hasher.combine(sendingStatus)
            hasher.combine(updateStatus)
            hasher.combine(deleteStatus)
+           hasher.combine(createTime)
            hasher.combine(metadata as NSDictionary)
        }
+    
+    public func allDifferences(from other: ChatMessage) -> [String: Any] {
+          var differences = [String: Any]()
+
+          let mirrorSelf = Mirror(reflecting: self)
+          let mirrorOther = Mirror(reflecting: other)
+
+          for (property, value) in mirrorSelf.children {
+              if let propertyName = property {
+                  let otherValue = mirrorOther.children.first(where: { $0.label == propertyName })?.value
+                  if !("\(value)" == "\(otherValue)") {
+                      differences[propertyName] = value
+                  }
+              }
+          }
+          return differences
+      }
 }
 
 
@@ -200,13 +235,12 @@ public class ChatData: DataRepository {
     /// - Returns: Publisher with ChatMessages
     public func getChatMessages(id: String) -> AnyPublisher<[ChatMessage], Never> {
         self.$chats
-            .map { chats in chats.first { $0.id == id }!.$messages.eraseToAnyPublisher()}
-            .flatMap({ (x: AnyPublisher<[ChatMessage], Never>) in
-                return x
-            })
-            .removeDuplicates(by: {
-                $0 != $1
-            })
+            .compactMap { chats in
+                   let messages = chats.first { $0.id == id }?.messages
+                   return messages
+               }
+               .removeDuplicates()
+               .share()
             .eraseToAnyPublisher()
     }
     

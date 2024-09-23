@@ -32,6 +32,7 @@ public typealias CombinedDeviceActions = DeviceActions & AudioDeviceActions & Vi
 public protocol DeviceModule {
     var data: DeviceData { get }
     var actions: CombinedDeviceActions { get }
+    func addEventListener(_ delegate: DeviceEvents)
     
     /// Destroys Module
     ///

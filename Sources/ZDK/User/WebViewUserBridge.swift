@@ -30,6 +30,10 @@ internal class WebViewUserBridgeHandler: NSObject, WKScriptMessageHandler {
             handler.postMessage({name: "clientId", data: value});
         });
     
+        window.userModuleInstance.data.clientNickname.onAutoChange((value) => {
+            handler.postMessage({name: "clientNickname", data: value});
+        });
+    
     """
     
     init(webview: WKWebView, data: UserData) {
@@ -74,6 +78,17 @@ internal class WebViewUserBridgeHandler: NSObject, WKScriptMessageHandler {
                 return
             }
             data.clientId = value
+            return
+            
+        case "clientNickname":
+            guard let dictData = dict["data"] else {
+                return
+            }
+            
+            guard let value = dictData as? String else {
+                return
+            }
+            data.clientNickname = value
             return
         case "status":
             let newStatus = UserStatus(rawValue: dict["data"]! as! String)!

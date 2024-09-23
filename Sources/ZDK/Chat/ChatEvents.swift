@@ -10,7 +10,10 @@ import zdkpb
 import Combine
 
 public protocol ChatEvents: AnyObject {
+    func onNewMessage(message: ChatMessage)
 }
 
+
 public extension ChatEvents {
+    func onNewMessage(message: ChatMessage) {}
 }
