@@ -10,9 +10,19 @@ import WebKit
 
 internal class WebViewCoreBridgeHandler: NSObject, WKScriptMessageHandler {
     let webview: WKWebView
+    private let js = """
+          window.onerror = function (message, file, line, col, error) {
+             const errMsg = `${message} (${file}:${line}:${col})`;
+             window.webkit.messageHandlers.coreHandler.postMessage({name: "error", data: errMsg});
+             return false;
+          };
+    
+    """
     
     init(webview: WKWebView) {
         self.webview = webview
+        let script = WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true)
+        self.webview.configuration.userContentController.addUserScript(script)
         super.init()
         self.webview.configuration.userContentController.add(self, name: "coreHandler")
     }
