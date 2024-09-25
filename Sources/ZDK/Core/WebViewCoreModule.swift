@@ -46,17 +46,28 @@ class WebViewCoreModule: CoreModule {
     
     init(host: String) {
         let webConfiguration = WKWebViewConfiguration()
-        webConfiguration.setValue(true, forKey: "_allowUniversalAccessFromFileURLs")
+        var pref = WKPreferences()
+        if #available(iOS 17.0, *) {
+            pref.inactiveSchedulingPolicy = .none
+        }
+        pref.setValue(true, forKey: "allowFileAccessFromFileURLs")
+        webConfiguration.preferences = pref
+        webConfiguration.setValue(true, forKey: "allowUniversalAccessFromFileURLs")
+        
+//        webConfiguration.setURLSchemeHandler(AssetsHandler(), forURLScheme: "x-zdk")
+        
         self._data = CoreData(host: host)
         self._serviceConfiguration = ServiceConfiguration(hostAddress: host, coreData: self._data, group: PlatformSupport.makeEventLoopGroup(loopCount: 1))
         self.webview = WKWebView(frame: .zero, configuration: webConfiguration)
         if #available(iOS 16.4, *) {
             self.webview.isInspectable = true
         }
+
         self.webview.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         self.webviewBridge = WebViewCoreBridgeHandler(webview: self.webview)
         let indexURL = Bundle.module.url(forResource: "index", withExtension: ".html", subdirectory: "Web")!
         self.webview.loadFileURL(indexURL, allowingReadAccessTo: indexURL.deletingLastPathComponent())
+//        self.webview.load(URLRequest(url: URL(string: "x-zdk://localhost/index.html")!))
     }
     
 }

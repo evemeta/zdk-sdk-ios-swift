@@ -40,6 +40,7 @@ internal class WebViewUserBridgeHandler: NSObject, WKScriptMessageHandler {
         self.webview = webview
         self.data = data
         let script = WKUserScript(source: js.replacingOccurrences(of: "%host%", with: data.coreData.host), injectionTime: .atDocumentEnd, forMainFrameOnly: false)
+    
         self.webview.configuration.userContentController.addUserScript(script)
         
         super.init()

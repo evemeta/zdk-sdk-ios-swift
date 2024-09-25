@@ -4,11 +4,7 @@
   <meta charset="UTF-8">
   <title>ZDK</title>
   <script>
-      window.onerror = function (message, file, line, col, error) {
-         const errMsg = `${message} (${file}:${line}:${col})`;
-         window.webkit.messageHandlers.coreHandler.postMessage({name: "error", data: errMsg});
-         return false;
-      };
+      
       
     window.process = {};
     window.process.env = {};
@@ -20,7 +16,7 @@
   <script type="text/javascript" src="./lib/chats/index.iife.js"></script>
   <script type="text/javascript" src="./lib/room/index.iife.js"></script>
   <script type="text/javascript" src="./lib/roomChat/index.iife.js"></script>
-  <script type="text/javascript" src="./lib/conferenceProxy/index.iife.js"></script>
+<!--  <script type="text/javascript" src="./lib/conferenceProxy/index.iife.js"></script>-->
   <script>
       const MESSAGE_TYPE = Symbol.for("protobuf-ts/message-type");
   </script>
