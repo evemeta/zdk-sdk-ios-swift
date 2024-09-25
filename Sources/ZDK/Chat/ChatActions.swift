@@ -529,7 +529,7 @@ public class _ChatActions: ChatActions {
      
         let call = """
             try {
-                const result = await window.chatModuleInstanceactions.kickChatMember(chatId, chatMemberId, reason);
+                const result = await window.chatModuleInstance.actions.kickChatMember(chatId, chatMemberId, reason);
                 console.log("kick chat member ok");
                 return {"result": "ok", "error": null};
             } catch(err){
